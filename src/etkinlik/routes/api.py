@@ -36,3 +36,10 @@ def get_event(event_id: int):
     conn = get_db()
     event = services.get_event(conn, event_id)
     return jsonify(event=event)
+
+
+@api_bp.post("/events/<int:event_id>/registrations")
+def register(event_id: int):
+    """F3: POST /api/events/<id>/registrations  {full_name, email}"""
+    registration = services.register_participant(get_db(), event_id, _json_body())
+    return jsonify(registration=registration), 201
