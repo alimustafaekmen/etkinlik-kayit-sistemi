@@ -17,69 +17,76 @@ Ayarlar ortam değişkenlerinden okunuyor",PR #35: https://github.com/alimustafa
 DEV-04,F1: Etkinlik oluşturma,Software Development,Software Development;Development,10,23–29 Kasım 2026,P1,3,Done,feature/etkinlik-olusturma,"Ad, açıklama, konum, tarih ve kontenjan girilerek etkinlik oluşturulur (POST /api/events).","Geçerli veride 201 dönüyor
 Eksik veya hatalı alanda 400 ve Türkçe hata mesajı dönüyor
 Geçmiş tarihli etkinlik oluşturulamıyor",PR #39: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/39
-DEV-05,F2: Etkinlik listeleme ve detay,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Todo,feature/etkinlik-listeleme,Etkinlikler tarihe göre listelenir ve her etkinlikte kalan yer sayısı görünür. Ad veya konuma göre arama yapılabilir.,"GET /api/events tarihe göre sıralı liste dönüyor
-Her etkinlikte kayıt sayısı ve kalan yer var
-?q= ile arama çalışıyor",PR linki ve GET /api/events çıktısı
-DEV-06,F3: Katılımcı kaydı,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Todo,feature/katilimci-kaydi,Ad soyad ve e-posta ile etkinliğe kayıt olunur. Aynı e-posta aynı etkinliğe iki kez kayıt olamaz.,"Geçerli kayıt 201 dönüyor
-Aynı e-posta ile ikinci kayıt 409 dönüyor
-Geçersiz e-posta 400 dönüyor",PR linki ve 201 / 409 yanıtları
-DEV-07,F4: Kontenjan kontrolü,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Todo,feature/kontenjan-kontrolu,Kontenjan dolunca yeni kayıt kabul edilmez. Sayım ve kayıt aynı transaction içinde yapılır.,"Dolu etkinliğe kayıt 409 dönüyor
-Aynı anda gelen isteklerde kontenjan aşılmıyor",PR linki ve 409 yanıtının ekran görüntüsü
-DEV-08,F5: Kayıt iptali,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,2,Todo,feature/kayit-iptali,Katılımcı kayıtta kullandığı e-posta ile kaydını iptal eder. Boşalan yere başkası kayıt olabilir.,"İptalden sonra kalan yer 1 artıyor
-Olmayan kayıt için 404 dönüyor",PR linki ve iptal öncesi / sonrası çıktı
-DEV-09,Web arayüzü,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P2,4,Todo,feature/web-arayuzu,"Etkinlik listesi, oluşturma formu ve detay / kayıt sayfaları HTML şablonlarıyla yapılır.","5 fonksiyon tarayıcıdan kullanılabiliyor
-Formlarda CSRF koruması var
-Sayfalar telefonda düzgün görünüyor",PR linki ve sayfa ekran görüntüleri
-GIT-02,Branch ve pull request akışı,DevOps & Cloud,DevOps & Cloud;Git,11,30 Kasım – 6 Aralık 2026,P1,1,Todo,docs/git-akisi,Her fonksiyon ayrı branch'te geliştirilir ve pull request ile main'e alınır. Akış docs/git-workflow.md dosyasında anlatılır.,"En az 2 branch PR ile main'e birleştirildi
-PR'larda 'Closes #N' ile kart bağlantısı var
-Commit mesajları anlamlı (feat:, fix:, docs:)",Birleştirilen PR'lar: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+is%3Amerged
-DEV-10,Entegrasyon ve hata yönetimi,Software Development,Software Development;Development,12,7–13 Aralık 2026,P1,3,Todo,feature/entegrasyon,Tüm fonksiyonlar tek uygulamada birleştirilir ve ortak hata yönetimi eklenir.,"API hataları aynı JSON biçiminde dönüyor
-Oluştur, kayıt ol, dolu, iptal senaryosu baştan sona çalışıyor
-Bilinmeyen sayfada Türkçe 404 sayfası açılıyor",PR linki ve senaryo ekran görüntüleri
-TEST-01,Birim testleri (pytest),DevOps & Cloud,DevOps & Cloud;Testing,12,7–13 Aralık 2026,P1,4,Todo,feature/birim-testleri,tests/ klasöründe pytest ile testler yazılır. Her test kendi geçici veritabanını kullanır.,"pytest ile tüm testler geçiyor
-Kontenjan, mükerrer kayıt ve iptal test ediliyor
-Kod kapsamı %80'in üzerinde",PR linki ve pytest çıktısı
-CI-01,GitHub Actions CI,DevOps & Cloud,DevOps & Cloud;CI/CD,12,7–13 Aralık 2026,P1,3,Todo,feature/ci-pipeline,Her push ve pull request'te lint ve testleri çalıştıran .github/workflows/ci.yml yazılır.,"CI push ve PR'da otomatik çalışıyor
-Bir test bozulunca pipeline kırmızı oluyor",Başarılı Actions run linki
-GIT-03,main branch koruması,DevOps & Cloud,DevOps & Cloud;Git,12,7–13 Aralık 2026,P2,1,Todo,-,main'e doğrudan push kapatılır. Birleştirme sadece CI'dan geçen pull request ile yapılır.,"main için koruma kuralı aktif
-CI'ı kırmızı olan PR birleştirilemiyor",Settings > Branches ekran görüntüsü
-CI-03,Dependabot ayarı,DevOps & Cloud,DevOps & Cloud;CI/CD;Security,12,7–13 Aralık 2026,P2,1,Todo,feature/dependabot,".github/dependabot.yml ile pip paketleri, GitHub Actions ve Docker imajı için haftalık güncelleme PR'ları açılır.","dependabot.yml main'de
-Dependabot'un açtığı PR'da CI çalıştı",Dependabot PR'ları: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+author%3Aapp%2Fdependabot
-DOCKER-01,Dockerfile ve Docker Compose,DevOps & Cloud,DevOps & Cloud;Docker,12,7–13 Aralık 2026,P1,3,Todo,feature/docker,"Uygulama için çok aşamalı Dockerfile, docker-compose.yml ve Makefile hazırlanır. Konteynerde uygulama Gunicorn ile çalışır.","docker build ve docker run çalışıyor, konteyner healthy
-docker compose up ile uygulama açılıyor
-Konteyner root olmayan kullanıcıyla çalışıyor",PR linki ve docker komut çıktıları
-CI-02,CI'da Docker image ve GHCR,DevOps & Cloud,DevOps & Cloud;CI/CD;Docker,12,7–13 Aralık 2026,P1,2,Todo,feature/ci-docker,CI testlerden sonra Docker image'ı oluşturur ve konteyneri smoke test ile dener. main'de image GHCR'ye gönderilir.,"docker job'u yeşil bitiyor
-Image GitHub Packages'ta görünüyor",GHCR: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pkgs/container/etkinlik-kayit-sistemi
-DEV-11,Hata düzeltmeleri,Software Development,Software Development;Development;Bug,13,14–20 Aralık 2026,P2,3,Todo,fix/iyilestirmeler,Testlerde ve denemelerde bulunan hatalar fix/ branch'lerinde düzeltilir.,"Bug etiketli kartlar kapandı
-Her düzeltme için test eklendi",fix PR linkleri
-CLOUD-01,Render'a deploy,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P1,3,Todo,feature/render-deploy,Uygulama render.yaml ile Render'da Docker servisi olarak yayınlanır. Adımlar docs/deployment.md dosyasında.,"Uygulama https://etkinlik-kayit-sistemi.onrender.com adresinde açılıyor
-Render health check'i geçiyor
-SECRET_KEY kodda değil, Render'da tanımlı",Canlı URL ve Render panel ekran görüntüsü
-CLOUD-02,Neon PostgreSQL veritabanı,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P2,2,Todo,feature/bulut-veritabani,Render'ın ücretsiz planında SQLite verisi her deploy'da silindiği için Neon'da PostgreSQL açılır. DATABASE_URL verilince uygulama PostgreSQL kullanır.,"DATABASE_URL Render'da tanımlı, depoda yok
-/health çıktısında database: postgresql görünüyor
-Veriler yeni deploy'dan sonra duruyor",PR linki ve canlı /health çıktısı
-CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,2,Todo,feature/cd-pipeline,main'de CI geçince cd.yml uygulamayı Render'a deploy eder ve canlı ortamda smoke test çalıştırır.,"cd.yml sadece main'de CI yeşilken çalışıyor
-/health'teki commit, deploy edilen commit ile aynı",CD run linki
-MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,/health veritabanı bağlantısını kontrol eder. /metrics istek sayısını ve ortalama yanıt süresini gösterir.,"/health sağlıklıyken 200, veritabanı hatasında 503 dönüyor
-/metrics çalışıyor
-Render Metrics ekranı incelendi",Canlı /health ve /metrics çıktısı
-MON-02,Loglama ve log takibi,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,"İstekler ve önemli olaylar (kayıt, kontenjan dolu, iptal) JSON log olarak yazılır ve Render Logs ekranından izlenir.","Loglarda method, path, status ve süre var
-Kontenjan reddi WARNING olarak loglanıyor",Render Logs ekran görüntüsü
-SEC-01,Temel güvenlik kontrolleri,DevOps & Cloud,DevOps & Cloud;Security,13,14–20 Aralık 2026,P2,2,Todo,feature/guvenlik,Gizli bilgiler ortam değişkeninde tutulur. Güvenlik başlıkları ve CI'da pip-audit taraması eklenir.,".env ve gizli anahtarlar depoda yok
-Yanıtlarda güvenlik başlıkları var
-pip-audit CI'da çalışıyor",curl -I çıktısı ve Actions run linki
-DOC-01,README ve dokümanlar,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"README'ye kurulum, çalıştırma, API örnekleri ve canlı linkler eklenir. Mimari ve deploy dokümanları güncellenir.","README'deki adımlarla proje kurulabiliyor
-README'de canlı URL ve Kanban linki var",docs/final PR linki
-TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Todo,-,Canlı ortamda 5 fonksiyon elle denenir ve smoke test çalıştırılır.,"Fonksiyonel test tablosu dolduruldu
-Canlı ortamda smoke test geçiyor
-Açık kritik hata yok",Rapordaki test tablosu
-GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 2026,P2,1,Todo,main,Son sürüm v1.0.0 etiketiyle işaretlenir ve GitHub Release açılır.,"v1.0.0 etiketi push edildi
+DEV-05,F2: Etkinlik listeleme ve detay,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Todo,feature/etkinlik-listeleme,"Etkinlikler tarihe göre listelenir, ad veya konuma göre aranır ve detayda kalan yer görünür. Kod src/etkinlik/services/events.py ve src/etkinlik/routes/api.py dosyalarında.","GET /api/events tarihe göre sıralı liste dönüyor
+curl -s ""localhost:8000/api/events?q=docker"" sadece eşleşen etkinliği dönüyor
+GET /api/events/1 içinde registered_count ve remaining_seats var","PR linki, ?q= araması ve /api/events/1 curl çıktısı (submission/Project_Evidence/02_Software/)"
+DEV-06,F3: Katılımcı kaydı,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Todo,feature/katilimci-kaydi,"Ad soyad ve e-posta ile POST /api/events/{id}/registrations üzerinden kayıt olunur. Aynı e-posta, harf büyüklüğü farklı olsa da, aynı etkinliğe ikinci kez kayıt olamaz (src/etkinlik/services/registrations.py).","Geçerli kayıt 201 dönüyor
+Aynı e-posta ile ikinci kayıt 409 duplicate_registration dönüyor
+Geçersiz e-posta veya tarihi geçmiş etkinlik 400 dönüyor",PR linki ve curl ile 201 / 409 yanıtları (submission/Project_Evidence/02_Software/)
+DEV-07,F4: Kontenjan kontrolü,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Todo,feature/kontenjan-kontrolu,"Kontenjan dolunca yeni kayıt 409 capacity_full ile reddedilir. Sayım ve kayıt registrations.py içinde aynı transaction'da yapılır, PostgreSQL için FOR UPDATE kilidi CLOUD-02'de gelir.","Kontenjanı 1 olan etkinliğe ikinci kayıt 409 capacity_full dönüyor
+GET /api/events/1 içinde remaining_seats 0 ve is_full true",PR linki ve 409 capacity_full yanıtının ekran görüntüsü (submission/Project_Evidence/02_Software/)
+DEV-08,F5: Kayıt iptali,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,2,Todo,feature/kayit-iptali,"Katılımcı kayıtta kullandığı e-posta ve ad soyad ile POST /api/events/{id}/registrations/cancel üzerinden kaydını iptal eder. Tarihi geçmiş etkinlikte iptal yapılamaz, katılımcı listesinde adlar maskeli görünür (Ali V.).","İptalden sonra remaining_seats 1 artıyor, boşalan yere yeni kayıt 201 dönüyor
+Yanlış ad soyad veya olmayan kayıt 404 dönüyor
+Tarihi geçmiş etkinlikte iptal 400 dönüyor",PR linki ve iptal öncesi / sonrası remaining_seats curl çıktısı (submission/Project_Evidence/02_Software/)
+DEV-09,Web arayüzü,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P2,4,Todo,feature/web-arayuzu,"Liste, oluşturma formu ve detay / kayıt / iptal sayfaları src/etkinlik/routes/web.py ve src/etkinlik/templates/ ile yapılır. SEED_DEMO_DATA=true iken seed.py 6 örnek etkinlik ekler.","make run sonrası http://127.0.0.1:8000 adresinde 5 fonksiyon tarayıcıdan çalışıyor
+CSRF token'ı olmayan form isteği 400 dönüyor
+390 px genişlikte yatay kaydırma yok","PR linki ve liste, form, detay sayfası ekran görüntüleri (submission/Project_Evidence/02_Software/)"
+GIT-02,Branch ve pull request akışı,DevOps & Cloud,DevOps & Cloud;Git,11,30 Kasım – 6 Aralık 2026,P1,1,Todo,docs/git-akisi,"Her kart ayrı branch'te geliştirilir ve 'Closes #N' içeren PR ile main'e alınır. Akış docs/git-workflow.md, haftalık notlar docs/weekly-progress.md dosyasında.","Hafta 11 kartlarının her biri ayrı PR ile merge edildi
+PR açıklamalarında Closes #N var ve kart PR ile kapandı
+Commit mesajları feat:, fix:, docs: ile başlıyor",gh pr list --state merged çıktısı ve Insights > Network görüntüsü (submission/Project_Evidence/03_Git/)
+DEV-10,Entegrasyon ve hata yönetimi,Software Development,Software Development;Development,12,7–13 Aralık 2026,P1,3,Todo,feature/entegrasyon,"API hataları src/etkinlik/errors.py ile tek JSON biçiminde (error, message) döner. Web tarafında templates/error.html ile Türkçe hata sayfası açılır.","curl -s localhost:8000/api/events/999 404 ve ""error"":""not_found"" dönüyor
+/olmayan-sayfa adresinde ""Aradığınız sayfa bulunamadı."" sayfası açılıyor
+Oluştur, kayıt ol, dolu, iptal, tekrar kayıt senaryosu çalışıyor","PR linki, Türkçe 404 sayfası ve JSON hata çıktısı (submission/Project_Evidence/02_Software/)"
+TEST-01,Birim testleri (pytest),DevOps & Cloud,DevOps & Cloud;Testing,12,7–13 Aralık 2026,P1,4,Todo,feature/birim-testleri,"tests/ altında F1-F5, web ve veritabanı için pytest testleri yazılır, conftest.py her teste ayrı geçici veritabanı verir. TEST_DATABASE_URL verilirse testler PostgreSQL'de çalışır, adres localhost değilse TRUNCATE'ten önce durur.","pytest --cov --cov-fail-under=80 geçiyor (Hafta 12'de 41, finalde make test ile 51 test)
+Kontenjan, mükerrer kayıt ve iptal tests/test_registrations.py içinde test ediliyor
+Aynı testler SQLite'ta ve TEST_DATABASE_URL ile yerel PostgreSQL'de geçiyor",PR linki ve pytest kapsam çıktısı (submission/Project_Evidence/04_Testing/)
+CI-01,GitHub Actions CI,DevOps & Cloud,DevOps & Cloud;CI/CD,12,7–13 Aralık 2026,P1,3,Todo,feature/ci-pipeline,"Her push ve PR'da çalışan .github/workflows/ci.yml yazılır: ruff ile lint, pytest ile test ve kapsam, pip-audit ile bağımlılık taraması.","""Lint ve otomatik testler"" job'u push ve PR'da otomatik çalışıyor
+Bozuk test içeren deneme PR'ında pipeline kırmızı oluyor
+Run Summary'de kapsam tablosu görünüyor",Yeşil ve kırmızı Actions run linkleri (submission/Project_Evidence/05_CI/)
+GIT-03,main branch koruması,DevOps & Cloud,DevOps & Cloud;Git,12,7–13 Aralık 2026,P2,1,Todo,-,"Settings > Rules > Rulesets ile main için kural açılır: PR zorunlu ve ""Lint ve otomatik testler"" check'i geçmeli. CI-02'den sonra Docker check'i de eklenir.","main ruleset aktif, doğrudan push reddediliyor
+Kırmızı CI'lı deneme/kirmizi-ci PR'ında Merge düğmesi pasif",Ruleset ayar ekranı ve pasif Merge düğmesi görüntüsü (submission/Project_Evidence/05_CI/)
+CI-03,Dependabot ayarı,DevOps & Cloud,DevOps & Cloud;CI/CD;Security,12,7–13 Aralık 2026,P2,1,Todo,feature/dependabot,".github/dependabot.yml ile pip, GitHub Actions ve Docker imajı için haftalık güncelleme PR'ları açılır. Bu PR'lar CLOUD-02'den sonra, CI yeşilse Hafta 14'te merge edilir.","dependabot.yml main'de
+Dependabot'un açtığı PR'da CI çalıştı",gh pr list --author app/dependabot çıktısı: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+author%3Aapp%2Fdependabot
+DOCKER-01,Dockerfile ve Docker Compose,DevOps & Cloud,DevOps & Cloud;Docker,12,7–13 Aralık 2026,P1,3,Todo,feature/docker,"Çok aşamalı Dockerfile (Gunicorn, appuser, HEALTHCHECK), docker-compose.yml, .dockerignore ve Makefile hazırlanır. make up başlatamazsa konteyneri durdurur ve make logs ipucu verir, Makefile .venv için Python 3.12 ister.","make docker-build sonrası docker ps konteyneri (healthy) gösteriyor
+docker exec ile id -un çıktısı appuser
+make up, make smoke ve make down çalışıyor",PR linki ve docker ps (healthy) çıktısı (submission/Project_Evidence/06_Docker/)
+CI-02,CI'da Docker image ve GHCR,DevOps & Cloud,DevOps & Cloud;CI/CD;Docker,12,7–13 Aralık 2026,P1,2,Todo,feature/ci-docker,"ci.yml'ye docker job'u eklenir: testlerden sonra image build edilir, konteyner scripts/smoke_test.sh ile denenir ve main'de image GHCR'ye gönderilir.","""Docker image build ve smoke test"" job'u yeşil
+Image GitHub Packages'ta görünüyor
+Docker check'i ruleset'e eklendi",docker job run linki ve GHCR: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pkgs/container/etkinlik-kayit-sistemi
+DEV-11,Hata düzeltmeleri,Software Development,Software Development;Development;Bug,13,14–20 Aralık 2026,P2,3,Todo,fix/iyilestirmeler,"Bulunan hatalar Bug kartı açılıp fix/iyilestirmeler branch'inde önce kırmızı test, sonra düzeltme ile kapatılır: Z ile biten tarih İstanbul saatine çevrilmiyordu, uç tarih ve NUL karakteri 500 veriyordu (services/validation.py). Listede ayrıca çok büyük id'de 500 yerine 404, geçmiş etkinlikte iptal, hata loglarında request_id ve make up hata döngüsü düzeltmeleri var.","[BUG] issue açıldı ve PR'da Closes ile kapandı
+tests/test_events.py önce 3 kırmızı, düzeltmeden sonra yeşil
+make test ve make lint geçiyor","Bug issue, kırmızı ve yeşil pytest görüntüsü, fix PR linki (submission/Project_Evidence/04_Testing/)"
+CLOUD-01,Render'a deploy,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P1,3,Todo,feature/render-deploy,"render.yaml (Blueprint, free plan, healthCheckPath /health) ile uygulama Render'da Docker servisi olarak yayınlanır. Adımlar docs/deployment.md içindeki Render kurulumu bölümünde, SECRET_KEY Render'da üretilir.","https://etkinlik-kayit-sistemi.onrender.com açılıyor
+curl -s https://etkinlik-kayit-sistemi.onrender.com/health ""status"":""ok"" dönüyor
+SECRET_KEY depoda değil, Render Environment'ta",Canlı URL ve Render panel görüntüsü (submission/Project_Evidence/07_Cloud/)
+CLOUD-02,Neon PostgreSQL veritabanı,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P2,2,Todo,feature/bulut-veritabani,"docs/deployment.md içindeki Neon kurulumu adımlarıyla Neon'da (Frankfurt) PostgreSQL açılır, bağlantı adresi Render'da DATABASE_URL olarak girilir, tablolar schema_postgres.sql ile otomatik oluşur. CI'ya ""Birim testleri - PostgreSQL"" adımı, registrations.py'ye FOR UPDATE kilidi eklenir.","DATABASE_URL Render'da tanımlı, depoda yok
+curl -s https://etkinlik-kayit-sistemi.onrender.com/health içinde ""database"":""postgresql"" var
+Render Restart sonrası kayıtlar duruyor","PR linki, canlı /health çıktısı ve Neon paneli (submission/Project_Evidence/07_Cloud/)"
+CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,2,Todo,feature/cd-pipeline,"main'de CI yeşil bitince .github/workflows/cd.yml çalışır ve scripts/deploy_render.sh deploy hook'unu tetikleyip /health'te yeni commit görünene kadar bekler. Ardından bash scripts/smoke_test.sh $APP_URL çalışır, /health'te database postgresql değilse run kırmızı olur.","RENDER_DEPLOY_HOOK_URL secret, APP_URL variable olarak tanımlı
+CD run'ı yeşil, /health içindeki commit git rev-parse HEAD ile aynı
+Canlı smoke test ve ""Canlı veritabanı PostgreSQL mi"" adımı geçiyor",CD run linki ve production deployments sayfası (submission/Project_Evidence/08_CD/)
+MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,"/health veritabanını kontrol eder, commit ve veritabanı türünü döner; /metrics istek sayısını ve ortalama yanıt süresini gösterir (src/etkinlik/routes/health.py). tests/test_health.py ile test edilir.","/health sağlıklıyken 200, veritabanı hatasında 503 dönüyor
+curl -s https://etkinlik-kayit-sistemi.onrender.com/metrics çalışıyor
+Render Metrics ekranı incelendi","Canlı /health ve /metrics çıktısı, Render Metrics görüntüsü (submission/Project_Evidence/09_Monitoring/)"
+MON-02,Loglama ve log takibi,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,"src/etkinlik/logging_config.py ile her istek method, path, status, süre ve request_id ile JSON log olarak yazılır. Kayıt, kontenjan dolu ve iptal olayları da loglanır ve Render Logs ekranından izlenir.","Her istek satırında method, path, status, süre ve request_id var
+Kontenjan reddi capacity_full ile WARNING olarak loglanıyor
+Hata loglarında da request_id görünüyor",Render Logs'ta capacity_full ve request_id araması görüntüsü (submission/Project_Evidence/09_Monitoring/)
+SEC-01,Temel güvenlik kontrolleri,DevOps & Cloud,DevOps & Cloud;Security,13,14–20 Aralık 2026,P2,2,Todo,feature/guvenlik,"src/etkinlik/security.py CSRF koruması ve güvenlik başlıklarını (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy) ekler, uygulama canlıda varsayılan SECRET_KEY ile açılmaz. Listede ad ve e-posta maskeli, iptal için e-posta ve ad soyad birlikte gerekir, CI'da pip-audit çalışır.","curl -sI https://etkinlik-kayit-sistemi.onrender.com/ çıktısında CSP, X-Frame-Options ve X-Content-Type-Options var
+Varsayılan SECRET_KEY ile canlı mod hata veriyor, make test 51 test geçiyor
+""Bağımlılık güvenlik taraması"" (pip-audit) job'u yeşil",curl -sI çıktısı ve pip-audit job'lu Actions run linki
+DOC-01,README ve dokümanlar,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"README final hâline getirilir: make setup (Python 3.12), make run, make test, API curl örnekleri, canlı URL ve pano linki. docs/requirements.md'de F5 e-posta ve ad soyad ile iptal olarak güncellenir, down -v veri kaybı notu ve Neon geri yükleme yazılır.","Temiz klonda README adımlarıyla make setup ve make test geçiyor
+README'de canlı URL ve Kanban linki var
+docs/deployment.md'de Neon Restore notu var",docs/final PR linki
+TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Todo,-,Canlı ortamda F1-F5 tarayıcıdan elle denenir ve make smoke çalıştırılır. Sonuçlar rapordaki fonksiyonel test tablosuna yazılır.,"APP_URL=https://etkinlik-kayit-sistemi.onrender.com make smoke geçiyor
+Fonksiyonel test tablosu (senaryo, beklenen, sonuç) dolu
+Açık Bug kartı yok",make smoke çıktısı ve Final_Project_Report'taki test tablosu
+GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 2026,P2,1,Todo,main,Son sürüm git tag -a v1.0.0 ile işaretlenir ve gh release create v1.0.0 --generate-notes ile GitHub Release açılır.,"v1.0.0 etiketi push edildi
 Release sayfasında sürüm notları var",Release: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/releases/tag/v1.0.0
-DOC-02,Final raporu,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,4,Todo,-,Final raporu ödevdeki 7 bölüme göre yazılır ve PDF olarak teslim edilir.,"7 bölüm yazıldı
+DOC-02,Final raporu,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,4,Todo,-,"submission/Final_Project_Report.md'deki [..] alanları (test sayısı, kapsam, run linkleri, URL'ler) doldurulur ve ekran görüntüleri eklenir. Rapor Markdown PDF eklentisi veya pandoc ile PDF'e çevrilir.","Ödevdeki 7 bölüm yazıldı, [..] alanı kalmadı
 Ekran görüntüleri eklendi
-PDF 4–6 sayfa",Final_Project_Report.pdf
-DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,Project_Links.txt doldurulur. Kanıt ve kaynak kod zip dosyaları hazırlanır.,"Project_Links.txt içindeki linkler çalışıyor
-Zip içinde 5 haftalık pano görüntüsü ve kanıtlar var",OnlineBeykoz teslim ekranı görüntüsü
-PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,Todo,-,5–7 dakikalık sunum hazırlanır ve uygulama canlı gösterilir.,"Sunum 7 dakikayı geçmiyor
-Demo senaryosu prova edildi
-Render uygulaması sunumdan önce açıldı",Sunum dosyası
+submission/Final_Project_Report.pdf 4-6 sayfa",submission/Final_Project_Report.pdf
+DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"submission/Project_Links.txt doldurulur, final pano görüntüsü alınır ve make package ile submission/dist/ altında teslim dosyaları hazırlanır. Paket OnlineBeykoz'a yüklenir.","Project_Links.txt içindeki linkler çalışıyor
+submission/dist/ içinde Project_Evidence.zip, kaynak kod zip'i ve Kanban_History_Week_10-14.zip var",submission/dist/ listesi ve OnlineBeykoz teslim ekranı görüntüsü
+PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,Todo,-,"7 dakikalık sunum ve canlı demo hazırlanır: oluştur, listele, kayıt, dolu etkinlikte 409, iptal, sonra Git, CI/CD, Docker, Render, izleme ve Kanban gösterilir.","Demo 7 dakikayı geçmiyor ve prova edildi
+Sunumdan 5 dk önce curl -s https://etkinlik-kayit-sistemi.onrender.com/health ile Render ve Neon uyandırıldı
+Site, pano, Actions, Render Logs, Neon ve GHCR sekmeleri açık",Sunum dosyası
