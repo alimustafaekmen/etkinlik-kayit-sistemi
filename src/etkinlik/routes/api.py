@@ -1,6 +1,6 @@
 """REST API (JSON)."""
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, url_for
 
 from .. import services
 from ..db import get_db
@@ -16,8 +16,23 @@ def _json_body() -> dict:
     return data
 
 
+@api_bp.get("/events")
+def list_events():
+    """F2: GET /api/events?q=arama"""
+    events = services.list_events(get_db(), request.args.get("q"))
+    return jsonify(count=len(events), events=events)
+
+
 @api_bp.post("/events")
 def create_event():
     """F1: POST /api/events  {title, location, event_date, capacity, description?}"""
     event = services.create_event(get_db(), _json_body())
-    return jsonify(event=event), 201
+    return jsonify(event=event), 201, {"Location": url_for("api.get_event", event_id=event["id"])}
+
+
+@api_bp.get("/events/<int:event_id>")
+def get_event(event_id: int):
+    """F2: GET /api/events/<id>"""
+    conn = get_db()
+    event = services.get_event(conn, event_id)
+    return jsonify(event=event)
