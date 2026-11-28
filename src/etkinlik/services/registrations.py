@@ -1,10 +1,10 @@
-"""F3 katılımcı kaydı."""
+"""F3 katılımcı kaydı, F4 kontenjan kontrolü."""
 
 import logging
 from datetime import datetime
 
 from ..db import Connection, transaction
-from ..errors import DuplicateRegistrationError, ValidationError
+from ..errors import CapacityFullError, DuplicateRegistrationError, ValidationError
 from .events import get_event
 from .validation import clean_email, clean_text, local_now, mask_email
 
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def register_participant(conn: Connection, event_id: int, data: dict, now: datetime | None = None) -> dict:
-    """F3: Katılımcı kaydı. Sayım ve INSERT aynı transaction'da, kilit altında yapılıyor."""
+    """F3 + F4: Katılımcı kaydı. Sayım ve INSERT aynı transaction'da, kilit altında yapılıyor."""
     errors: dict[str, str] = {}
     full_name = clean_text(data, "full_name", errors, label="Ad soyad", min_len=3, max_len=100)
     email = clean_email(data.get("email"), errors)
@@ -27,6 +27,10 @@ def register_participant(conn: Connection, event_id: int, data: dict, now: datet
             "SELECT 1 FROM registrations WHERE event_id = ? AND email = ?", (event_id, email)
         ).fetchone():
             raise DuplicateRegistrationError("Bu e-posta adresiyle bu etkinliğe zaten kayıt var.")
+        if event["is_full"]:
+            raise CapacityFullError(
+                f"Kontenjan dolu ({event['registered_count']}/{event['capacity']}). Kayıt yapılamadı."
+            )
         row = conn.execute(
             "INSERT INTO registrations (event_id, full_name, email) VALUES (?, ?, ?) RETURNING id",
             (event_id, full_name, email),
