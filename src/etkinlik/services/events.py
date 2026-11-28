@@ -1,4 +1,4 @@
-"""F1 etkinlik oluşturma."""
+"""F1 etkinlik oluşturma, F2 listeleme, arama ve detay."""
 
 import logging
 from datetime import datetime
@@ -63,9 +63,34 @@ def create_event(conn: Connection, data: dict, now: datetime | None = None) -> d
     return get_event(conn, row["id"], now)
 
 
+def list_events(conn: Connection, query: str | None = None, now: datetime | None = None) -> list[dict]:
+    """F2: Tarihe göre liste, `query` varsa ad veya konumda arar."""
+    sql, params = EVENT_SELECT, ()
+    query = (query or "").replace("\x00", "")  # PostgreSQL NUL karakterini kabul etmiyor
+    if query.strip():
+        # PostgreSQL'de LIKE büyük/küçük harfe duyarlı
+        sql += " WHERE lower(e.title) LIKE ? OR lower(e.location) LIKE ?"
+        params = (f"%{query.strip().lower()}%",) * 2
+    sql += " GROUP BY e.id ORDER BY e.event_date, e.id"
+    now = now or local_now()
+    return [_with_occupancy(row, now) for row in conn.execute(sql, params).fetchall()]
+
+
 def get_event(conn: Connection, event_id: int, now: datetime | None = None) -> dict:
     """F2: Etkinlik detayı."""
+    if not 0 < event_id <= 2**63 - 1:  # SQLite çok büyük sayıda hata veriyor, 404 dönsün
+        raise NotFoundError(f"Etkinlik bulunamadı (id={event_id}).")
     row = conn.execute(EVENT_SELECT + " WHERE e.id = ? GROUP BY e.id", (event_id,)).fetchone()
     if row is None:
         raise NotFoundError(f"Etkinlik bulunamadı (id={event_id}).")
     return _with_occupancy(row, now or local_now())
+
+
+def get_stats(conn: Connection) -> dict:
+    """/metrics için iş metrikleri."""
+    events = list_events(conn)
+    return {
+        "events_total": len(events),
+        "registrations_total": sum(e["registered_count"] for e in events),
+        "full_events": sum(e["is_full"] for e in events),
+    }
