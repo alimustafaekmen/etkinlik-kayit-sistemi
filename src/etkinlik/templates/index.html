@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import event_card %}
+{% block title %}Etkinlikler{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Etkinlikler</h1>
+    <p class="lead">Yaklaşan etkinliklere göz atın, kontenjan dolmadan yerinizi ayırtın.</p>
+  </div>
+  <form class="search" method="get" action="{{ url_for('web.index') }}" role="search">
+    <label class="visually-hidden" for="q">Etkinlik ara</label>
+    <input id="q" type="search" name="q" value="{{ query }}" placeholder="Ad veya konuma göre ara" maxlength="100">
+    <button class="btn" type="submit">Ara</button>
+  </form>
+</section>
+
+{% if query %}
+<p class="muted" role="status">
+  “{{ query }}” için {{ total }} etkinlik bulundu. <a href="{{ url_for('web.index') }}">Aramayı temizle</a>
+</p>
+{% endif %}
+
+{% for title, events in [("Yaklaşan etkinlikler", upcoming), ("Geçmiş etkinlikler", past)] if events %}
+<section class="section" aria-label="{{ title }}">
+  <h2>{{ title }} <span class="count">{{ events | length }}</span></h2>
+  <div class="grid">
+    {% for event in events %}{{ event_card(event) }}{% endfor %}
+  </div>
+</section>
+{% else %}
+<div class="empty">
+  {% if query %}
+    <p class="empty-title">Aramanıza uyan etkinlik yok.</p>
+    <p class="muted">Farklı bir ad veya konum deneyebilirsiniz.</p>
+  {% else %}
+    <p class="empty-title">Henüz etkinlik yok.</p>
+    <p class="muted">İlk etkinliği oluşturun, katılımcılar buradan kaydolabilsin.</p>
+    <a class="btn btn-primary" href="{{ url_for('web.new_event') }}">İlk etkinliği oluştur</a>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
