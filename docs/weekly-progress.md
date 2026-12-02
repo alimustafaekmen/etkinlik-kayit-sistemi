@@ -1,0 +1,20 @@
+# Haftalık İlerleme
+
+Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum.
+
+## Hafta 10 (23-29 Kasım)
+
+- Done: Git deposu, Kanban panosu, gereksinimler, mimari ve veri modeli, proje iskeleti, F1 etkinlik oluşturma
+- Devam eden: -
+- Sorunlar: Bilgisayardaki Python 3.9 projeye uymadı, uv ile proje klasöründe Python 3.12 ortamı kurdum.
+- Plan: F2-F5 ve web arayüzü
+- Kanıt: depo, pano, `docs/requirements.md`, `docs/architecture.md`, iskelet ve F1 PR'ları
+
+## Hafta 11 (30 Kasım - 6 Aralık)
+
+- Done: Listeleme ve detay (F2), katılımcı kaydı (F3), kontenjan kontrolü (F4), kayıt iptali (F5), web arayüzü
+- Devam eden: Hata yönetimi ve entegrasyon
+- Sorunlar: Aynı anda gelen iki kayıt kontenjanı aşabiliyordu, kilitli transaction ile çözdüm. Aynı e-posta büyük
+  harfle tekrar kaydolabiliyordu, e-postaları küçük harfle saklamaya başladım.
+- Plan: Testler, CI, Docker
+- Kanıt: merge edilen PR'lar, uygulama demosu
