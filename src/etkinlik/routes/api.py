@@ -32,14 +32,22 @@ def create_event():
 
 @api_bp.get("/events/<int:event_id>")
 def get_event(event_id: int):
-    """F2: GET /api/events/<id>"""
+    """F2: GET /api/events/<id> -> etkinlik ve katılımcı listesi"""
     conn = get_db()
     event = services.get_event(conn, event_id)
-    return jsonify(event=event)
+    return jsonify(event=event, registrations=services.list_registrations(conn, event_id))
 
 
 @api_bp.post("/events/<int:event_id>/registrations")
 def register(event_id: int):
-    """F3: POST /api/events/<id>/registrations  {full_name, email}"""
+    """F3 + F4: POST /api/events/<id>/registrations  {full_name, email}"""
     registration = services.register_participant(get_db(), event_id, _json_body())
     return jsonify(registration=registration), 201
+
+
+@api_bp.post("/events/<int:event_id>/registrations/cancel")
+def cancel(event_id: int):
+    """F5: POST /api/events/<id>/registrations/cancel  {email, full_name}"""
+    body = _json_body()
+    services.cancel_registration(get_db(), event_id, body.get("email"), body.get("full_name"))
+    return jsonify(message="Kayıt iptal edildi.")
