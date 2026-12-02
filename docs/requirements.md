@@ -11,13 +11,13 @@ aynı arayüzü kullanıyor.
 - FR-1 Etkinlik oluşturma: Ad (3-120 karakter), konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunlu,
   açıklama isteğe bağlı. Hatalı alanlar ayrı ayrı gösterilir (400), başarılı olursa 201 döner.
 - FR-2 Listeleme ve detay: Etkinlikler tarihe göre sıralanır. Kayıtlı sayısı ve kalan yer görünür. Ad veya konuma
-  göre arama yapılabilir. Olmayan etkinlik 404 döner. Katılımcı e-postaları listede maskeli gösterilir.
+  göre arama yapılabilir. Olmayan etkinlik 404 döner. Katılımcı listesinde soyad ve e-posta maskeli gösterilir.
 - FR-3 Katılımcı kaydı: Ad soyad ve geçerli e-posta ile kayıt olunur. Aynı e-posta aynı etkinliğe ikinci kez
   kaydolamaz (409). Büyük/küçük harf farkı dikkate alınmaz.
 - FR-4 Kontenjan kontrolü: Kontenjan dolunca yeni kayıt reddedilir (409 `capacity_full`). Aynı anda gelen isteklerde
   de kontenjan aşılmaz. Tarihi geçmiş etkinliğe kayıt yapılamaz (400).
-- FR-5 Kayıt iptali: Katılımcı kayıtta kullandığı e-postayla kaydını iptal eder ve kalan yer bir artar. Kayıt yoksa
-  404 döner.
+- FR-5 Kayıt iptali: Katılımcı kayıtta kullandığı e-posta ve ad soyadla kaydını iptal eder, kalan yer bir artar.
+  Bilgiler tutmazsa 404 döner. Tarihi geçmiş etkinlikte iptal yapılamaz (400).
 
 ## Fonksiyonel olmayan gereksinimler
 
