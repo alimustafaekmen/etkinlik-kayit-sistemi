@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, invalid_attrs %}
+{% block title %}Yeni etkinlik{% endblock %}
+{% block content %}
+<p class="back"><a href="{{ url_for('web.index') }}">← Tüm etkinlikler</a></p>
+
+{# novalidate: kontrol sunucuda, mesajlar Türkçe görünsün #}
+<form class="panel form-page" method="post" action="{{ url_for('web.new_event') }}" novalidate>
+  <h1>Yeni etkinlik</h1>
+  <p class="muted"><span class="req">*</span> ile işaretli alanlar zorunludur.</p>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label for="title">Etkinlik adı <span class="req" aria-hidden="true">*</span></label>
+  <input id="title" name="title" value="{{ form.title or '' }}" maxlength="120" required
+    placeholder="Örn. Docker ile Konteyner Atölyesi" {{- invalid_attrs(errors, 'title') }}>
+  {{ field_error(errors, 'title') }}
+
+  <label for="description">Açıklama <span class="muted">(isteğe bağlı)</span></label>
+  <textarea id="description" name="description" rows="4" maxlength="1000"
+    {{- invalid_attrs(errors, 'description') }}>{{ form.description or '' }}</textarea>
+  {{ field_error(errors, 'description') }}
+
+  <label for="location">Konum <span class="req" aria-hidden="true">*</span></label>
+  <input id="location" name="location" value="{{ form.location or '' }}" maxlength="120" required
+    placeholder="Örn. Mühendislik Fakültesi, Lab 2" {{- invalid_attrs(errors, 'location') }}>
+  {{ field_error(errors, 'location') }}
+
+  <div class="row">
+    <div>
+      <label for="event_date">Tarih ve saat <span class="req" aria-hidden="true">*</span></label>
+      <input id="event_date" name="event_date" type="datetime-local" value="{{ form.event_date or '' }}"
+        min="{{ min_date }}" required {{- invalid_attrs(errors, 'event_date') }}>
+      {{ field_error(errors, 'event_date') }}
+    </div>
+    <div>
+      <label for="capacity">Kontenjan <span class="req" aria-hidden="true">*</span></label>
+      <input id="capacity" name="capacity" type="number" inputmode="numeric" min="1" max="10000"
+        value="{{ form.capacity or '' }}" required {{- invalid_attrs(errors, 'capacity', hint_id='capacity-hint') }}>
+      <p class="hint" id="capacity-hint">En fazla kaç kişi kaydolabilir (1–10000).</p>
+      {{ field_error(errors, 'capacity') }}
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('web.index') }}">Vazgeç</a>
+    <button class="btn btn-primary" type="submit">Etkinliği oluştur</button>
+  </div>
+</form>
+{% endblock %}

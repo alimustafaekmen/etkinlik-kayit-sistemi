@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kampüs etkinliklerine göz atın, kontenjan dolmadan yerinizi ayırtın.">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Etkinlikler{% endblock %} · {{ config.APP_NAME }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('web.index') }}">
+        <img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="28" height="28">
+        <span>{{ config.APP_NAME }}</span>
+      </a>
+      <nav class="topnav" aria-label="Ana menü">
+        <a class="btn btn-primary" href="{{ url_for('web.new_event') }}"
+          {%- if request.endpoint == 'web.new_event' %} aria-current="page"{% endif %}>+ Yeni<span> etkinlik</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" class="container main" tabindex="-1">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="alert alert-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    {% set sha = config.GIT_SHA[:7] %}
+    <div class="container footer-inner">
+      <p>
+        v{{ config.APP_VERSION }} · commit {% if sha != "unknown" -%}
+          <a href="{{ config.REPO_URL }}/commit/{{ config.GIT_SHA }}"><code>{{ sha }}</code></a>
+        {%- else %}<code>{{ sha }}</code>{% endif %} · {{ config.APP_ENV }}
+      </p>
+      <nav aria-label="Teknik bağlantılar">
+        <a href="{{ url_for('health.health') }}">/health</a>
+        <a href="{{ url_for('api.list_events') }}">/api/events</a>
+        <a href="{{ config.REPO_URL }}">Kaynak kod</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

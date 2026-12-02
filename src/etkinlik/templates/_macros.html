@@ -1,0 +1,49 @@
+{# Ortak parçalar #}
+
+{% macro date_box(event) -%}
+  {%- set d = event.event_date | tr_date -%}
+  <time class="date" datetime="{{ event.event_date }}"><span>{{ d.month[:3] }}</span><strong>{{ d.day }}</strong></time>
+{%- endmacro %}
+
+{# CSP inline stile izin vermiyor, bu yüzden <progress> kullandım #}
+{% macro capacity_bar(event) -%}
+  <div class="capacity capacity-{{ (event | event_status)[0] }}">
+    <progress class="meter" max="{{ event.capacity }}" value="{{ event.registered_count }}"
+      aria-label="Doluluk">{{ event.registered_count }}/{{ event.capacity }}</progress>
+    <p class="capacity-text">
+      <span><strong>{{ event.registered_count }}</strong> / {{ event.capacity }} kayıt</span>
+      {%- if not event.is_past and not event.is_full %}<span>{{ event.remaining_seats }} yer kaldı</span>{% endif %}
+    </p>
+  </div>
+{%- endmacro %}
+
+{% macro badge(event) -%}
+  {%- set state, label = event | event_status -%}
+  <span class="badge badge-{{ state }}">{{ label }}</span>
+{%- endmacro %}
+
+{# Kartın tamamı tıklanabilir #}
+{% macro event_card(event) -%}
+  {%- set d = event.event_date | tr_date -%}
+  <article class="card card-{{ (event | event_status)[0] }}">
+    {{ date_box(event) }}
+    <div class="card-body">
+      {{ badge(event) }}
+      <h3><a href="{{ url_for('web.event_detail', event_id=event.id) }}">{{ event.title }}</a></h3>
+      <p class="meta">{{ d.weekday }} {{ d.time }} · {{ event.location }}</p>
+      {% if event.description %}<p class="desc">{{ event.description | truncate(120) }}</p>{% endif %}
+      {{ capacity_bar(event) }}
+    </div>
+  </article>
+{%- endmacro %}
+
+{% macro field_error(errors, name) -%}
+  {%- if errors.get(name) %}<p class="field-error" id="{{ name }}-error">{{ errors.get(name) }}</p>{% endif -%}
+{%- endmacro %}
+
+{# Hatalı alan ekran okuyucuya da bildiriliyor #}
+{% macro invalid_attrs(errors, name, hint_id=None) -%}
+  {%- set ids = [hint_id] if hint_id else [] -%}
+  {%- if errors.get(name) %}{% set ids = ids + [name ~ "-error"] %} aria-invalid="true"{% endif -%}
+  {%- if ids %} aria-describedby="{{ ids | join(' ') }}"{% endif -%}
+{%- endmacro %}
