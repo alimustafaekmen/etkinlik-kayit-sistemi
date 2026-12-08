@@ -18,3 +18,14 @@ Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları 
   harfle tekrar kaydolabiliyordu, e-postaları küçük harfle saklamaya başladım.
 - Plan: Testler, CI, Docker
 - Kanıt: merge edilen PR'lar, uygulama demosu
+
+## Hafta 12 (7-13 Aralık)
+
+- Done: Entegrasyon ve hata yönetimi, birim testleri (39 test), GitHub Actions CI, main koruması, Dependabot,
+  Dockerfile ve Docker Compose, CI'da Docker build ve GHCR
+- Devam eden: -
+- Sorunlar: Dependabot'un ilk PR'ları Docker kontrolü CI'a eklenmeden açılmıştı, main koruması bu yüzden merge'e izin
+  vermedi; `@dependabot rebase` ile dalları güncelleyip CI'dan tekrar geçirdim. GHCR'ye ilk push "denied" hatası
+  verdi, paket oluştuktan sonra job'u yeniden çalıştırınca geçti.
+- Plan: Render, Neon, CD, izleme ve güvenlik kontrolleri
+- Kanıt: yeşil ve kırmızı CI çalışmaları, kapalı merge düğmesi (PR #54), GHCR imajı, Dependabot PR'ları
