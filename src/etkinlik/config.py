@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]  # proje kökü
+DEFAULT_SECRET_KEY = "dev-secret-degistirin"  # sadece geliştirme için, canlıda kabul edilmez
 
 
 def _git_sha() -> str:
@@ -23,7 +24,7 @@ class Config:
     GIT_SHA = _git_sha()
     REPO_URL = "https://github.com/alimustafaekmen/etkinlik-kayit-sistemi"
 
-    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-degistirin")
+    SECRET_KEY = os.environ.get("SECRET_KEY", DEFAULT_SECRET_KEY)
     DATABASE_PATH = os.environ.get("DATABASE_PATH", str(BASE_DIR / "data" / "events.db"))
     # Tanımlıysa SQLite yerine PostgreSQL kullanılır (canlıda Neon)
     DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
