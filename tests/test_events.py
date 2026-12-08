@@ -94,3 +94,7 @@ def test_olmayan_etkinlik_404_json(client):
     response = client.get("/api/olmayan")
     assert response.status_code == 404
     assert response.get_json()["error"] == "not_found"
+
+
+def test_bilerek_kirmizi():
+    assert 1 + 1 == 3
