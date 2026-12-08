@@ -6,7 +6,7 @@ kontrolü yapan küçük bir web uygulaması olacak.
 Proje şu an planlama ve iskelet aşamasında. Kurulum adımları, ekran görüntüleri ve canlı adres ilerleyen haftalarda
 eklenecek.
 
-Kanban panosu: https://github.com/users/alimustafaekmen/projects/1
+Kanban panosu: https://github.com/users/alimustafaekmen/projects/1/views/2
 
 ## Planlanan fonksiyonlar
 
