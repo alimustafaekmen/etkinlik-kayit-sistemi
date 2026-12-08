@@ -1,7 +1,7 @@
 ﻿id,title,workflow,labels,week,week_dates,priority,estimate_hours,status,branch,description,acceptance_criteria,evidence
 PM-01,Kanban panosunun kurulması,Agile & Sunum,Agile & Sunum;Agile,10,23–29 Kasım 2026,P1,1,Done,-,"GitHub Projects'te Todo, In Progress, Issues / Blocked ve Done sütunlu public bir pano kurulur. 32 görev issue olarak panoya eklenir.","Panoda dört sütun var
 Her kartta açıklama, kabul kriterleri ve kanıt dolu
-Hafta 10 pano görüntüsü alındı",Pano: https://github.com/users/alimustafaekmen/projects/1 (Hafta 10 görüntüsü: kanban/screenshots/Kanban_Week_10.png)
+Hafta 10 pano görüntüsü alındı",Pano: https://github.com/users/alimustafaekmen/projects/1 (Hafta 10 görüntüsü: kanban/screenshots/Kanban_10.Hafta.png)
 GIT-01,Git deposunun oluşturulması,DevOps & Cloud,DevOps & Cloud;Git,10,23–29 Kasım 2026,P1,1,Done,main,"GitHub'da public depo açılır. README, .gitignore ve Kanban planı ilk commit ile main'e eklenir.","Depo public ve ilk commit main'de
 .gitignore .venv, .env ve yerel veritabanını dışarıda bırakıyor
 README'de proje tanımı ve 5 fonksiyon var",İlk commit: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/commit/edf84f9

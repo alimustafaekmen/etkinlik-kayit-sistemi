@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Haftalık Kanban teslim dosyalarını submission/dist/ altına kopyalar:
-# Kanban_Week_NN.png ve 10. haftadan itibaren tüm görüntüler için Kanban_History_Week_10-NN.zip
+# Kanban_NN.Hafta.png ve 10. haftadan itibaren tüm görüntüler için Kanban_History_Week_10-NN.zip
 # Kullanım: bash scripts/kanban_snapshot.sh NN  (veya make kanban-snapshot WEEK=NN)
 set -euo pipefail
 
@@ -17,13 +17,13 @@ mkdir -p "$DIST"
 
 # Haftanın görüntüsü (.png ya da .jpg)
 shot() {
-  for f in "$SHOTS/Kanban_Week_$1.png" "$SHOTS/Kanban_Week_$1.jpg"; do
+  for f in "$SHOTS/Kanban_$1.Hafta.png" "$SHOTS/Kanban_$1.Hafta.jpg"; do
     if [ -f "$f" ]; then echo "$f"; return; fi
   done
 }
 
 CURRENT="$(shot "$WEEK")"
-[ -n "$CURRENT" ] || { echo "HATA: kanban/screenshots/Kanban_Week_$WEEK.png bulunamadı" >&2; exit 1; }
+[ -n "$CURRENT" ] || { echo "HATA: kanban/screenshots/Kanban_$WEEK.Hafta.png bulunamadı" >&2; exit 1; }
 cp "$CURRENT" "$DIST/"
 
 ZIP="$DIST/Kanban_History_Week_10-$WEEK.zip"
