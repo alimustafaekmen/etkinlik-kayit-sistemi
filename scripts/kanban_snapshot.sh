@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Haftalık Kanban teslim dosyalarını submission/dist/ altına kopyalar:
-# Kanban_NN.Hafta.png ve 10. haftadan itibaren tüm görüntüler için Kanban_History_Week_10-NN.zip
+# Haftalık OnlineBeykoz teslim dosyalarını submission/dist/haftalik/Hafta_NN/ altına hazırlar:
+#   Kanban_NN.Hafta.png               o haftanın pano görüntüsü
+#   Kanban_Gecmis_10-NN.Hafta.zip     10. haftadan o haftaya kadarki tüm pano görüntüleri
 # Kullanım: bash scripts/kanban_snapshot.sh NN  (veya make kanban-snapshot WEEK=NN)
 set -euo pipefail
 
@@ -12,8 +13,8 @@ esac
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SHOTS="$ROOT/kanban/screenshots"
-DIST="$ROOT/submission/dist"
-mkdir -p "$DIST"
+OUT="$ROOT/submission/dist/haftalik/Hafta_$WEEK"
+mkdir -p "$OUT"
 
 # Haftanın görüntüsü (.png ya da .jpg)
 shot() {
@@ -24,13 +25,14 @@ shot() {
 
 CURRENT="$(shot "$WEEK")"
 [ -n "$CURRENT" ] || { echo "HATA: kanban/screenshots/Kanban_$WEEK.Hafta.png bulunamadı" >&2; exit 1; }
-cp "$CURRENT" "$DIST/"
+cp "$CURRENT" "$OUT/"
 
-ZIP="$DIST/Kanban_History_Week_10-$WEEK.zip"
+ZIP="$OUT/Kanban_Gecmis_10-$WEEK.Hafta.zip"
 rm -f "$ZIP"
 for i in $(seq 10 "$WEEK"); do
   f="$(shot "$i")"
   if [ -n "$f" ]; then zip -q -j "$ZIP" "$f"; else echo "UYARI: Hafta $i görüntüsü yok" >&2; fi
 done
 
-echo "Hazır: submission/dist/$(basename "$CURRENT") ve $(basename "$ZIP")"
+echo "Hazır: submission/dist/haftalik/Hafta_$WEEK/"
+ls -1 "$OUT" | sed 's/^/  /'
