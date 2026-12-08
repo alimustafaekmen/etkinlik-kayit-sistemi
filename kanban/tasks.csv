@@ -88,7 +88,7 @@ DOC-02,Final raporu,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aral�
 Ekran görüntüleri eklendi
 submission/Final_Project_Report.pdf 4-6 sayfa",submission/Final_Project_Report.pdf
 DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"submission/Project_Links.txt doldurulur, final pano görüntüsü alınır ve make package ile submission/dist/ altında teslim dosyaları hazırlanır. Paket OnlineBeykoz'a yüklenir.","Project_Links.txt içindeki linkler çalışıyor
-submission/dist/final/ içinde Project_Evidence.zip ve kaynak kod zip'i, submission/dist/haftalik/Hafta_14/ içinde Kanban_Gecmis_10-14.Hafta.zip var",submission/dist/final/ listesi ve OnlineBeykoz teslim ekranı görüntüsü
+submission/dist/final/ içinde Project_Evidence.zip ve kaynak kod zip'i, submission/dist/haftalik/Hafta_14/ içinde Kanban_10-14.Hafta_Gecmisi.zip var",submission/dist/final/ listesi ve OnlineBeykoz teslim ekranı görüntüsü
 PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,Todo,-,"7 dakikalık sunum ve canlı demo hazırlanır: oluştur, listele, kayıt, dolu etkinlikte 409, iptal, sonra Git, CI/CD, Docker, Render, izleme ve Kanban gösterilir.","Demo 7 dakikayı geçmiyor ve prova edildi
 Sunumdan 5 dk önce curl -s https://etkinlik-kayit-sistemi.onrender.com/health ile Render uyandırıldı
 Site, pano, Actions, Render Logs ve GHCR sekmeleri açık",Sunum dosyası
