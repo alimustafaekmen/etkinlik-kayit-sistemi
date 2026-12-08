@@ -6,7 +6,7 @@ Uygulama tek bir Flask uygulaması. Proje küçük olduğu için mikroservis yer
 
 - `routes/`: HTML sayfaları (`web.py`), JSON API (`api.py`), `/health` ve `/metrics` (`health.py`)
 - `services/`: iş kuralları (etkinlik, kayıt, doğrulama)
-- `db.py`: veritabanı bağlantısı. Yerelde SQLite, canlıda PostgreSQL (Neon) kullanılır.
+- `db.py`: SQLite bağlantısı. Yerelde, testlerde, Docker'da ve Render'da aynı veritabanı kullanılır.
 
 İş kuralları route'lardan ayrı olduğu için tek başına test edilebilir.
 
@@ -21,8 +21,7 @@ flowchart LR
     A --> S
     H --> S
     S --> D[db.py]
-    D --> N[(PostgreSQL - Neon)]
-    D -.-> Q[(SQLite - yerel)]
+    D --> Q[(SQLite)]
 ```
 
 Uygulama Docker konteynerinde Gunicorn ile çalışıyor. Ayarlar ortam değişkenlerinden okunuyor, böylece aynı imaj
@@ -46,7 +45,8 @@ yerelde, CI'da ve Render'da çalışıyor.
 
 - `UNIQUE(event_id, email)` aynı e-postanın aynı etkinliğe iki kez kaydolmasını veritabanında da engelliyor.
 - Kayıtlı sayısını ayrı bir sütunda tutmadım, her seferinde `COUNT` ile hesaplanıyor.
-- Render'ın ücretsiz planında disk kalıcı olmadığı için canlı veriler Neon PostgreSQL'de duruyor.
+- Render ücretsiz planında disk kalıcı değil; deploy, yeniden başlatma veya uyku sonrası veriler sıfırlanır, demo
+  verisi otomatik yüklenir. Proje bir MVP olduğu ve odak DevOps olduğu için ayrı bir veritabanı servisi kullanmadım.
 
 ## API
 
@@ -65,10 +65,8 @@ Web sayfalarının yanında aynı işlemler JSON API olarak da var.
 ## Kontenjan aşımı nasıl önleniyor
 
 Son bir yer kalmışken iki kişi aynı anda kayıt olmaya çalışırsa ikisi de "yer var" görüp kaydolabilir. Bunu önlemek
-için sayma ve ekleme işlemini tek transaction içinde, kilit alarak yapıyorum:
-
-- SQLite'ta `BEGIN IMMEDIATE` ile yazma kilidi baştan alınıyor.
-- PostgreSQL'de etkinlik satırı `SELECT ... FOR UPDATE` ile kilitleniyor.
+için sayma ve ekleme işlemini tek transaction içinde yapıyorum. SQLite'ta `BEGIN IMMEDIATE` ile yazma kilidi
+baştan alınıyor, aynı anda gelen ikinci kayıt ilki bitene kadar bekliyor.
 
 Kilit alındıktan sonra etkinliğin var olup olmadığı, tarihinin geçip geçmediği, e-postanın daha önce kaydolup
 kaydolmadığı ve kontenjan kontrol ediliyor. Yer varsa kayıt ekleniyor, yoksa `409 capacity_full` dönüyor. Bu durum

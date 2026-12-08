@@ -26,8 +26,6 @@ class Config:
 
     SECRET_KEY = os.environ.get("SECRET_KEY", DEFAULT_SECRET_KEY)
     DATABASE_PATH = os.environ.get("DATABASE_PATH", str(BASE_DIR / "data" / "events.db"))
-    # Tanımlıysa SQLite yerine PostgreSQL kullanılır (canlıda Neon)
-    DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO").upper()
     SEED_DEMO_DATA = os.environ.get("SEED_DEMO_DATA", "").lower() == "true"
 

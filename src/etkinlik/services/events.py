@@ -66,11 +66,10 @@ def create_event(conn: Connection, data: dict, now: datetime | None = None) -> d
 def list_events(conn: Connection, query: str | None = None, now: datetime | None = None) -> list[dict]:
     """F2: Tarihe göre liste, `query` varsa ad veya konumda arar."""
     sql, params = EVENT_SELECT, ()
-    query = (query or "").replace("\x00", "")  # PostgreSQL NUL karakterini kabul etmiyor
-    if query.strip():
-        # PostgreSQL'de LIKE büyük/küçük harfe duyarlı
+    query = (query or "").strip().lower()
+    if query:
         sql += " WHERE lower(e.title) LIKE ? OR lower(e.location) LIKE ?"
-        params = (f"%{query.strip().lower()}%",) * 2
+        params = (f"%{query}%",) * 2
     sql += " GROUP BY e.id ORDER BY e.event_date, e.id"
     now = now or local_now()
     return [_with_occupancy(row, now) for row in conn.execute(sql, params).fetchall()]

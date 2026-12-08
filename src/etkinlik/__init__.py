@@ -81,7 +81,6 @@ def create_app(config_overrides: dict | None = None) -> Flask:
             "version": app.config["APP_VERSION"],
             "commit": app.config["GIT_SHA"],
             "environment": app.config["APP_ENV"],
-            "database": db.engine_name(app.config["DATABASE_URL"]),
         },
     )
     return app

@@ -4,7 +4,7 @@ import logging
 
 from flask import Blueprint, current_app, jsonify
 
-from ..db import engine_name, get_db
+from ..db import get_db
 
 health_bp = Blueprint("health", __name__)
 logger = logging.getLogger(__name__)
@@ -23,7 +23,6 @@ def health():
     body = {
         "status": "ok" if database_ok else "error",
         "checks": {"database": "ok" if database_ok else "error"},
-        "database": engine_name(cfg["DATABASE_URL"]),
         "version": cfg["APP_VERSION"],
         "commit": cfg["GIT_SHA"],
         "environment": cfg["APP_ENV"],

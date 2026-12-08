@@ -29,9 +29,9 @@ DEMO_EVENTS = [
     (6, 19, 18, "GitHub Actions ile CI/CD", "Online (Zoom)", 20,
      "Her push'ta testleri çalıştıran, Docker imajı derleyen ve otomatik deploy yapan bir pipeline "
      "kuruyoruz. Zoom bağlantısı kayıt olanlara e-postayla gönderilir."),
-    (10, 18, 23, "Bulut Bilişime Giriş: Render ve Neon", "Konferans Salonu", 40,
-     "PaaS nedir, ne zaman tercih edilir? Bir Flask uygulamasını Render'a, veritabanını Neon "
-     "PostgreSQL'e taşıyarak canlıya alıyoruz."),
+    (10, 18, 23, "Bulut Bilişime Giriş: Render ile Yayına Alma", "Konferans Salonu", 40,
+     "PaaS nedir, ne zaman tercih edilir? Bir Flask uygulamasını Docker imajıyla Render'a "
+     "taşıyarak canlıya alıyoruz."),
     (17, 13, 38, "Yazılım Kariyer Günü", "Konferans Salonu", 150,
      "Sektörden mühendislerle staj, ilk iş başvurusu ve DevOps kariyeri üzerine panel ve soru-cevap."),
     (24, 10, 16, "24 Saatlik Hackathon", "Kütüphane Etkinlik Alanı", 60,
