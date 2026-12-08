@@ -3,7 +3,7 @@
 import logging
 from datetime import datetime
 
-from ..db import Connection, is_postgres, transaction
+from ..db import Connection, transaction
 from ..errors import CapacityFullError, DuplicateRegistrationError, NotFoundError, ValidationError
 from .events import get_event
 from .validation import clean_email, clean_text, local_now, mask_email
@@ -20,8 +20,6 @@ def register_participant(conn: Connection, event_id: int, data: dict, now: datet
         raise ValidationError("Kayıt bilgileri geçersiz.", errors)
 
     with transaction(conn):
-        if is_postgres(conn):
-            conn.execute("SELECT id FROM events WHERE id = ? FOR UPDATE", (event_id,))
         event = get_event(conn, event_id, now or local_now())
         if event["is_past"]:
             raise ValidationError("Tarihi geçmiş bir etkinliğe kayıt yapılamaz.")

@@ -23,6 +23,9 @@ dosyasında.
 
 Python 3.12, Flask, SQLite, pytest, Docker, GitHub Actions ve Render kullanmayı planlıyorum.
 
+Veritabanı SQLite. Render ücretsiz planında disk kalıcı değil; deploy, yeniden başlatma veya uyku sonrası veriler
+sıfırlanır, demo verisi otomatik yüklenir. MVP için bunu kabul ettim.
+
 ## Haftalık plan
 
 | Hafta | Tarih | Konu |
@@ -30,5 +33,5 @@ Python 3.12, Flask, SQLite, pytest, Docker, GitHub Actions ve Render kullanmayı
 | 10 | 23-29 Kasım | Kanban, gereksinimler, mimari, proje iskeleti, F1 |
 | 11 | 30 Kasım - 6 Aralık | F2-F5 ve web arayüzü |
 | 12 | 7-13 Aralık | Testler, CI, Docker |
-| 13 | 14-20 Aralık | Render, bulut veritabanı, CD, izleme |
+| 13 | 14-20 Aralık | Render, CD, izleme |
 | 14 | 21-27 Aralık | Dokümantasyon, rapor, sunum |

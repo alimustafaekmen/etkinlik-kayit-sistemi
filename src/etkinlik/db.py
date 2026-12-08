@@ -1,51 +1,24 @@
-"""Veritabanı bağlantısı. Yerelde SQLite, DATABASE_URL tanımlıysa PostgreSQL."""
+"""Veritabanı bağlantısı (SQLite)."""
 
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-import psycopg
 from flask import Flask, current_app, g
-from psycopg.rows import dict_row
 
-SCHEMA_DIR = Path(__file__).parent
+SCHEMA_PATH = Path(__file__).parent / "schema.sql"
 
-
-class PostgresConnection(psycopg.Connection):
-    # Servislerde SQLite'taki gibi "?" kullanıyorum, psycopg ise "%s" bekliyor
-    def execute(self, query, params=None, **kwargs):
-        return super().execute(query.replace("?", "%s"), params, **kwargs)
-
-
-Connection = sqlite3.Connection | PostgresConnection
+Connection = sqlite3.Connection
 
 
 def _dict_row(cursor, values):
     return {column[0]: value for column, value in zip(cursor.description, values, strict=True)}
 
 
-def is_postgres(conn: Connection) -> bool:
-    return isinstance(conn, PostgresConnection)
-
-
-def engine_name(database_url: str) -> str:
-    # Adres şifre içerdiği için loglarda sadece motor adı gösteriliyor
-    return "postgresql" if database_url else "sqlite"
-
-
-def connect(target: str) -> Connection:
-    # İki motorda da autocommit açık, yazma işlemleri transaction() ile yapılıyor
-    if "://" in target:  # yanlış yazılmış adres SQLite dosyası sanılmasın
-        try:
-            return PostgresConnection.connect(
-                target, autocommit=True, row_factory=dict_row, connect_timeout=10
-            )
-        except psycopg.ProgrammingError:
-            # psycopg'nin mesajında şifre görünebiliyor
-            raise psycopg.ProgrammingError("DATABASE_URL geçersiz, biçimini kontrol edin.") from None
-
-    Path(target).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(target, isolation_level=None, timeout=5)
+def connect(path: str) -> Connection:
+    # autocommit açık, yazma işlemleri transaction() ile yapılıyor
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, isolation_level=None, timeout=5)
     conn.row_factory = _dict_row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
@@ -53,9 +26,8 @@ def connect(target: str) -> Connection:
 
 @contextmanager
 def transaction(conn: Connection):
-    # SQLite'ta BEGIN IMMEDIATE yazma kilidini baştan alır, aynı anda gelen kayıtlar kontenjanı aşamaz.
-    # PostgreSQL'de kilit serviste SELECT ... FOR UPDATE ile alınıyor.
-    conn.execute("BEGIN" if is_postgres(conn) else "BEGIN IMMEDIATE")
+    # BEGIN IMMEDIATE yazma kilidini baştan alır, aynı anda gelen kayıtlar kontenjanı aşamaz
+    conn.execute("BEGIN IMMEDIATE")
     try:
         yield
         conn.execute("COMMIT")
@@ -67,7 +39,7 @@ def transaction(conn: Connection):
 def get_db() -> Connection:
     """İstek başına bir bağlantı."""
     if "db" not in g:
-        g.db = connect(current_app.config["DATABASE_URL"] or current_app.config["DATABASE_PATH"])
+        g.db = connect(current_app.config["DATABASE_PATH"])
     return g.db
 
 
@@ -79,10 +51,7 @@ def close_db(_exc=None) -> None:
 
 def init_schema(conn: Connection) -> None:
     """Tabloları yoksa oluşturur."""
-    if is_postgres(conn):
-        conn.execute((SCHEMA_DIR / "schema_postgres.sql").read_text(encoding="utf-8"))
-    else:
-        conn.executescript((SCHEMA_DIR / "schema.sql").read_text(encoding="utf-8"))
+    conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
 def init_app(app: Flask) -> None:

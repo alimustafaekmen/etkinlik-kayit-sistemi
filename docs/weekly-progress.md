@@ -27,5 +27,5 @@ Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları 
 - Sorunlar: Dependabot'un ilk PR'ları Docker kontrolü CI'a eklenmeden açılmıştı, main koruması bu yüzden merge'e izin
   vermedi; `@dependabot rebase` ile dalları güncelleyip CI'dan tekrar geçirdim. GHCR'ye ilk push "denied" hatası
   verdi, paket oluştuktan sonra job'u yeniden çalıştırınca geçti.
-- Plan: Render, Neon, CD, izleme ve güvenlik kontrolleri
+- Plan: Render, CD, izleme ve güvenlik kontrolleri
 - Kanıt: yeşil ve kırmızı CI çalışmaları, kapalı merge düğmesi (PR #54), GHCR imajı, Dependabot PR'ları

@@ -1,35 +1,16 @@
-import os
-from urllib.parse import urlsplit
-
 import pytest
 
 from etkinlik import create_app
-from etkinlik.db import connect, get_db, init_schema
-
-# Tanımlıysa testler PostgreSQL'de çalışır (CI'daki ikinci adım), örnek:
-# TEST_DATABASE_URL=postgresql://postgres:test@localhost:5432/etkinlik pytest
-TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL", "")
-
-
-def pytest_sessionstart(session):
-    # Testler tabloları TRUNCATE ediyor, canlı veritabanı yanlışlıkla silinmesin
-    if TEST_DATABASE_URL and urlsplit(TEST_DATABASE_URL).hostname not in ("localhost", "127.0.0.1"):
-        pytest.exit("TEST_DATABASE_URL sadece yerel bir PostgreSQL olabilir (localhost).", returncode=2)
+from etkinlik.db import get_db
 
 
 @pytest.fixture()
 def app(tmp_path):
     """Her test için boş veritabanlı uygulama (CSRF kapalı)."""
-    if TEST_DATABASE_URL:
-        conn = connect(TEST_DATABASE_URL)
-        init_schema(conn)
-        conn.execute("TRUNCATE registrations, events RESTART IDENTITY CASCADE")
-        conn.close()
     return create_app(
         {
             "TESTING": True,
             "DATABASE_PATH": str(tmp_path / "test.db"),
-            "DATABASE_URL": TEST_DATABASE_URL,
             "SECRET_KEY": "test",
             "CSRF_ENABLED": False,
             "SEED_DEMO_DATA": False,
