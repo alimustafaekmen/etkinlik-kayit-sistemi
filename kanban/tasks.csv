@@ -63,7 +63,7 @@ curl -s https://etkinlik-kayit-sistemi.onrender.com/health ""status"":""ok"" dö
 SECRET_KEY depoda değil, Render Environment'ta",Canlı URL ve Render panel görüntüsü (submission/Project_Evidence/07_Cloud/)
 CLOUD-02,Veritabanı kararı: SQLite ile sadeleştirme,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P2,2,Done,refactor/sadece-sqlite,"Render ücretsiz planında disk geçici olduğu için MVP'de SQLite yeterli görüldü, PostgreSQL/Neon desteği kaldırıldı.","psycopg ve PostgreSQL kodu kaldırıldı
 Testler ve CI SQLite ile yeşil
-README'de veri kalıcılığı sınırlaması yazıyor",PR linki
+README'de veri kalıcılığı sınırlaması yazıyor",PR #64: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/64
 CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,2,Todo,feature/cd-pipeline,main'de CI yeşil bitince .github/workflows/cd.yml çalışır ve scripts/deploy_render.sh deploy hook'unu tetikleyip /health'te yeni commit görünene kadar bekler. Ardından bash scripts/smoke_test.sh $APP_URL çalışır. docs/deployment.md'ye CD bölümü eklenir.,"RENDER_DEPLOY_HOOK_URL secret, APP_URL variable olarak tanımlı
 CD run'ı yeşil, /health içindeki commit git rev-parse HEAD ile aynı
 Canlı smoke test adımı geçiyor",CD run linki ve production deployments sayfası (submission/Project_Evidence/08_CD/)
