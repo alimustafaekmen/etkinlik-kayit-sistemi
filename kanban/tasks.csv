@@ -41,7 +41,7 @@ Dolu etkinliğe kayıt denemesi logda request_rejected ve capacity_full olarak g
 APP_ENV=production ve varsayılan SECRET_KEY ile flask routes hata veriyor",PR #51: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/51
 TEST-01,Birim testleri (pytest),DevOps & Cloud,DevOps & Cloud;Testing,12,7–13 Aralık 2026,P1,4,Done,feature/birim-testleri,"tests/ altında F1-F5, web ve veritabanı için pytest testleri yazılır, conftest.py her teste ayrı geçici veritabanı verir. TEST_DATABASE_URL verilirse testler PostgreSQL'de çalışır, adres localhost değilse TRUNCATE'ten önce durur.","pytest --cov --cov-fail-under=80 geçiyor (Hafta 12'de 39, finalde make test ile 51 test)
 Kontenjan, mükerrer kayıt ve iptal tests/test_registrations.py içinde test ediliyor
-Aynı testler SQLite'ta ve TEST_DATABASE_URL ile yerel PostgreSQL'de geçiyor",PR #52: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/52
+Testler CI'da her PR'da otomatik çalışıyor",PR #52: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/52
 CI-01,GitHub Actions CI,DevOps & Cloud,DevOps & Cloud;CI/CD,12,7–13 Aralık 2026,P1,3,Done,feature/ci-pipeline,"Her push ve PR'da çalışan .github/workflows/ci.yml yazılır: ruff ile lint, pytest ile test ve kapsam, pip-audit ile bağımlılık taraması.","""Lint ve otomatik testler"" job'u push ve PR'da otomatik çalışıyor
 Bozuk test içeren deneme PR'ında pipeline kırmızı oluyor
 Run Summary'de kapsam tablosu görünüyor",PR #53: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/53; yeşil run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134647237; kırmızı run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134884955
@@ -63,7 +63,8 @@ curl -s https://etkinlik-kayit-sistemi.onrender.com/health ""status"":""ok"" ve 
 SECRET_KEY ve DATABASE_URL depoda değil, Render Environment'ta",Canlı URL ve Render panel görüntüsü (submission/Project_Evidence/07_Cloud/)
 CLOUD-02,Neon PostgreSQL veritabanı,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P2,2,Todo,feature/bulut-veritabani,"docs/deployment.md içindeki Neon kurulumu adımlarıyla Neon'da (Frankfurt) PostgreSQL açılır, tablolar schema_postgres.sql ile otomatik oluşur, CI'ya ""Birim testleri - PostgreSQL"" adımı eklenir (FOR UPDATE kilidi DEV-08'den beri var). CLOUD-01'den önce yapılır; bağlantı adresi Render Blueprint kurulurken DATABASE_URL olarak girilir, böylece canlı site hiç SQLite ile çalışmaz.","DATABASE_URL Render'da tanımlı, depoda yok
 curl -s https://etkinlik-kayit-sistemi.onrender.com/health içinde ""database"":""postgresql"" var
-Render Restart sonrası kayıtlar duruyor","PR linki, CI'daki PostgreSQL test adımı, canlı /health çıktısı ve Neon paneli (submission/Project_Evidence/07_Cloud/)"
+Render Restart sonrası kayıtlar duruyor
+Testler CI'da PostgreSQL servisiyle de geçiyor","PR linki, CI'daki PostgreSQL test adımı, canlı /health çıktısı ve Neon paneli (submission/Project_Evidence/07_Cloud/)"
 CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,2,Todo,feature/cd-pipeline,"main'de CI yeşil bitince .github/workflows/cd.yml çalışır ve scripts/deploy_render.sh deploy hook'unu tetikleyip /health'te yeni commit görünene kadar bekler. Ardından bash scripts/smoke_test.sh $APP_URL çalışır, /health'te database postgresql değilse run kırmızı olur. docs/deployment.md'ye CD bölümü eklenir.","RENDER_DEPLOY_HOOK_URL secret, APP_URL variable olarak tanımlı
 CD run'ı yeşil, /health içindeki commit git rev-parse HEAD ile aynı
 Canlı smoke test ve ""Canlı veritabanı PostgreSQL mi"" adımı geçiyor",CD run linki ve production deployments sayfası (submission/Project_Evidence/08_CD/)
