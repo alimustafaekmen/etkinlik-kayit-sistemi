@@ -2,9 +2,9 @@
 
 ## Amaç
 
-Seminer, atölye gibi küçük etkinlikler için kayıt toplamak ve kontenjanın aşılmasını önlemek. Dersin odağı DevOps
-olduğu için uygulamayı 5 temel fonksiyonla sınırladım. Kullanıcı girişi yok; etkinliği oluşturan da kayıt olan da
-aynı arayüzü kullanıyor.
+Üniversitede öğrencilerin ve kulüplerin kendi aralarında düzenlediği tiyatro provası, kitap sohbeti, yürüyüş gibi
+etkinlikler için kayıt toplamak ve kontenjanın aşılmasını önlemek. Dersin odağı DevOps olduğu için uygulamayı 5 temel
+fonksiyonla sınırladım. Kullanıcı girişi yok; etkinliği oluşturan da kayıt olan da aynı arayüzü kullanıyor.
 
 ## Fonksiyonel gereksinimler
 
@@ -37,7 +37,7 @@ Kullanıcı hesabı, ödeme, e-posta bildirimi, bekleme listesi, etkinlik düzen
 
 ## Demo senaryosu
 
-1. Kontenjanı 2 olan "Docker Atölyesi" oluşturulur. (F1)
+1. Kontenjanı 2 olan "Kitap Sohbeti" oluşturulur. (F1)
 2. Etkinlik listede "2 yer var" etiketiyle görünür. (F2)
 3. Ayşe ve Mehmet kaydolur, etiket "Kontenjan dolu" olur. (F3)
 4. Önceden açık kalan sayfadan Zeynep kaydolmaya çalışır ve "Kontenjan dolu (2/2)" mesajını alır. (F4)

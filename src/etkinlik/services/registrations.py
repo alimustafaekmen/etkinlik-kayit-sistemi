@@ -16,7 +16,7 @@ def register_participant(conn: Connection, event_id: int, data: dict) -> dict:
     full_name = clean_text(data, "full_name", errors, label="Ad soyad", min_len=3, max_len=100)
     email = clean_email(data, errors)
     if errors:
-        raise ValidationError("Kayıt bilgileri geçersiz.", errors)
+        raise ValidationError("Ad soyad veya e-posta hatalı. İşaretli alanları düzeltin.", errors)
 
     with transaction(conn):
         event = get_event(conn, event_id)
@@ -57,7 +57,7 @@ def cancel_registration(conn: Connection, event_id: int, data: dict) -> None:
     full_name = clean_text(data, "full_name", errors, label="Ad soyad", max_len=100)
     email = clean_email(data, errors)
     if errors:
-        raise ValidationError("Kayıt bilgileri geçersiz.", errors)
+        raise ValidationError("Ad soyad veya e-posta hatalı. İşaretli alanları düzeltin.", errors)
     if get_event(conn, event_id)["is_past"]:
         raise ValidationError("Tarihi geçmiş bir etkinlikte kayıt iptal edilemez.")
     row = conn.execute(

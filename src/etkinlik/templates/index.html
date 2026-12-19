@@ -4,7 +4,11 @@
 
 {% block content %}
 <div class="page-head">
-  <h1>{% if query %}“{{ query }}” için {{ total }} sonuç{% else %}Yaklaşan etkinlikler{% endif %}</h1>
+  <div>
+    <h1>{% if query %}“{{ query }}” için {{ total }} sonuç{% else %}Yaklaşan etkinlikler{% endif %}</h1>
+    {% if query and total %}<a href="{{ url_for('web.index') }}">← Tüm etkinlikler</a>
+    {% elif not query %}<p class="muted">Öğrencilerin ve kulüplerin etkinlikleri. Üye olmadan katılabilirsiniz.</p>{% endif %}
+  </div>
   <form class="search" method="get" action="{{ url_for('web.index') }}" role="search">
     <label class="visually-hidden" for="q">Etkinlik adı veya konum</label>
     <input id="q" type="search" name="q" value="{{ query }}" placeholder="Etkinlik adı veya konum" maxlength="100">
@@ -17,7 +21,7 @@
 {% elif not query %}
 <div class="panel empty">
   <h2>Şu an yaklaşan etkinlik yok</h2>
-  <p class="muted">Yeni bir etkinlik ekleyin, katılımcılar buradan kaydolsun.</p>
+  <p class="muted">İlkini siz ekleyin: prova, sohbet, yürüyüş, ne isterseniz.</p>
   <a class="btn btn-primary" href="{{ url_for('web.new_event') }}">Etkinlik ekle</a>
 </div>
 {% elif not past %}

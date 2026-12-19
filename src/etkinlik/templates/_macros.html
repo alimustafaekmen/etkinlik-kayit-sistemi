@@ -17,7 +17,7 @@
     <div>
       <h2><a href="{{ url_for('web.event_detail', event_id=event.id) }}">{{ event.title }}</a></h2>
       <p>{{ d.weekday }} {{ d.time }}, {{ event.location }}</p>
-      {% if show_desc and event.description %}<p class="desc muted small">{{ event.description | truncate(110) }}</p>{% endif %}
+      {% if show_desc and event.description %}<p class="desc muted small">{{ event.description }}</p>{% endif %}
     </div>
     {{ seats(event) }}
   </li>

@@ -35,8 +35,8 @@ def make_event(client):
 
     def _make(**overrides):
         payload = {
-            "title": "DevOps Buluşması",
-            "location": "Beykoz Kampüsü",
+            "title": "Kitap Sohbeti",
+            "location": "Kütüphane",
             "event_date": "2030-05-20T19:00",
             "capacity": 2,
         }

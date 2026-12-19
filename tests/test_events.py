@@ -5,22 +5,22 @@ import pytest
 from etkinlik.errors import ValidationError
 from etkinlik.services.events import validate_event
 
-VALID = {"title": "Docker Atölyesi", "location": "Lab 2", "event_date": "2030-01-15T14:30", "capacity": "20"}
+VALID = {"title": "Tiyatro Provası", "location": "Salon", "event_date": "2030-01-15T14:30", "capacity": "20"}
 
 
 def test_etkinlik_olusturma_201_ve_doluluk_bilgisi(client):
     response = client.post("/api/events", json=VALID)
     assert response.status_code == 201
     event = response.get_json()["event"]
-    assert event["title"] == "Docker Atölyesi"
+    assert event["title"] == "Tiyatro Provası"
     assert event["registered_count"] == 0
     assert event["remaining_seats"] == 20
     assert response.headers["Location"] == f"/api/events/{event['id']}"
 
 
 def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
-    cleaned = validate_event({**VALID, "title": "  Docker Atölyesi  "})
-    assert cleaned["title"] == "Docker Atölyesi"
+    cleaned = validate_event({**VALID, "title": "  Tiyatro Provası  "})
+    assert cleaned["title"] == "Tiyatro Provası"
     assert cleaned["capacity"] == 20
 
 
@@ -75,18 +75,18 @@ def test_liste_tarihe_gore_sirali_ve_kalan_yer_dogru(client, make_event, registe
 @pytest.mark.parametrize(
     ("query", "titles"),
     [
-        ("docker", ["Docker Atölyesi"]),
+        ("tiyatro", ["Tiyatro Provası"]),
         ("AMFİ", ["Bahar Şenliği"]),  # konumda da arar
         ("şenliği", ["Bahar Şenliği"]),
         ("SENLIGI", ["Bahar Şenliği"]),  # Türkçe karakter yazmadan
-        ("MÜHENDİSLİK", ["Docker Atölyesi"]),
+        ("ÖĞRENCİ", ["Tiyatro Provası"]),
         ("%", []),
         ("a" * 100, []),
     ],
 )
 def test_arama_buyuk_kucuk_harf_ve_turkce_karakter_ayirmaz(client, make_event, query, titles):
     """F2: ?q= ad veya konumda arar."""
-    make_event(title="Docker Atölyesi", location="Mühendislik Fakültesi")
+    make_event(title="Tiyatro Provası", location="Öğrenci Merkezi")
     make_event(title="Bahar Şenliği", location="Amfi")
     events = client.get("/api/events", query_string={"q": query}).get_json()["events"]
     assert [e["title"] for e in events] == titles

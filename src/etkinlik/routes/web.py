@@ -101,7 +101,7 @@ def register(event_id: int):
         services.register_participant(get_db(), event_id, request.form)
     except ServiceError as exc:
         return _render_detail(event_id, "register", exc)
-    flash("Kaydınız alındı. Gelemezseniz bu sayfadan iptal edebilirsiniz.", "success")
+    flash("Kaydınız alındı. Gelemezseniz bu sayfadan iptal edebilirsiniz.", "registered")
     return redirect(url_for("web.event_detail", event_id=event_id))
 
 

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kampüs etkinliklerine göz atın, kontenjan dolmadan yerinizi ayırtın.">
+  <meta name="description" content="Öğrencilerin ve kulüplerin düzenlediği etkinlikler: tiyatro provası, kitap sohbeti, yürüyüş ve daha fazlası.">
   <meta name="color-scheme" content="light dark">
   <title>{% block title %}Etkinlikler{% endblock %} · {{ config.APP_NAME }}</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=config.GIT_SHA[:7]) }}">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -15,7 +15,6 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="{{ url_for('web.index') }}">
-        <img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="28" height="28">
         <span>{{ config.APP_NAME }}</span>
       </a>
       <nav class="topnav" aria-label="Ana menü">
