@@ -7,10 +7,10 @@ GIT-01,Git deposunun oluşturulması,DevOps & Cloud,DevOps & Cloud;Git,10,23–2
 README'de proje tanımı ve 5 fonksiyon var",İlk commit: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/commit/edf84f9
 DEV-01,Gereksinimlerin belirlenmesi,Software Development,Software Development;Requirements,10,23–29 Kasım 2026,P1,2,Done,docs/gereksinimler,5 temel fonksiyon ile fonksiyonel ve fonksiyonel olmayan gereksinimler docs/requirements.md dosyasına yazılır.,"Fonksiyonel ve fonksiyonel olmayan gereksinimler listelendi
 Her fonksiyonun kabul kriteri var
-Kapsam dışı maddeler yazıldı",PR #33: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/33
+Kapsam dışı maddeler yazıldı","PR #102: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/102 (ilk hâli 27 Kasım, https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/commit/d17154d)"
 DEV-02,Mimari ve veri modeli,Software Development,Software Development;Design,10,23–29 Kasım 2026,P1,2,Done,docs/mimari,"Katmanlı yapı, API uç noktaları ve veri modeli (events, registrations) docs/architecture.md dosyasında tasarlanır.","Mimari şeması ve klasör yapısı açıklandı
 Tablolar ve alanları yazıldı
-API uç noktaları ve dönüş kodları listelendi",PR #34: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/34
+API uç noktaları ve dönüş kodları listelendi","PR #102: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/102 (ilk hâli 27 Kasım, https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/commit/acba7a6)"
 DEV-03,Proje iskeleti,Software Development,Software Development;Development,10,23–29 Kasım 2026,P1,3,Done,feature/proje-iskeleti,"Flask uygulama yapısı, ayar dosyası, SQLite bağlantısı ve /health uç noktası oluşturulur.","flask run ile uygulama açılıyor ve /health 200 dönüyor
 Tablolar ilk açılışta otomatik oluşuyor
 Ayarlar ortam değişkenlerinden okunuyor",PR #35: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/35

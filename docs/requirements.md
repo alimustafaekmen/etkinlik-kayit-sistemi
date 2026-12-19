@@ -24,6 +24,7 @@ fonksiyonla sınırladım. Kullanıcı girişi yok; etkinliği oluşturan da kay
 
 - NFR-1 Test: En az 3 otomatik test, hedef %80 kapsam.
 - NFR-2 CI: Her pull request'te lint ve testler otomatik çalışır. CI kırmızıysa merge yapılmaz.
+  Merge edilen sürüm testlerden geçince otomatik yayınlanır.
 - NFR-3 Docker: Uygulama Docker imajıyla çalışır, ayarlar ortam değişkenlerinden okunur.
 - NFR-4 Bulut: Uygulama Cloudflare'de HTTPS ile yayında. Kayıtlar SQLite'ta, yeni sürüm yüklenince silinmez.
 - NFR-5 İzleme: `/health`, `/metrics` ve JSON loglar.

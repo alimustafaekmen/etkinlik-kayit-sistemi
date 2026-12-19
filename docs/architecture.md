@@ -41,7 +41,8 @@ Durable Object içindeki SQLite da kalıcı. Bu yüzden Cloudflare'i seçtim.
 | Veritabanı | Ayrı servis gerekiyor | Uygulamanın yanında SQLite |
 
 Docker imajı da duruyor: CI'da derlenip test ediliyor, GHCR'ye gönderiliyor ve `make up` ile her bilgisayarda
-çalışıyor. Yayın adımları [deployment.md](deployment.md) dosyasında.
+çalışıyor. Merge edilen her değişiklik testlerden geçince GitHub Actions ile Cloudflare'e otomatik yükleniyor.
+Yayın adımları [deployment.md](deployment.md) dosyasında.
 
 ## Veri modeli
 
