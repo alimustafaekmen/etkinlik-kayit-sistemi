@@ -1,6 +1,6 @@
 # Haftalık İlerleme
 
-Haftanın kartları bitince Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum.
+Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum.
 
 ## Hafta 10 (23-29 Kasım)
 
@@ -37,9 +37,9 @@ Haftanın kartları bitince Kanban panosunun görüntüsünü alıp aşağıdaki
   iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun örnek etkinlikler, klasörlerin
   ve kurulumun sadeleştirilmesi
 - Devam eden: Otomatik deploy (CD-01) Cloudflare token'ını bekliyor, Cloudflare panelindeki grafikler (MON-01)
-- Sorunlar: Planladığım Render'ın ücretsiz planında disk kalıcı olmadığı için kayıtlar siliniyordu, Cloudflare'e
-  geçtim. İlk yayın bilgisayarımdaki konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve
-  veritabanını Cloudflare'in içine taşıdım. Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye
-  alıp kök klasörü 16 dosyadan 9'a indirdim.
+- Sorunlar: Küçük bir uygulama için ayrı bir PostgreSQL sunucusu gereksizdi, sadece SQLite ile devam ettim. Planladığım
+  Render'ın ücretsiz planında disk kalıcı değil, kayıtlar silinecekti; Cloudflare'e geçtim. İlk yayın bilgisayarımdaki
+  konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve veritabanını Cloudflare'in içine taşıdım.
+  Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye alıp kök klasörü 16 dosyadan 9'a indirdim.
 - Plan: Otomatik deploy, canlıda son testler, v1.0.0, rapor ve sunum
-- Kanıt: PR #74-#76, #81, #82, #84, #87, #88, #92 ve canlı site
+- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #92 ve canlı site
