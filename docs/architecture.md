@@ -38,7 +38,7 @@ edilmiştir.
 | | Render (ücretsiz) | Cloudflare (ücretsiz) |
 |---|---|---|
 | Kayıtlar | Yeniden başlatmada silinir | Kalıcı |
-| Boşta kalınca | Uykuya geçer, ilk açılış yaklaşık 1 dakika | İlk istek yaklaşık 0,2 saniye (ölçülen değer) |
+| Boşta kalınca | Uykuya geçer, ilk açılış yaklaşık 1 dakika | İlk istek kısa sürede yanıtlanır |
 | Veritabanı | Ayrı servis gerekir | Uygulamanın yanında SQLite |
 
 Cloudflare'de Docker imajı kullanılmaz. İmaj CI'da derlenip test edilir, GHCR'ye gönderilir ve yerelde `make up` ile
@@ -101,11 +101,10 @@ Son bir yer kaldığında iki kişi aynı anda kayıt olmaya çalışırsa ikisi
 için boş yer kontrolü ve kayıt tek işlemde yapılır:
 
 - Yerelde ve Docker'da işlem `BEGIN IMMEDIATE` ile başlar. Bu komut veritabanını yazmaya kilitler, ikinci kayıt
-  birincinin bitmesini bekler.
-- Cloudflare'de veritabanına sadece bir Durable Object erişir. Kayıt kodunda `await` olmadığı için bir kayıt bitmeden
-  diğeri başlamaz, ayrıca kilit gerekmez.
+  birincinin bitmesini bekler. `tests/test_registrations.py` içindeki bir test, 3 kişilik etkinliğe aynı anda 12 istek
+  göndererek yalnızca 3 kaydın alındığını doğrular.
+- Cloudflare'de bütün istekler tek bir Durable Object'e gider ve kayıtlar sırayla işlenir. Bir kayıt bitmeden diğeri
+  başlamadığı için ayrıca kilit gerekmez.
 
 Kayıt sırasında etkinliğin varlığı, tarihi, e-postanın daha önce kaydolup kaydolmadığı ve boş yer kontrol edilir. Yer yoksa
-`409 capacity_full` döner. `tests/test_registrations.py` içindeki bir test aynı anda 12 istek göndererek bu durumu
-doğrular. Uygulama Cloudflare'e taşınmadan önce ayrı bir deneme adresinde 4 kişilik etkinliğe aynı anda 40 istek
-gönderilmiş ve 4 kayıt alınmıştır.
+`409 capacity_full` döner.
