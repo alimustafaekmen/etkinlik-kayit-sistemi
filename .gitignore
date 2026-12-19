@@ -11,7 +11,9 @@ cloudflare/python_modules/
 
 # Yerel veritabanı ve ayarlar
 data/
+*.db
 .env
+.env.*
 
 # Editör ve sistem
 .DS_Store
