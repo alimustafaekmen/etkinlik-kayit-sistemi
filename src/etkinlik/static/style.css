@@ -11,17 +11,6 @@
   --off: #66726f;
   --bar: #0f5c63;     --bar-hover: #0a454b;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1616;      --surface: #172020;  --soft: #223030;
-    --text: #e6eceb;    --muted: #a6b4b2;
-    --line: #2d3a3a;    --field: #70827f;
-    --accent: #7ccbd0;  --accent-hover: #a3dde0;  --on-accent: #062a2d;
-    --warn: #f0b765;    --warn-fill: #e09a3a;
-    --bad: #f3a59d;     --bad-bg: #3a1b18;
-    --off: #8a9996;
-  }
-}
 
 /* Temel */
 *, *::before, *::after { box-sizing: border-box; }
