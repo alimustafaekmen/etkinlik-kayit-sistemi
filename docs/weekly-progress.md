@@ -4,8 +4,8 @@ Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncell
 F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün kartlarını da
 (dokümanlar, son testler, v1.0.0, rapor, teslim paketi, sunum hazırlığı, açık tema) 19 Aralık'ta bitirdim.
 
-Hafta 10 ve 12 görüntülerini hafta bitmeden aldım (27 Kasım ve 8 Aralık). Bu yüzden F2-F4 Hafta 10'un, SQLite kararı
-Hafta 12'nin görüntüsünde henüz Done değil. Hafta 14 görüntüsünü de bütün kartlar bitince, 19 Aralık'ta aldım.
+Görüntüleri hafta bitmeden aldım: Hafta 10'u 27 Kasım'da, 11'i 3 Aralık'ta, 12'yi 8 Aralık'ta, 13 ve 14'ü 19 Aralık'ta.
+Bu yüzden F2-F4 Hafta 10'un, SQLite kararı Hafta 12'nin görüntüsünde henüz Done değil.
 
 ## Hafta 10 (23-29 Kasım)
 

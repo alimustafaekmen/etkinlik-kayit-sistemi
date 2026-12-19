@@ -26,7 +26,15 @@ Diğer ekranlar: [etkinlik detayı](docs/images/event-detail.png), [form kontrol
 | F4 | Kontenjan kontrolü | "Kontenjan dolu" etiketi | `409 capacity_full` |
 | F5 | Kayıt iptali (e-posta ve ad soyad ile) | detay sayfası | `POST /api/events/<id>/registrations/cancel` |
 
-Fonksiyonel gereksinimlerin tamamı [docs/requirements.md](docs/requirements.md) dosyasında.
+## Fonksiyonel gereksinimler
+
+- F1: Ad, konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunlu. Hatalı alanlar ayrı ayrı gösterilir.
+- F2: Etkinlikler tarihe göre sıralanır, kalan yer görünür. Ad veya konuma göre arama yapılabilir.
+- F3: Ad soyad ve e-posta ile kayıt olunur. Aynı e-posta aynı etkinliğe ikinci kez kaydolamaz.
+- F4: Kontenjan dolunca yeni kayıt alınmaz, aynı anda gelen isteklerde de kontenjan aşılmaz.
+- F5: Kayıttaki e-posta ve ad soyadla iptal edilir, yer yeniden boşalır.
+
+Ayrıntılar ve diğer gereksinimler (test, güvenlik, izleme) [docs/requirements.md](docs/requirements.md) dosyasında.
 
 ## Çalıştırma
 
