@@ -47,7 +47,8 @@ make deploy
 - `/health`: veritabanı durumu ve yayındaki commit. Veritabanı okunamazsa 503 döner.
 - `/metrics`: etkinlik, kayıt ve dolu etkinlik sayısı.
 - Loglar: Cloudflare panelinde Workers > `etkinlik-app` > Logs. `request_id` veya `capacity_full` ile aranabiliyor,
-  7 gün saklanıyor. Metrics sekmesinde istek, hata ve CPU süresi var.
+  7 gün saklanıyor. Metrics sekmesinde istek, hata ve CPU süresi var. Cloudflare kod çalışırken saati durdurduğu
+  için loglardaki `duration_ms` canlıda hep 0 çıkıyor, süreler için Metrics'e bakılıyor.
 
 ## Geri alma
 

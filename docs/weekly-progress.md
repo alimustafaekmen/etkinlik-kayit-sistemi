@@ -29,3 +29,16 @@ Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları 
   verdi, paket oluştuktan sonra job'u yeniden çalıştırınca geçti.
 - Plan: Render, CD, izleme ve güvenlik kontrolleri
 - Kanıt: yeşil ve kırmızı CI çalışmaları, kapalı merge düğmesi (PR #54), GHCR imajı, Dependabot PR'ları
+
+## Hafta 13 (14-20 Aralık)
+
+- Done: Sitenin Cloudflare'de yayınlanması, `/health` ve `/metrics`, JSON loglar, güvenlik kontrolleri, Türkçe arama ve
+  iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun örnek etkinlikler, klasörlerin
+  ve kurulumun sadeleştirilmesi
+- Devam eden: Otomatik deploy (CD-01) Cloudflare token'ını bekliyor, Cloudflare panelindeki grafikler (MON-01)
+- Sorunlar: Planladığım Render'ın ücretsiz planında disk kalıcı olmadığı için kayıtlar siliniyordu, Cloudflare'e
+  geçtim. İlk yayın bilgisayarımdaki konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve
+  veritabanını Cloudflare'in içine taşıdım. Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye
+  alıp kök klasörü 18 dosyadan 9'a indirdim.
+- Plan: Otomatik deploy, canlıda son testler, v1.0.0, rapor ve sunum
+- Kanıt: PR #74-#76, #81, #82, #84, #87, #88 ve canlı site

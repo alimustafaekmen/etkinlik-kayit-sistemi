@@ -21,7 +21,7 @@ kontrol() {  # yol, beklenen HTTP kodu, yanıtta geçmesi gereken yazı
 
 echo "Smoke test: $URL"
 kontrol /health 200 '"status":"ok"'
-kontrol /health 200 "$COMMIT"
+[ -z "$COMMIT" ] || kontrol /health 200 "$COMMIT"
 kontrol / 200 "Etkinlik"
 kontrol /events/new 200 "csrf_token"
 kontrol /static/style.css 200 ".btn"
