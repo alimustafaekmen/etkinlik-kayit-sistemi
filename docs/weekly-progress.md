@@ -1,8 +1,8 @@
 # Haftalık İlerleme
 
 Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum. İşler planlandıkları haftada yazıyor;
-F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün dört kartını da
-(dokümanlar, son testler, v1.0.0, rapor) 19 Aralık'ta bitirdim.
+F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün kartlarını da
+(dokümanlar, son testler, v1.0.0, rapor, teslim paketi, sunum hazırlığı) 19 Aralık'ta bitirdim.
 
 Hafta 10 ve 12 görüntülerini hafta bitmeden aldım (27 Kasım ve 8 Aralık). Bu yüzden F2-F4 Hafta 10'un, SQLite kararı
 Hafta 12'nin görüntüsünde henüz Done değil.
@@ -42,10 +42,10 @@ Hafta 12'nin görüntüsünde henüz Done değil.
   kontrolleri, Türkçe arama ve iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun
   örnek etkinlikler, klasörlerin ve kurulumun sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi,
   main'den otomatik deploy
-- Devam eden: Teslim paketi ve sunum
+- Devam eden: -
 - Sorunlar: Küçük bir uygulama için ayrı bir PostgreSQL sunucusu gereksizdi, sadece SQLite ile devam ettim. Planladığım
   Render'ın ücretsiz planında disk kalıcı değil, kayıtlar silinecekti; Cloudflare'e geçtim. İlk yayın bilgisayarımdaki
   konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve veritabanını Cloudflare'in içine taşıdım.
   Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye alıp kök klasörü 16 dosyadan 9'a indirdim.
-- Plan: Sunum provası, dosyaların yüklenmesi
+- Plan: Sunumu süre tutarak prova etmek, teslim dosyalarını OnlineBeykoz'a yüklemek
 - Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #90, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site
