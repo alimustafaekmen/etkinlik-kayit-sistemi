@@ -1,28 +1,25 @@
 """F1 etkinlik oluşturma ve F2 listeleme testleri."""
 
-from datetime import datetime
-
 import pytest
 
 from etkinlik.errors import ValidationError
 from etkinlik.services.events import validate_event
 
-NOW = datetime(2026, 11, 27, 12, 0)
-VALID = {"title": "Docker Atölyesi", "location": "Lab 2", "event_date": "2026-12-01T19:00", "capacity": "20"}
+VALID = {"title": "Docker Atölyesi", "location": "Lab 2", "event_date": "2030-01-15T14:30", "capacity": "20"}
 
 
 def test_etkinlik_olusturma_201_ve_doluluk_bilgisi(client):
-    response = client.post("/api/events", json={**VALID, "event_date": "2030-01-15T14:30", "capacity": 50})
+    response = client.post("/api/events", json=VALID)
     assert response.status_code == 201
     event = response.get_json()["event"]
     assert event["title"] == "Docker Atölyesi"
     assert event["registered_count"] == 0
-    assert event["remaining_seats"] == 50
+    assert event["remaining_seats"] == 20
     assert response.headers["Location"] == f"/api/events/{event['id']}"
 
 
 def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
-    cleaned = validate_event({**VALID, "title": "  Docker Atölyesi  "}, NOW)
+    cleaned = validate_event({**VALID, "title": "  Docker Atölyesi  "})
     assert cleaned["title"] == "Docker Atölyesi"
     assert cleaned["capacity"] == 20
 
@@ -30,7 +27,7 @@ def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
 def test_aciklamadaki_satir_sonu_tek_karakter_sayilir():
     """F1: Tarayıcı satır sonunu iki karakter (CRLF) gönderir, 1000 sınırı buna takılmasın."""
     text = "a" * 499 + "\r\n" + "b" * 500
-    assert validate_event({**VALID, "description": text}, NOW)["description"] == text.replace("\r\n", "\n")
+    assert validate_event({**VALID, "description": text})["description"] == text.replace("\r\n", "\n")
 
 
 @pytest.mark.parametrize(
@@ -39,7 +36,7 @@ def test_aciklamadaki_satir_sonu_tek_karakter_sayilir():
         ("title", "ab"),  # en az 3 karakter
         ("location", ""),
         ("event_date", "yarın"),
-        ("event_date", "2026-11-01T10:00"),  # geçmiş tarih
+        ("event_date", "2020-01-01T10:00"),  # geçmiş tarih
         ("capacity", "0"),
         ("capacity", "on"),
         ("event_date", "9999-12-31T23:59-10:00"),  # saat dilimi çevrilirken taşıyor, 500 değil 400
@@ -48,7 +45,7 @@ def test_aciklamadaki_satir_sonu_tek_karakter_sayilir():
 )
 def test_gecersiz_alan_alan_bazli_hata_verir(field, value):
     with pytest.raises(ValidationError) as exc_info:
-        validate_event({**VALID, field: value}, NOW)
+        validate_event({**VALID, field: value})
     assert field in exc_info.value.details
 
 
@@ -95,13 +92,13 @@ def test_arama_buyuk_kucuk_harf_ve_turkce_karakter_ayirmaz(client, make_event, q
     assert [e["title"] for e in events] == titles
 
 
-def test_detay_katilimcilari_maskeli_ad_ve_eposta_ile_gosterir(client, make_event, register):
+def test_detay_katilimci_listesinde_soyad_kisaltilir_eposta_gorunmez(client, make_event, register):
     event = make_event()
-    register(event["id"], email="ali.veli@ornek.com")
+    register(event["id"])
     body = client.get(f"/api/events/{event['id']}").get_json()
     assert body["event"]["registered_count"] == 1
-    assert body["registrations"][0]["email"] == "al***@ornek.com"
     assert body["registrations"][0]["full_name"] == "Ali V."
+    assert "email" not in body["registrations"][0]
 
 
 def test_olmayan_etkinlik_404_json(client):

@@ -1,11 +1,10 @@
 """Web arayüzü testleri."""
 
 import re
-from datetime import datetime
 
 import pytest
 
-from etkinlik import create_app, services
+from etkinlik import create_app
 from etkinlik.config import DEFAULT_SECRET_KEY
 from etkinlik.routes.web import event_status, tr_date
 
@@ -17,18 +16,7 @@ FORM = {
 }
 
 
-def _past_event(conn):
-    data = {
-        "title": "Geçen Yılın Etkinliği",
-        "location": "Salon",
-        "event_date": "2020-01-01T10:00",
-        "capacity": 5,
-    }
-    return services.create_event(conn, data, now=datetime(2019, 12, 1))
-
-
-def test_ana_sayfa_yaklasanlari_gecmislerden_once_listeler(client, conn, make_event):
-    _past_event(conn)
+def test_ana_sayfa_yaklasanlari_gecmislerden_once_listeler(client, past_event, make_event):
     make_event(title="Gelecek Etkinlik")
     html = client.get("/").get_data(as_text=True)
     assert (
@@ -128,12 +116,11 @@ def test_guvenlik_basliklari_ve_request_id(client):
     assert len(response.headers["X-Request-ID"]) == 12
 
 
-def test_sayfalarda_inline_stil_ve_script_yok(client, conn, make_event, register):
+def test_sayfalarda_inline_stil_ve_script_yok(client, past_event, make_event, register):
     """CSP yüzünden sayfalarda inline stil ve script olmamalı."""
     event = make_event()
     register(event["id"])
-    past = _past_event(conn)
-    urls = ["/", "/events/new", f"/events/{event['id']}", f"/events/{past['id']}", "/olmayan-sayfa"]
+    urls = ["/", "/events/new", f"/events/{event['id']}", f"/events/{past_event}", "/olmayan-sayfa"]
     pages = [client.get(url) for url in urls] + [client.post("/events/new", data={"title": "x"})]
     for response in pages:
         html = response.get_data(as_text=True)

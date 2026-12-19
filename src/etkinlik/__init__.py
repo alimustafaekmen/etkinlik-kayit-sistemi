@@ -5,11 +5,15 @@ import logging
 from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
 
-from . import db
 from .config import DEFAULT_SECRET_KEY, Config
+from .db import close_db, get_db, init_schema
 from .errors import ServiceError
 from .logging_config import init_logging, log_rejected
+from .routes.api import api_bp
+from .routes.health import health_bp
+from .routes.web import web_bp
 from .security import init_security
+from .seed import seed_demo_data
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +56,6 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     app.config.from_object(Config)
     app.config.update(config_overrides or {})
     app.json.ensure_ascii = False  # Türkçe karakterler bozulmasın
-    app.json.compact = True  # smoke test tek satır JSON arıyor
 
     if app.config["APP_ENV"] == "production":
         # Varsayılan anahtar depoda açık, canlıda onunla açılmasın
@@ -63,13 +66,15 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     init_logging(app)  # CSRF'ten önce, reddedilen istekler de loglansın
     init_security(app)
     register_error_handlers(app)
-    db.init_app(app)
-
-    from .routes import api_bp, health_bp, web_bp
-
     app.register_blueprint(web_bp)
     app.register_blueprint(api_bp)
     app.register_blueprint(health_bp)
+
+    app.teardown_appcontext(close_db)
+    with app.app_context():
+        init_schema(get_db())
+        if app.config["SEED_DEMO_DATA"]:
+            seed_demo_data(get_db())
 
     logger.info(
         "app_started",

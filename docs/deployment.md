@@ -2,63 +2,54 @@
 
 Site Cloudflare'in ücretsiz planında çalışıyor: https://etkinlik-kayit-sistemi.pages.dev
 
-## Parçalar
-
-| Parça | Nerede | Ne yapar |
-|---|---|---|
-| Pages projesi `etkinlik-kayit-sistemi` | [cloudflare/](../cloudflare) | pages.dev adresi. CSS ve görselleri verir, diğer istekleri uygulamaya iletir |
-| Worker `etkinlik-app` | [src/worker.py](../src/worker.py), [wrangler.jsonc](../wrangler.jsonc) | Flask uygulamasını Durable Object içinde çalıştırır, veriler yanındaki SQLite'ta |
-
-Durable Object, Cloudflare'in veriyi ve kodu aynı yerde tuttuğu tek kopya nesne. Yerelde `data/events.db` dosyası ne
-işe yarıyorsa canlıda Durable Object'in SQLite'ı onu yapıyor: yeni sürüm yüklenince veya uygulama uykudan uyanınca
-kayıtlar yerinde duruyor. Kod iki ortamda da aynı, sadece veritabanı bağlantısı farklı.
-
-## İlk kurulum (bir kez)
-
-Gerekenler: `brew install uv node` ve bir Cloudflare hesabı.
-
-```bash
-npm ci --ignore-scripts
-npx wrangler login --use-keyring --scopes account:read user:read workers_scripts:write workers_tail:read pages:write
-
-# SECRET_KEY sadece ilk deploy'da, geçici dosyadan verilir
-F="$(mktemp)"; echo "SECRET_KEY=$(openssl rand -hex 32)" > "$F"
-uv run --locked --group cloudflare pywrangler deploy --secrets-file "$F"; rm -f "$F"
+```
+Tarayıcı -> pages.dev -> etkinlik-app (Flask + SQLite)
 ```
 
-Sürümler `package-lock.json`, `uv.lock` ve `pylock.toml` ile sabit. `--ignore-scripts` paketlerin kurulum sırasında
-kod çalıştırmasını engelliyor.
+| Parça | Dosyalar | Ne yapar |
+|---|---|---|
+| Pages projesi `etkinlik-kayit-sistemi` | `cloudflare/pages/` | pages.dev adresi, gelen isteği uygulamaya iletir |
+| Worker `etkinlik-app` | `cloudflare/wrangler.jsonc`, `src/worker.py` | Flask uygulamasını Durable Object içinde çalıştırır |
+
+Durable Object, kodu ve SQLite veritabanını aynı yerde tutan tek bir nesne. Yerelde `data/events.db` ne işe yarıyorsa
+canlıda onun veritabanı o işi görüyor. Yeni sürüm yüklenince kayıtlar silinmiyor.
 
 ## Yeni sürüm yayınlama
 
 ```bash
-bash scripts/deploy.sh          # canlı
-bash scripts/deploy.sh deneme   # deneme adresi, ayrı veritabanı
+make deploy
 ```
 
-Betik önce uygulamayı, sonra pages.dev'i gönderir, `/health` yeni commit'i gösterince smoke test çalıştırır.
+[deploy.sh](../cloudflare/deploy.sh) paketleri indirir, uygulamayı ve pages.dev'i gönderir. Yeni commit `/health`'te
+görününce canlıda smoke test çalıştırır.
 
-## Yerelde deneme
+Aynı ortamı önce yerelde denemek için (Cloudflare hesabı gerekmez):
 
 ```bash
-echo 'SECRET_KEY=yerel-deneme' > .dev.vars
-npm ci --ignore-scripts && uv run --locked --group cloudflare pywrangler sync
-cp -R src/etkinlik/static cloudflare/public/static
-cd cloudflare && ../node_modules/.bin/wrangler pages dev -c wrangler.jsonc -c ../wrangler.jsonc --port 8788
+bash cloudflare/deploy.sh yerel
 ```
 
-Cloudflare hesabı gerekmez. CI da her pull request'te aynı ortamı açıp smoke testi ve `scripts/race_test.sh`'i
-çalıştırır.
+## İlk kurulum (bir kez)
+
+Gerekenler: uv, Node ve ücretsiz bir Cloudflare hesabı. Node sadece Cloudflare'in komut satırı aracı wrangler için
+gerekiyor, uygulamada kullanılmıyor.
+
+```bash
+npx wrangler@4.176.0 login
+npx wrangler@4.176.0 secret put SECRET_KEY --name etkinlik-app   # uzun rastgele bir değer
+make deploy
+```
+
+`SECRET_KEY` Cloudflare'de gizli değişken olarak duruyor, depoda yok.
 
 ## İzleme
 
-- `/health`: veritabanı durumu, sürüm ve yayındaki commit. Veritabanı okunamazsa 503.
+- `/health`: veritabanı durumu ve yayındaki commit. Veritabanı okunamazsa 503 döner.
 - `/metrics`: etkinlik, kayıt ve dolu etkinlik sayısı.
-- Loglar: Cloudflare paneli > Workers > `etkinlik-app` > Logs. JSON olduğu için `request_id` veya `capacity_full` ile
-  aranabiliyor, ücretsiz planda 7 gün saklanıyor. Aynı yerdeki Metrics sekmesinde istek, hata ve CPU süresi var.
-- Docker'da: `make logs`.
+- Loglar: Cloudflare panelinde Workers > `etkinlik-app` > Logs. `request_id` veya `capacity_full` ile aranabiliyor,
+  7 gün saklanıyor. Metrics sekmesinde istek, hata ve CPU süresi var.
 
 ## Geri alma
 
-Normal yol, hatalı PR'ı `git revert` ile geri alan yeni bir PR. Acil durumda `npx wrangler rollback --name etkinlik-app`
-bir önceki sürüme döner. İkisi de kayıtları değiştirmez.
+Hatalı PR GitHub'daki Revert düğmesiyle geri alınıp yeniden yayınlanır. Acil durumda
+`npx wrangler@4.176.0 rollback --name etkinlik-app` bir önceki sürüme döner. İkisi de kayıtları değiştirmez.

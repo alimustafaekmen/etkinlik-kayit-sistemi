@@ -27,5 +27,4 @@ Her haftanın sonunda:
 
 1. Kartların durumunu ve kanıt linklerini güncelliyorum.
 2. Panonun ekran görüntüsünü `kanban/screenshots/Kanban_NN.Hafta.png` adıyla kaydediyorum.
-3. `make kanban-snapshot WEEK=NN` o haftanın görüntüsünü ve `Kanban_10-NN.Hafta.zip` dosyasını hazırlıyor, ikisini
-   OnlineBeykoz'a yüklüyorum.
+3. O haftanın görüntüsünü ve 10. haftadan bugüne bütün görüntülerin ZIP'ini OnlineBeykoz'a yüklüyorum.

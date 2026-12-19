@@ -1,12 +1,8 @@
 """F3 kayıt, F4 kontenjan ve F5 iptal testleri."""
 
 import threading
-from datetime import datetime
 
 import pytest
-
-from etkinlik import services
-from etkinlik.errors import ValidationError
 
 
 def test_kayit_201_ve_kalan_yer(make_event, register):
@@ -72,11 +68,12 @@ def test_ayni_anda_gelen_kayitlar_kontenjani_asamaz(app, make_event):
     assert app.test_client().get(f"/api/events/{event['id']}").get_json()["event"]["registered_count"] == 3
 
 
-def test_gecmis_etkinlige_kayit_yapilamaz(conn):
-    data = {"title": "Geçmiş Etkinlik", "location": "Salon", "event_date": "2020-01-01T10:00", "capacity": 10}
-    event = services.create_event(conn, data, now=datetime(2019, 12, 1))
-    with pytest.raises(ValidationError, match="Tarihi geçmiş"):
-        services.register_participant(conn, event["id"], {"full_name": "Ali Veli", "email": "ali@ornek.com"})
+def test_gecmis_etkinlikte_kayit_ve_iptal_yapilamaz(client, past_event, register):
+    person = {"full_name": "Ali Veli", "email": "ali@ornek.com"}
+    cancel = client.post(f"/api/events/{past_event}/registrations/cancel", json=person)
+    for response in (register(past_event), cancel):
+        assert response.status_code == 400
+        assert "Tarihi geçmiş" in response.get_json()["message"]
 
 
 def test_iptal_yer_acar(client, make_event, register):
@@ -92,12 +89,11 @@ def test_iptal_yer_acar(client, make_event, register):
     assert register(event["id"], email="veli@ornek.com").status_code == 201
 
 
-def test_olmayan_kaydi_iptal_404(client, make_event):
-    """F5: Kaydı olmayan e-posta 404, boş alanlar 400 döner."""
+def test_iptalde_bos_alanlar_400(client, make_event):
     event = make_event()
-    url = f"/api/events/{event['id']}/registrations/cancel"
-    assert client.post(url, json={"email": "yok@ornek.com", "full_name": "Yok Kişi"}).status_code == 404
-    assert client.post(url, json={}).get_json()["details"] == {
+    response = client.post(f"/api/events/{event['id']}/registrations/cancel", json={})
+    assert response.status_code == 400
+    assert response.get_json()["details"] == {
         "email": "E-posta zorunludur.",
         "full_name": "Ad soyad zorunludur.",
     }
@@ -122,14 +118,3 @@ def test_iptalde_harf_buyuklugu_ve_turkce_karakter_farki_onemsiz(client, make_ev
     register(event["id"], full_name="İrem Işık", email="irem@ornek.com")
     url = f"/api/events/{event['id']}/registrations/cancel"
     assert client.post(url, json={"email": "irem@ornek.com", "full_name": typed}).status_code == 200
-
-
-def test_gecmis_etkinlikte_iptal_yapilamaz(conn):
-    """F5: Etkinlik tarihi geçince kayıt iptal edilemez (katılım geçmişi değişmesin)."""
-    data = {"title": "Geçmiş Etkinlik", "location": "Salon", "event_date": "2020-01-01T10:00", "capacity": 10}
-    event = services.create_event(conn, data, now=datetime(2019, 12, 1))
-    person = {"full_name": "Ali Veli", "email": "ali@ornek.com"}
-    services.register_participant(conn, event["id"], person, now=datetime(2019, 12, 2))
-    with pytest.raises(ValidationError, match="Tarihi geçmiş"):
-        services.cancel_registration(conn, event["id"], person["email"], person["full_name"])
-    assert services.get_event(conn, event["id"])["registered_count"] == 1

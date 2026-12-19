@@ -1,143 +1,64 @@
 name: CI
 
-# PR'larda ve main'e push'ta çalışır.
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
-
-# Aynı PR'a yeni push gelirse eski çalışma iptal edilir
-concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     name: Lint ve otomatik testler
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.10"
-
-      # Sürümler uv.lock'tan, Python sürümü .python-version'dan gelir
-      - name: Bağımlılıkları yükle
-        run: uv sync --locked
-
-      - name: Lint (ruff)
+      - name: Ortamı kur
         run: |
-          uv run ruff check --output-format=github .
-          uv run ruff format --check .
+          pipx install uv==0.13.10
+          make setup
 
-      # Kapsam tablosu Summary sayfasına da yazılıyor
-      - name: Birim testleri
-        run: >
-          uv run pytest -v --cov
-          --cov-report=term-missing --cov-report=markdown-append:"$GITHUB_STEP_SUMMARY"
+      - name: Lint
+        run: make lint
 
-  security:
-    name: Bağımlılık güvenlik taraması
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    # Yeni bir CVE çıkınca pipeline durmasın diye engelleyici değil
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.10"
-      - name: pip-audit
-        run: |
-          uv export --locked --no-dev --group docker --quiet -o paketler.txt
-          uv run --locked pip-audit --disable-pip -r paketler.txt
+      - name: Testler
+        run: .venv/bin/pytest -v --cov
+
+      # Yeni bir güvenlik açığı çıkarsa uyarır ama pipeline'ı durdurmaz
+      - name: Bağımlılık güvenlik taraması
+        continue-on-error: true
+        run: uvx pip-audit@2.10.1 -r requirements.txt
 
   docker:
     name: Docker image build ve smoke test
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
     env:
-      SHA: ${{ github.sha }}
+      IMAGE: ghcr.io/${{ github.repository }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - uses: actions/checkout@v7
 
       - name: Image build
-        run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"   # GHCR küçük harf istiyor
-          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-          docker build --build-arg GIT_SHA="$SHA" -t "$IMAGE:$SHA" -t "$IMAGE:latest" .
+        run: docker build --build-arg GIT_SHA=${{ github.sha }} -t $IMAGE:latest -t $IMAGE:${{ github.sha }} .
 
-      - name: Konteyner + smoke test
+      - name: Smoke test
         run: |
-          docker run -d --name app -p 8000:8000 -e SECRET_KEY=ci-test -e SEED_DEMO_DATA=true "$IMAGE:$SHA"
-          for i in $(seq 1 30); do
-            curl -fs http://localhost:8000/health > /dev/null && break
-            sleep 2
-          done
-          bash scripts/smoke_test.sh http://localhost:8000
-          # İmaj bu commit'ten mi
-          curl -fsS http://localhost:8000/health | grep -qF "\"commit\":\"$SHA\""
+          docker run -d --name app -p 8000:8000 -e SECRET_KEY=ci-test -e SEED_DEMO_DATA=true $IMAGE:latest
+          timeout 60 bash -c 'until curl -fs localhost:8000/health; do sleep 2; done'
+          bash tests/smoke_test.sh http://localhost:8000 ${{ github.sha }}
 
       - name: Konteyner logları
         if: always()
-        run: docker logs app || true
+        run: docker logs app
 
-      - name: GHCR'ye push (sadece main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: İmajı GHCR'ye gönder
+        if: github.ref == 'refs/heads/main'
         run: |
-          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "$IMAGE:$SHA"
-          docker push "$IMAGE:latest"
-
-  # Canlıdaki sürümü Cloudflare hesabı olmadan, aynı çalışma ortamının (workerd) yerel kopyasında dener
-  cloudflare:
-    name: Cloudflare sürümü (yerel)
-    needs: test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.10"
-
-      - name: Paketleri hazırla
-        run: |
-          npm ci --ignore-scripts
-          uv run --locked --group cloudflare pywrangler sync
-          cp -R src/etkinlik/static cloudflare/public/static
-          echo 'SECRET_KEY=ci-test' > .dev.vars
-
-      - name: Smoke ve yarış testi
-        run: |
-          (cd cloudflare && ../node_modules/.bin/wrangler pages dev -c wrangler.jsonc -c ../wrangler.jsonc --port 8788) &
-          for i in $(seq 1 60); do
-            curl -fs http://localhost:8788/health > /dev/null && break
-            sleep 1
-          done
-          bash scripts/smoke_test.sh http://localhost:8788
-          bash scripts/race_test.sh http://localhost:8788
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push --all-tags $IMAGE

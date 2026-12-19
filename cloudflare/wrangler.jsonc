@@ -1,21 +1,17 @@
-// pages.dev adresi: CSS ve görselleri kendisi verir, diğer istekleri uygulamaya iletir.
+// Flask uygulaması: Python Worker içinde, kendi SQLite veritabanı olan bir Durable Object
 {
-  "$schema": "../node_modules/wrangler/config-schema.json",
-  "name": "etkinlik-kayit-sistemi",
-  "pages_build_output_dir": "public",
-  "compatibility_date": "2026-12-16",
-  "send_metrics": false,
-  "vars": { "DB": "main" },
+  "name": "etkinlik-app",
+  "main": "../src/worker.py",
+  "compatibility_date": "2026-12-16", // Python 3.14
+  "compatibility_flags": ["python_workers"],
+  "rules": [{ "type": "Data", "globs": ["**/*.css", "**/*.svg"], "fallthrough": true }], // CSS ve simge de yüklensin
+  "workers_dev": false, // kendi adresi yok, istekler pages.dev'den geliyor
+  "preview_urls": false,
   "durable_objects": {
-    "bindings": [{ "name": "APP", "class_name": "EtkinlikApp", "script_name": "etkinlik-app" }]
+    "bindings": [{ "name": "APP", "class_name": "EtkinlikApp" }],
+    "code_update_strategy": { "mode": "immediate" } // yeni sürüm hemen geçerli olsun
   },
-  // Deneme yayını (main dışındaki branch) ayrı bir veritabanı kullanır
-  "env": {
-    "preview": {
-      "vars": { "DB": "deneme" },
-      "durable_objects": {
-        "bindings": [{ "name": "APP", "class_name": "EtkinlikApp", "script_name": "etkinlik-app" }]
-      }
-    }
-  }
+  "exports": { "EtkinlikApp": { "type": "durable-object", "storage": "sqlite" } },
+  "vars": { "GIT_SHA": "unknown" }, // deploy sırasında commit yazılıyor
+  "observability": { "enabled": true } // loglar Cloudflare panelinde
 }

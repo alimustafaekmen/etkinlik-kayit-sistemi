@@ -18,7 +18,7 @@ def _json_body() -> dict:
 
 @api_bp.get("/events")
 def list_events():
-    events = services.list_events(get_db(), request.args.get("q"))
+    events = services.list_events(get_db(), request.args.get("q", ""))
     return jsonify(count=len(events), events=events)
 
 
@@ -45,7 +45,6 @@ def register(event_id: int):
 
 @api_bp.post("/events/<int:event_id>/registrations/cancel")
 def cancel(event_id: int):
-    # gövde: email, full_name
-    body = _json_body()
-    services.cancel_registration(get_db(), event_id, body.get("email"), body.get("full_name"))
+    # gövde: full_name, email
+    services.cancel_registration(get_db(), event_id, _json_body())
     return jsonify(message="Kayıt iptal edildi.")

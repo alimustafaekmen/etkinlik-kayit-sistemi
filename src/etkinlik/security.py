@@ -41,6 +41,5 @@ def init_security(app: Flask) -> None:
 
     @app.after_request
     def _add_security_headers(response):
-        for name, value in SECURITY_HEADERS.items():
-            response.headers.setdefault(name, value)
+        response.headers.update(SECURITY_HEADERS)
         return response
