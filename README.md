@@ -75,12 +75,13 @@ curl -X POST http://localhost:8000/api/events/8/registrations -H 'Content-Type: 
 Hatalı isteklerde `{"error": "...", "message": "..."}` döner. Bütün adresler [docs/architecture.md](docs/architecture.md)
 dosyasında.
 
-## CI
+## CI/CD
 
 Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışıyor:
 
 1. Ruff, pytest (en az %80 kapsam) ve pip-audit
 2. Docker imajı ve çalışan konteynerde smoke test, main'de imaj GHCR'ye gönderiliyor
+3. main'de ikisi de geçerse Cloudflare'e deploy ve canlı sitede smoke test
 
 main korumalı, CI geçmeden merge yapılamıyor.
 

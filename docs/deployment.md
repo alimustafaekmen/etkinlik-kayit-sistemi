@@ -16,12 +16,14 @@ canlıda onun veritabanı o işi görüyor. Yeni sürüm yüklenince kayıtlar s
 
 ## Yeni sürüm yayınlama
 
-```bash
-make deploy
-```
+PR main'e merge edilince [ci.yml](../.github/workflows/ci.yml) içindeki deploy işi kendiliğinden çalışır. Testler veya
+Docker işi geçmezse başlamaz. Elle yayınlamak için `make deploy`.
 
-[deploy.sh](../cloudflare/deploy.sh) paketleri indirir, uygulamayı ve pages.dev'i gönderir. Yeni commit `/health`'te
-görününce canlıda smoke test çalıştırır.
+İkisi de [deploy.sh](../cloudflare/deploy.sh) betiğini kullanır: paketleri indirir, uygulamayı ve pages.dev'i gönderir,
+yeni commit `/health`'te görününce canlıda smoke test çalıştırır.
+
+GitHub'ın Cloudflare'e bağlanması için `production` ortamında iki secret var: `CLOUDFLARE_API_TOKEN` (sadece Workers ve
+Pages düzenleme yetkisi) ve `CLOUDFLARE_ACCOUNT_ID`. Bu ortam sadece main'den kullanılabiliyor.
 
 Aynı ortamı önce yerelde denemek için (Cloudflare hesabı gerekmez):
 
