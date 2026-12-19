@@ -64,7 +64,7 @@ def parse_capacity(data: dict, errors: dict) -> int:
         errors["capacity"] = "Kontenjan tam sayı olmalıdır."
         return 0
     if not 1 <= capacity <= 10_000:
-        errors["capacity"] = "Kontenjan 1 ile 10000 arasında olmalıdır."
+        errors["capacity"] = "Kontenjan 1 ile 10.000 arasında olmalıdır."
     return capacity
 
 

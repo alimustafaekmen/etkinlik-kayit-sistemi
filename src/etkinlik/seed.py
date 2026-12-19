@@ -19,22 +19,21 @@ LAST_NAMES = ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Aydın", "Öztür
 
 # (bugüne göre gün, saat, kayıtlı kişi, ad, konum, kontenjan, açıklama), negatif gün = geçmiş etkinlik
 DEMO_EVENTS = [
-    (-4, 14, 26, "Python ile Web API Geliştirme", "Mühendislik Fakültesi, Lab 2", 30,
-     "Flask ile adım adım bir REST API yazdık: yönlendirme, doğrulama, hata yönetimi ve pytest ile test."),
-    (10, 14, 12, "Docker ile Konteyner Atölyesi", "Mühendislik Fakültesi, Lab 2", 12,
-     "Dockerfile yazmaktan çok aşamalı imajlara kadar uygulamalı atölye. Kendi bilgisayarınızı getirin, "
-     "Docker Desktop kurulu olsun."),
-    (13, 19, 18, "GitHub Actions ile CI/CD", "Online (Zoom)", 20,
-     "Her push'ta testleri çalıştıran, Docker imajı derleyen ve otomatik deploy yapan bir pipeline "
-     "kuruyoruz."),
-    (18, 18, 23, "Bulut Bilişime Giriş: Uygulamayı Yayına Alma", "Konferans Salonu", 40,
-     "PaaS nedir, ne zaman tercih edilir? Küçük bir Flask uygulamasını ücretsiz bir bulut "
-     "platformunda canlıya alıyoruz."),
-    (25, 13, 38, "Yazılım Kariyer Günü", "Konferans Salonu", 150,
-     "Sektörden mühendislerle staj, ilk iş başvurusu ve DevOps kariyeri üzerine panel ve soru-cevap."),
-    (32, 10, 16, "24 Saatlik Hackathon", "Kütüphane Etkinlik Alanı", 60,
-     "3-4 kişilik takımlarla kampüs sorunlarına çözüm üreten projeler geliştiriyoruz. Yemek ve "
-     "mentor desteği bizden."),
+    (-4, 17, 14, "Satranç Turnuvası", "Öğrenci Merkezi, Kantin Üstü", 16,
+     "Beş tur oynadık, ilk üçe kitap hediye ettik. Bir sonraki turnuva bahar döneminde."),
+    (10, 18, 12, "Tiyatro Provası: Keşanlı Ali Destanı", "Kültür Merkezi, Prova Salonu", 12,
+     "Bahar gösterisi için ilk okuma provası. Daha önce sahneye çıkmış olmanız gerekmiyor, rolleri birlikte "
+     "dağıtacağız."),
+    (11, 17, 13, "Kitap Sohbeti: Kürk Mantolu Madonna", "Kütüphane, Grup Odası 2", 15,
+     "Kitabı bitirmiş olmanız şart değil. Sevdiğiniz bir cümleyle gelin, çay bizden."),
+    (17, 19, 46, "Film Gecesi: Babam ve Oğlum", "Konferans Salonu", 80,
+     "Filmden sonra isteyenlerle kısa bir sohbet yapacağız. Patlamış mısırınızı getirin."),
+    (19, 18, 17, "Akustik Müzik Buluşması", "Öğrenci Merkezi, Kafeterya", 30,
+     "Enstrümanı olan getirsin, olmayan dinlemeye gelsin. Sahne herkese açık."),
+    (22, 9, 16, "Belgrad Ormanı Yürüyüşü", "Buluşma yeri: Ana Kapı", 25,
+     "Yaklaşık 8 km, sakin tempolu bir yürüyüş. Spor ayakkabı, su ve sandviç yeter."),
+    (24, 18, 4, "İngilizce Konuşma Saati", "Yabancı Diller, Z-04", 10,
+     "Seviye fark etmez, hata yapmak serbest. Her hafta farklı bir konu seçip bir saat konuşuyoruz."),
 ]
 # fmt: on
 

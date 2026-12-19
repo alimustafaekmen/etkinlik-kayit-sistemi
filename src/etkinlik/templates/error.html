@@ -2,8 +2,8 @@
 {% block title %}Hata {{ code }}{% endblock %}
 {% block content %}
 <section class="panel empty">
-  <h1>{% if code == 404 %}Sayfa bulunamadı{% elif code >= 500 %}Bir sorun oluştu{% else %}İstek tamamlanamadı{% endif %}</h1>
-  <p class="muted">{{ message }}</p>
+  <h1>{% if code == 404 %}{{ message }}{% elif code >= 500 %}Bir sorun oluştu{% else %}İstek tamamlanamadı{% endif %}</h1>
+  {% if code != 404 %}<p class="muted">{{ message }}</p>{% endif %}
   <a class="btn btn-primary" href="{{ url_for('web.index') }}">Etkinliklere dön</a>
 </section>
 {% endblock %}

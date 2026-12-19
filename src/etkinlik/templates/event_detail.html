@@ -21,6 +21,9 @@
       <p class="hint">Etkinlik sona erdi, kayıt ve iptal kapalı.</p>
     {% elif event.is_full %}
       <p class="hint">Biri kaydını iptal ederse burada yeniden kayıt formu açılır.</p>
+    {% elif get_flashed_messages(category_filter=["registered"]) %}
+      <p><strong>Bu etkinliğe kaydoldunuz.</strong></p>
+      <a class="btn btn-block" href="{{ url_for('web.event_detail', event_id=event.id) }}">Başka birini kaydet</a>
     {% else %}
     <form method="post" action="{{ url_for('web.register', event_id=event.id) }}" novalidate>
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
