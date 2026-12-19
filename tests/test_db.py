@@ -34,7 +34,6 @@ def test_gecersiz_satir_veritabanina_yazilamaz(conn, sql, values):
 
 
 def test_hata_olursa_transaction_geri_alinir(conn):
-    """Hata olursa INSERT geri alınır."""
     with pytest.raises(RuntimeError), transaction(conn):
         conn.execute(EVENT_SQL, ("Etkinlik", "Salon", "2030-01-01T10:00", 1))
         raise RuntimeError("iptal")

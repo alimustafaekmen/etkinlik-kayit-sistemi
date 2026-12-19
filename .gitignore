@@ -28,6 +28,6 @@ data/
 # Kişisel notlar
 private/
 
-# Teslim paketleri (OnlineBeykoz'a yükleniyor)
-submission/dist/
+# Teslim dosyaları (OnlineBeykoz'a yükleniyor)
+submission/
 *.zip

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Haftalık OnlineBeykoz teslim dosyalarını submission/dist/haftalik/Hafta_NN/ altına hazırlar:
+# Haftalık OnlineBeykoz dosyalarını submission/dist/haftalik/Hafta_NN/ altına hazırlar:
 #   Kanban_NN.Hafta.png               o haftanın pano görüntüsü
 #   Kanban_10-NN.Hafta.zip            10. haftadan o haftaya kadarki tüm pano görüntüleri
 # Kullanım: bash scripts/kanban_snapshot.sh NN  (veya make kanban-snapshot WEEK=NN)

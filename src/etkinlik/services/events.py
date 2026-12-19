@@ -87,7 +87,7 @@ def get_event(conn: Connection, event_id: int, now: datetime | None = None) -> d
 
 
 def get_stats(conn: Connection) -> dict:
-    """/metrics için iş metrikleri."""
+    """/metrics için sayılar."""
     events = list_events(conn)
     return {
         "events_total": len(events),

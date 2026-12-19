@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 @health_bp.get("/health")
 def health():
-    """Render ve Docker HEALTHCHECK kullanıyor. Veritabanına ulaşılamazsa 503."""
+    """Docker HEALTHCHECK ve deploy sonrası kontrol kullanıyor. Veritabanı okunamazsa 503."""
     cfg = current_app.config
     try:
         get_db().execute("SELECT COUNT(*) AS n FROM events").fetchone()
@@ -27,16 +27,11 @@ def health():
         "version": cfg["APP_VERSION"],
         "commit": cfg["GIT_SHA"],
         "environment": cfg["APP_ENV"],
-        "uptime_seconds": current_app.extensions["metrics"].uptime_seconds(),
     }
     return jsonify(body), 200 if database_ok else 503
 
 
 @health_bp.get("/metrics")
 def metrics():
-    request_metrics = current_app.extensions["metrics"]
-    return jsonify(
-        uptime_seconds=request_metrics.uptime_seconds(),
-        http=request_metrics.snapshot(),
-        business=services.get_stats(get_db()),
-    )
+    """Uygulamanın kendi sayıları. İstek sayısı ve süreler loglardan ve Cloudflare panelinden izleniyor."""
+    return jsonify(services.get_stats(get_db()))

@@ -44,6 +44,8 @@ DEMO_EVENTS = [
 def seed_demo_data(conn) -> None:
     if conn.execute("SELECT COUNT(*) AS n FROM events").fetchone()["n"] > 0:
         return  # uygulama her açılışta çağırıyor, veri varsa dokunma
+    service_logger = logging.getLogger("etkinlik.services")
+    service_logger.setLevel(logging.WARNING)  # her demo kaydı için ayrı log satırı yazılmasın
     for index, (days, hour, registered, title, location, capacity, description) in enumerate(DEMO_EVENTS):
         start = (local_now() + timedelta(days=days)).replace(hour=hour, minute=0)
         # Servis geçmiş tarihi reddettiği için "şu an" olarak etkinlikten bir gün öncesini veriyorum
@@ -52,6 +54,7 @@ def seed_demo_data(conn) -> None:
         event = create_event(conn, {**data, "event_date": start.strftime(DATE_FORMAT)}, now=now)
         for person in _people(registered, seed=index):
             register_participant(conn, event["id"], person, now=now)
+    service_logger.setLevel(logging.NOTSET)
     # Geçmiş etkinliğin kayıtları etkinlikten sonra görünmesin diye hepsi bir hafta öncesine alınıyor
     for table, column in (("events", "created_at"), ("registrations", "registered_at")):
         conn.execute(f"UPDATE {table} SET {column} = strftime('%Y-%m-%dT%H:%M:%SZ', {column}, '-7 days')")

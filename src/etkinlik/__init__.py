@@ -4,7 +4,6 @@ import logging
 
 from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
-from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import db
 from .config import DEFAULT_SECRET_KEY, Config
@@ -59,8 +58,7 @@ def create_app(config_overrides: dict | None = None) -> Flask:
         # Varsayılan anahtar depoda açık, canlıda onunla açılmasın
         if app.config["SECRET_KEY"] in (None, "", DEFAULT_SECRET_KEY):
             raise RuntimeError("Canlı ortamda SECRET_KEY tanımlanmalı (varsayılan anahtarla açılmaz).")
-        # Render proxy arkasında, gerçek istemci IP'si X-Forwarded-For'da
-        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+        app.config["SESSION_COOKIE_SECURE"] = True  # çerez sadece HTTPS ile gider
 
     init_logging(app)  # CSRF'ten önce, reddedilen istekler de loglansın
     init_security(app)

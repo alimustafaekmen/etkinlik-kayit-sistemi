@@ -4,14 +4,11 @@ name: etkinlik-kayit-sistemi
 
 services:
   web:
-    build:
-      context: .
-      args:
-        GIT_SHA: local
+    build: .
     image: etkinlik-kayit-sistemi:local
     container_name: etkinlik-kayit-sistemi
     ports:
-      - "${PORT:-8000}:8000"   # 8000 doluysa: PORT=8080 docker compose up -d
+      - "127.0.0.1:${PORT:-8000}:8000"   # 8000 doluysa: PORT=8080 docker compose up -d
     environment:
       # Yerelde HTTPS yok, bu yüzden development
       APP_ENV: development

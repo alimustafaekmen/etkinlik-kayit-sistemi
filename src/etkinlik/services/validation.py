@@ -5,15 +5,13 @@ import unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from ..config import Config
-
-TIMEZONE = ZoneInfo(Config.APP_TIMEZONE)
+TIMEZONE = ZoneInfo("Europe/Istanbul")
 DATE_FORMAT = "%Y-%m-%dT%H:%M"  # HTML datetime-local biçimi
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}")
 
 
 def local_now() -> datetime:
-    """Uygulama saat dilimine göre şu an (dakika hassasiyetinde)."""
+    """İstanbul saatiyle şu an (saniyesiz)."""
     return datetime.now(TIMEZONE).replace(tzinfo=None, second=0, microsecond=0)
 
 

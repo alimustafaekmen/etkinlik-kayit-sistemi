@@ -23,8 +23,9 @@ PR açıklamasına `Closes #<issue>` yazınca PR merge olduğunda kart Done'a ge
 
 ## Haftalık rutin
 
-Her pazar:
+Her haftanın sonunda:
 
 1. Kartların durumunu ve kanıt linklerini güncelliyorum.
-2. Panonun ekran görüntüsünü `kanban/screenshots/Kanban_NN.Hafta.png` olarak kaydediyorum.
-3. `bash scripts/kanban_snapshot.sh NN` ile teslim dosyalarını hazırlayıp OnlineBeykoz'a yüklüyorum.
+2. Panonun ekran görüntüsünü `kanban/screenshots/Kanban_NN.Hafta.png` adıyla kaydediyorum.
+3. `make kanban-snapshot WEEK=NN` o haftanın görüntüsünü ve `Kanban_10-NN.Hafta.zip` dosyasını hazırlıyor, ikisini
+   OnlineBeykoz'a yüklüyorum.

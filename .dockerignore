@@ -1,28 +1,6 @@
-# İmaja sadece src/, deploy/ ve requirements.txt giriyor
-.git
-.github
-.venv
-venv
+# İmaja sadece bunlar giriyor
+*
+!src
+!pyproject.toml
+!uv.lock
 **/__pycache__
-**/*.py[cod]
-**/.DS_Store
-.pytest_cache
-.ruff_cache
-.coverage
-htmlcov
-data/
-**/*.db
-**/*.db-*
-tests/
-docs/
-kanban/
-submission/
-private/
-scripts/
-*.md
-*.pdf
-*.rtf
-*.png
-*.zip
-.env
-.env.*
