@@ -29,6 +29,12 @@ def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
     assert cleaned["capacity"] == 20
 
 
+def test_aciklamadaki_satir_sonu_tek_karakter_sayilir():
+    """F1: Tarayıcı satır sonunu iki karakter (CRLF) gönderir, 1000 sınırı buna takılmasın."""
+    text = "a" * 499 + "\r\n" + "b" * 500
+    assert validate_event({**VALID, "description": text}, NOW)["description"] == text.replace("\r\n", "\n")
+
+
 @pytest.mark.parametrize(
     ("field", "value"),
     [
@@ -74,14 +80,24 @@ def test_liste_tarihe_gore_sirali_ve_kalan_yer_dogru(client, make_event, registe
     assert body["events"][0]["remaining_seats"] == 2
 
 
-def test_arama_ad_veya_konuma_gore_buyuk_kucuk_harf_duyarsiz(client, make_event):
+@pytest.mark.parametrize(
+    ("query", "titles"),
+    [
+        ("docker", ["Docker Atölyesi"]),
+        ("AMFİ", ["Bahar Şenliği"]),  # konumda da arar
+        ("şenliği", ["Bahar Şenliği"]),
+        ("SENLIGI", ["Bahar Şenliği"]),  # Türkçe karakter yazmadan
+        ("MÜHENDİSLİK", ["Docker Atölyesi"]),
+        ("%", []),
+        ("a" * 100, []),
+    ],
+)
+def test_arama_buyuk_kucuk_harf_ve_turkce_karakter_ayirmaz(client, make_event, query, titles):
     """F2: ?q= ad veya konumda arar."""
-    make_event(title="Docker Atölyesi", location="Lab 2")
-    make_event(title="Kariyer Günü", location="Amfi")
-    assert [e["title"] for e in client.get("/api/events?q=docker").get_json()["events"]] == [
-        "Docker Atölyesi"
-    ]
-    assert [e["title"] for e in client.get("/api/events?q=AMFI").get_json()["events"]] == ["Kariyer Günü"]
+    make_event(title="Docker Atölyesi", location="Mühendislik Fakültesi")
+    make_event(title="Bahar Şenliği", location="Amfi")
+    events = client.get("/api/events", query_string={"q": query}).get_json()["events"]
+    assert [e["title"] for e in events] == titles
 
 
 def test_detay_katilimcilari_maskeli_ad_ve_eposta_ile_gosterir(client, make_event, register):
@@ -97,7 +113,8 @@ def test_detay_katilimcilari_maskeli_ad_ve_eposta_ile_gosterir(client, make_even
 def test_olmayan_etkinlik_404_json(client):
     """F2: Olmayan etkinlik ve API yolu 404 JSON döner."""
     assert client.get("/api/events/9999").get_json()["error"] == "not_found"
-    assert client.get("/api/events/9223372036854775808").status_code == 404  # SQLite'ta da 500 değil
+    for event_id in (2**53 - 1, 2**63):  # çok büyük sayıda da 500 değil 404
+        assert client.get(f"/api/events/{event_id}").status_code == 404
     response = client.get("/api/olmayan")
     assert response.status_code == 404
     assert response.get_json()["error"] == "not_found"

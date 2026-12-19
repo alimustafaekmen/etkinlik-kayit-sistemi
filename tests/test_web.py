@@ -148,7 +148,8 @@ def test_etkinlik_durum_etiketi(registered, capacity, is_past, expected):
     assert event_status(event) == expected
 
 
-def test_canlida_varsayilan_secret_key_ile_acilmaz():
-    """production'da SECRET_KEY verilmezse uygulama hiç açılmaz."""
+@pytest.mark.parametrize("secret_key", [DEFAULT_SECRET_KEY, "", None])
+def test_canlida_secret_key_verilmezse_acilmaz(secret_key):
+    """Varsayılan anahtar depoda herkese açık, canlıda onunla (veya boş) açılmamalı."""
     with pytest.raises(RuntimeError, match="SECRET_KEY tanımlanmalı"):
-        create_app({"APP_ENV": "production", "SECRET_KEY": DEFAULT_SECRET_KEY})
+        create_app({"APP_ENV": "production", "SECRET_KEY": secret_key})

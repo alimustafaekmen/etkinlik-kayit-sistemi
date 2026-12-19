@@ -31,6 +31,13 @@ def test_health_veritabani_yoksa_503(client, monkeypatch):
     assert response.get_json()["checks"]["database"] == "error"
 
 
+def test_health_tablo_yoksa_503(client, conn):
+    """Dosya açılsa bile tablolar yoksa sayfalar çalışmaz, /health bunu görmeli."""
+    conn.execute("DROP TABLE registrations")
+    conn.execute("DROP TABLE events")
+    assert client.get("/health").status_code == 503
+
+
 def test_metrics_istek_ve_is_sayaclari(client, make_event, register):
     """/metrics istek sayaçlarını ve iş metriklerini döner."""
     event = make_event(capacity=1)

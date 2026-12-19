@@ -110,7 +110,7 @@ def test_olmayan_kaydi_iptal_404(client, make_event):
 
 
 def test_iptal_ad_soyad_da_tutmali(client, make_event, register):
-    """F5: Doğru e-posta + yanlış ad 404 (aynı mesaj), büyük/küçük harf farkı önemsiz."""
+    """F5: Doğru e-posta + yanlış ad ile kayıtsız e-posta aynı 404 mesajını alır."""
     event = make_event()
     register(event["id"], full_name="Ayşe Yılmaz", email="ayse@ornek.com")
     url = f"/api/events/{event['id']}/registrations/cancel"
@@ -120,7 +120,14 @@ def test_iptal_ad_soyad_da_tutmali(client, make_event, register):
     assert wrong.status_code == missing.status_code == 404
     assert wrong.get_json()["message"] == missing.get_json()["message"]
 
-    assert client.post(url, json={"email": "ayse@ornek.com", "full_name": "ayşe yılmaz"}).status_code == 200
+
+@pytest.mark.parametrize("typed", ["irem ışık", "İREM IŞIK", "Irem  Isik"])
+def test_iptalde_harf_buyuklugu_ve_turkce_karakter_farki_onemsiz(client, make_event, register, typed):
+    """F5: Kişi adını nasıl yazarsa yazsın kendi kaydını iptal edebilir."""
+    event = make_event()
+    register(event["id"], full_name="İrem Işık", email="irem@ornek.com")
+    url = f"/api/events/{event['id']}/registrations/cancel"
+    assert client.post(url, json={"email": "irem@ornek.com", "full_name": typed}).status_code == 200
 
 
 def test_gecmis_etkinlikte_iptal_yapilamaz(conn):

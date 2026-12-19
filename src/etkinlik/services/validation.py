@@ -1,6 +1,7 @@
 """Girdi doğrulama. Hatalar `errors` sözlüğüne alan adıyla yazılır."""
 
 import re
+import unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -16,6 +17,12 @@ def local_now() -> datetime:
     return datetime.now(TIMEZONE).replace(tzinfo=None, second=0, microsecond=0)
 
 
+def fold(text: str) -> str:
+    """Karşılaştırma için sadeleştirir: 'İREM  Işık' -> 'irem isik'."""
+    text = unicodedata.normalize("NFKD", text.casefold().replace("ı", "i"))
+    return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
+
+
 def clean_text(
     data: dict, field: str, errors: dict, *, label: str, min_len=0, max_len=200, required=True
 ) -> str:
@@ -23,7 +30,7 @@ def clean_text(
     if not isinstance(value, str):  # JSON'dan sayı veya liste gelebilir
         errors[field] = f"{label} metin olmalıdır."
         return ""
-    value = value.strip()
+    value = value.replace("\r\n", "\n").strip()  # tarayıcı satır sonunu CRLF gönderir
     if "\x00" in value:  # görünmeyen NUL karakteri kabul edilmiyor
         errors[field] = f"{label} geçersiz karakter içeriyor."
         return ""

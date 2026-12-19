@@ -59,7 +59,7 @@ def create_app(config_overrides: dict | None = None) -> Flask:
 
     if app.config["APP_ENV"] == "production":
         # Varsayılan anahtar depoda açık, canlıda onunla açılmasın
-        if app.config["SECRET_KEY"] == DEFAULT_SECRET_KEY:
+        if app.config["SECRET_KEY"] in (None, "", DEFAULT_SECRET_KEY):
             raise RuntimeError("Canlı ortamda SECRET_KEY tanımlanmalı (varsayılan anahtarla açılmaz).")
         # Render proxy arkasında, gerçek istemci IP'si X-Forwarded-For'da
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)

@@ -29,24 +29,38 @@ yerelde, CI'da ve Render'da çalışıyor.
 
 ## Veri modeli
 
-İki tablo var: `events` ve `registrations`. Bir etkinliğin birden çok kaydı olabilir.
+İki tablo var: `events` ve `registrations`. Bir etkinliğin sıfır veya daha çok kaydı olur, her kayıt tek bir etkinliğe
+aittir. Tanımlar [schema.sql](../src/etkinlik/schema.sql) dosyasında.
 
-| Tablo | Alan | Açıklama |
-|---|---|---|
-| events | `id` | Birincil anahtar |
-| events | `title`, `description`, `location` | Etkinlik bilgileri |
-| events | `event_date` | Tarih ve saat (`YYYY-MM-DDTHH:MM`) |
-| events | `capacity` | Kontenjan, 0'dan büyük |
-| events | `created_at` | Oluşturulma zamanı |
-| registrations | `id` | Birincil anahtar |
-| registrations | `event_id` | `events.id`'ye bağlı |
-| registrations | `full_name`, `email` | Katılımcı bilgisi, e-posta küçük harfle saklanır |
-| registrations | `registered_at` | Kayıt zamanı |
+```mermaid
+erDiagram
+    events ||--o{ registrations : "kayıtları"
+    events {
+        INTEGER id PK
+        TEXT title "3-120 karakter"
+        TEXT description "en fazla 1000 karakter"
+        TEXT location "2-120 karakter"
+        TEXT event_date "İstanbul saati, 2026-12-27T14:00"
+        INTEGER capacity "1-10000"
+        TEXT created_at "UTC"
+    }
+    registrations {
+        INTEGER id PK
+        INTEGER event_id FK "events.id"
+        TEXT full_name "3-100 karakter"
+        TEXT email "küçük harf, event_id ile birlikte UNIQUE"
+        TEXT registered_at "UTC"
+    }
+```
 
-- `UNIQUE(event_id, email)` aynı e-postanın aynı etkinliğe iki kez kaydolmasını veritabanında da engelliyor.
-- Kayıtlı sayısını ayrı bir sütunda tutmadım, her seferinde `COUNT` ile hesaplanıyor.
-- Render ücretsiz planında disk kalıcı değil; deploy, yeniden başlatma veya uyku sonrası veriler sıfırlanır, demo
-  verisi otomatik yüklenir. Proje bir MVP olduğu ve odak DevOps olduğu için ayrı bir veritabanı servisi kullanmadım.
+- `UNIQUE (event_id, email)` aynı e-postanın aynı etkinliğe iki kez kaydolmasını veritabanında da engelliyor. SQLite
+  bunun için oluşturduğu indeksi etkinliğin kayıtlarını sayarken de kullandığı için ayrıca indeks eklemedim.
+- Kayıtlı sayısını ayrı bir sütunda tutmadım, her seferinde `COUNT` ile hesaplanıyor. Böylece sayı ile gerçek kayıtlar
+  birbirinden ayrı düşemiyor.
+- Girdiler önce `services/validation.py` içinde kontrol ediliyor ve kullanıcıya Türkçe mesaj dönüyor. Aynı sınırlar
+  tabloda `CHECK` olarak da var, uygulama dışından yazılan hatalı satır da kabul edilmiyor.
+- `event_date` etkinliğin duvar saati olduğu için İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak
+  saklanıyor.
 
 ## API
 

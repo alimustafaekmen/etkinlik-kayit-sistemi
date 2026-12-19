@@ -6,7 +6,7 @@ from datetime import datetime
 from ..db import Connection, transaction
 from ..errors import CapacityFullError, DuplicateRegistrationError, NotFoundError, ValidationError
 from .events import get_event
-from .validation import clean_email, clean_text, local_now, mask_email
+from .validation import clean_email, clean_text, fold, local_now, mask_email
 
 logger = logging.getLogger(__name__)
 
@@ -65,9 +65,8 @@ def cancel_registration(conn: Connection, event_id: int, email, full_name) -> No
     row = conn.execute(
         "SELECT id, full_name FROM registrations WHERE event_id = ? AND email = ?", (event_id, email)
     ).fetchone()
-    # Ad Python'da karşılaştırılıyor (SQLite lower() Türkçe harfleri çevirmiyor).
-    # Hangi bilgi yanlış olursa olsun aynı mesaj, e-postanın kayıtlı olup olmadığı belli olmasın.
-    if row is None or row["full_name"].casefold() != full_name.casefold():
+    # Hangi bilgi yanlış olursa olsun aynı mesaj, buradan bir e-postanın kayıtlı olduğu anlaşılmasın
+    if row is None or fold(row["full_name"]) != fold(full_name):
         raise NotFoundError("Bu bilgilerle bu etkinliğe ait bir kayıt bulunamadı.")
     conn.execute("DELETE FROM registrations WHERE id = ?", (row["id"],))
     logger.info("registration_cancelled", extra={"event_id": event_id})
