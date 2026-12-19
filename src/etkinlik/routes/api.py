@@ -12,7 +12,7 @@ api_bp = Blueprint("api", __name__, url_prefix="/api")
 def _json_body() -> dict:
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
-        raise ValidationError("İstek gövdesi JSON nesnesi olmalıdır (Content-Type: application/json).")
+        raise ValidationError("İstek gövdesi JSON nesnesi olmalı (Content-Type: application/json).")
     return data
 
 

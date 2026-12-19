@@ -24,16 +24,16 @@ def fold(text: str) -> str:
 def clean_text(data: dict, field: str, errors: dict, *, label: str, max_len, min_len=0, required=True) -> str:
     value = data.get(field) or ""
     if not isinstance(value, str):  # JSON'dan sayı veya liste gelebilir
-        errors[field] = f"{label} metin olmalıdır."
+        errors[field] = f"{label} metin olmalı."
         return ""
     value = value.replace("\r\n", "\n").strip()  # tarayıcı satır sonunu CRLF gönderir
-    if "\x00" in value:  # görünmeyen NUL karakteri kabul edilmiyor
+    if re.search("[\x00\ud800-\udfff]", value):  # NUL ve yarım emoji veritabanına yazılamıyor
         errors[field] = f"{label} geçersiz karakter içeriyor."
         return ""
     if required and not value:
-        errors[field] = f"{label} zorunludur."
+        errors[field] = f"{label} zorunlu."
     elif value and len(value) < min_len:
-        errors[field] = f"{label} en az {min_len} karakter olmalıdır."
+        errors[field] = f"{label} en az {min_len} karakter olmalı."
     elif len(value) > max_len:
         errors[field] = f"{label} en fazla {max_len} karakter olabilir."
     return value
@@ -46,25 +46,25 @@ def parse_event_date(data: dict, errors: dict) -> str:
         if date.tzinfo:  # "...T14:30Z" gibi tarihler İstanbul saatine çevrilir
             date = date.astimezone(TIMEZONE).replace(tzinfo=None)
     except (ValueError, OverflowError):  # 9999-12-31T23:59-10:00 gibi uç tarihler OverflowError verir
-        errors["event_date"] = "Geçerli bir tarih ve saat giriniz." if value else "Tarih ve saat zorunludur."
+        errors["event_date"] = "Geçerli bir tarih ve saat girin." if value else "Tarih ve saat zorunlu."
         return ""
     if date <= local_now():
-        errors["event_date"] = "Etkinlik tarihi gelecekte olmalıdır."
+        errors["event_date"] = "Etkinlik tarihi gelecekte olmalı."
     return date.strftime(DATE_FORMAT)
 
 
 def parse_capacity(data: dict, errors: dict) -> int:
     value = data.get("capacity")
     if value in (None, ""):
-        errors["capacity"] = "Kontenjan zorunludur."
+        errors["capacity"] = "Kontenjan zorunlu."
         return 0
     try:
         capacity = int(str(value))
     except ValueError:
-        errors["capacity"] = "Kontenjan tam sayı olmalıdır."
+        errors["capacity"] = "Kontenjan tam sayı olmalı."
         return 0
     if not 1 <= capacity <= 10_000:
-        errors["capacity"] = "Kontenjan 1 ile 10.000 arasında olmalıdır."
+        errors["capacity"] = "Kontenjan 1 ile 10.000 arasında olmalı."
     return capacity
 
 
@@ -72,7 +72,7 @@ def clean_email(data: dict, errors: dict) -> str:
     """Küçük harfe çevirir (Ali@X.com = ali@x.com) ve biçimi kontrol eder."""
     email = str(data.get("email") or "").strip().lower()
     if not email:
-        errors["email"] = "E-posta zorunludur."
+        errors["email"] = "E-posta zorunlu."
     elif len(email) > 254 or not EMAIL_RE.fullmatch(email):
-        errors["email"] = "Geçerli bir e-posta adresi giriniz."
+        errors["email"] = "Geçerli bir e-posta adresi girin."
     return email

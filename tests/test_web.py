@@ -23,7 +23,7 @@ def test_ana_sayfa_yaklasanlari_gecmislerden_once_listeler(client, past_event, m
         html.index("Yaklaşan etkinlikler") < html.index("Gelecek Etkinlik") < html.index("Geçmiş etkinlikler")
     )
     assert html.index("Geçmiş etkinlikler") < html.index("Geçen Yılın Etkinliği")
-    assert "Sona erdi" in html
+    assert "Kayıt kapandı" in html
 
 
 def test_bos_arama_sonucu_mesaji(client):
@@ -42,8 +42,9 @@ def test_hatali_form_alan_altinda_hata_gosterir(client):
     response = client.post("/events/new", data={"title": "", "capacity": "0"})
     html = response.get_data(as_text=True)
     assert response.status_code == 400
-    assert "Etkinlik adı zorunludur." in html
-    assert 'aria-invalid="true" aria-describedby="title-error"' in html
+    assert "Etkinlik adı zorunlu." in html
+    assert 'aria-invalid="true" aria-describedby="title-error" autofocus' in html
+    assert html.count("autofocus") == 1  # sadece ilk hatalı alan
 
 
 def test_form_ile_kayit_ve_iptal(client, make_event):
@@ -71,6 +72,8 @@ def test_dolu_etkinlikte_form_409_ve_log(client, make_event, register, caplog):
     assert response.status_code == 409
     assert "Kontenjan dolu (1/1)" in response.get_data(as_text=True)
     assert "capacity_full" in [getattr(r, "error", None) for r in caplog.records]
+    # Adres çubuğunda kalan adres yeniden açılınca etkinliğe döner
+    assert client.get(f"/events/{event['id']}/register").location == f"/events/{event['id']}"
 
 
 @pytest.mark.parametrize("action", ["register", "cancel"])
@@ -93,7 +96,7 @@ def test_csrf_tokeni_olmayan_form_reddedilir(app, client):
     app.config["CSRF_ENABLED"] = True
     response = client.post("/events/new", data=FORM)
     assert response.status_code == 400
-    assert "Geçersiz veya süresi dolmuş form" in response.get_data(as_text=True)
+    assert "Formun süresi dolmuş" in response.get_data(as_text=True)
 
     html = client.get("/events/new").get_data(as_text=True)
     token = re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
@@ -138,7 +141,7 @@ def test_turkce_tarih_filtresi():
         (7, 10, False, ("open", "3 yer var")),
         (8, 10, False, ("low", "Son 2 yer")),  # %80 dolu
         (10, 10, False, ("full", "Kontenjan dolu")),
-        (10, 10, True, ("past", "Sona erdi")),
+        (10, 10, True, ("past", "Kayıt kapandı")),
     ],
 )
 def test_etkinlik_durum_etiketi(registered, capacity, is_past, expected):

@@ -13,7 +13,6 @@ show_missing = true
 
 [tool.ruff]
 line-length = 110
-extend-exclude = ["private"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP"]

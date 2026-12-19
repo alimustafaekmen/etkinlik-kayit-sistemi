@@ -39,9 +39,10 @@
   {{ field_error(errors, 'email') }}
 {%- endmacro %}
 
-{# Hatalı alan ekran okuyucuya da bildiriliyor #}
+{# Hatalı alan ekran okuyucuya da bildiriliyor, sayfa ilk hatalı alana odaklanarak açılıyor #}
 {% macro invalid_attrs(errors, name, hint_id=None) -%}
   {%- set ids = [hint_id] if hint_id else [] -%}
   {%- if errors.get(name) %}{% set ids = ids + [name ~ "-error"] %} aria-invalid="true"{% endif -%}
   {%- if ids %} aria-describedby="{{ ids | join(' ') }}"{% endif -%}
+  {%- if name == errors | first %} autofocus{% endif -%}
 {%- endmacro %}
