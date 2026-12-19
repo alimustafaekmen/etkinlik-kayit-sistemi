@@ -1,6 +1,7 @@
 # Haftalık İlerleme
 
-Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum.
+Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum. İşler planlandıkları haftada yazıyor;
+F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti.
 
 ## Hafta 10 (23-29 Kasım)
 
