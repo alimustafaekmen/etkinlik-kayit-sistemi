@@ -33,7 +33,7 @@ def tr_date(value: str) -> dict:
 
 @web_bp.app_template_filter()
 def event_status(event: dict) -> tuple[str, str]:
-    """Kart rengi ve etiketi (%80 dolunca 'Son N yer')."""
+    """Doluluk etiketi ve rengi (%80 dolunca 'Son N yer')."""
     if event["is_past"]:
         return "past", "Kayıt kapandı"
     if event["is_full"]:
