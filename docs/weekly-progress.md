@@ -49,3 +49,12 @@ Hafta 12'nin görüntüsünde henüz Done değil.
   Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye alıp kök klasörü 16 dosyadan 9'a indirdim.
 - Plan: Sunumu süre tutarak prova etmek, teslim dosyalarını OnlineBeykoz'a yüklemek
 - Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #90, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site
+
+## Hafta 14 (21-27 Aralık)
+
+- Done: README ve dokümanların son hâli, son testler, v1.0.0 sürümü, final raporu, teslim paketi, sunum hazırlığı.
+  Hepsini hafta başlamadan, 19 Aralık'ta bitirdim.
+- Devam eden: -
+- Sorunlar: Dokümanlarda eskimiş bilgiler kalmıştı, kodla karşılaştırıp düzelttim.
+- Plan: Sunum provası, hafta sonunda pano görüntüsü, teslim ve sunum
+- Kanıt: PR #97, #102, #103, v1.0.0 sürümü
