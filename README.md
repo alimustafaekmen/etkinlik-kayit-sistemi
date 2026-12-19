@@ -79,20 +79,32 @@ Hatalı isteklerde `{"error": "...", "message": "..."}` döner.
 
 ## CI
 
-Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışır: Ruff, pytest (en az %80 kapsam), pip-audit,
-Docker build ve çalışan konteynerde smoke test. main'de imaj GHCR'ye gönderilir. main korumalı, CI geçmeden merge
-yapılamıyor.
+Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışır:
+
+- Ruff, pytest (en az %80 kapsam) ve pip-audit
+- Docker build ve çalışan konteynerde smoke test, main'de imaj GHCR'ye gönderilir
+- Cloudflare sürümünün yerel ortamda smoke ve yarış testi
+
+main korumalı, CI geçmeden merge yapılamıyor.
+
+## Yayın
+
+Site Cloudflare'in ücretsiz planında: Flask uygulaması kendi SQLite veritabanıyla bir Durable Object içinde çalışıyor,
+kayıtlar kalıcı. Kurulum, deploy, izleme ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
 
 ## Klasör yapısı
 
 ```
 src/etkinlik/     uygulama (routes, services, templates, static, db.py, schema.sql)
 tests/            pytest testleri
-docs/             gereksinimler, mimari, git akışı, haftalık ilerleme
+src/worker.py     aynı uygulamanın Cloudflare girişi
+cloudflare/       pages.dev adresinin ayarları
+docs/             gereksinimler, mimari, yayın, git akışı, haftalık ilerleme
 kanban/           görev listesi (tasks.csv) ve haftalık pano görüntüleri
-scripts/          smoke test ve teslim betikleri
+scripts/          smoke test, yarış testi, deploy ve teslim betikleri
 .github/          CI, Dependabot, PR ve issue şablonları
 pyproject.toml    bağımlılıklar ve araç ayarları (sürümler uv.lock'ta)
+wrangler.jsonc    Cloudflare Worker ayarları (araç sürümü package-lock.json'da)
 Dockerfile, docker-compose.yml, Makefile
 ```
 

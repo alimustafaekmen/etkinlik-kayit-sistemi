@@ -11,6 +11,14 @@ venv/
 .coverage
 htmlcov/
 
+# Cloudflare (wrangler, pywrangler)
+node_modules/
+.wrangler/
+.dev.vars
+.venv-workers/
+python_modules/
+cloudflare/public/static/
+
 # Yerel veritabanı ve .env
 data/
 *.db

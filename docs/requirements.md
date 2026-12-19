@@ -25,8 +25,7 @@ aynı arayüzü kullanıyor.
 - NFR-1 Test: En az 3 otomatik test, hedef %80 kapsam.
 - NFR-2 CI: Her pull request'te lint ve testler otomatik çalışır. CI kırmızıysa merge yapılmaz.
 - NFR-3 Docker: Uygulama Docker imajıyla çalışır, ayarlar ortam değişkenlerinden okunur.
-- NFR-4 Bulut: Uygulama Render'da HTTPS ile yayında. Veritabanı SQLite; ücretsiz planda disk kalıcı olmadığı için
-  canlı veriler deploy veya yeniden başlatmada sıfırlanır, demo verisi otomatik yüklenir.
+- NFR-4 Bulut: Uygulama Cloudflare'de HTTPS ile yayında. Kayıtlar SQLite'ta, yeni sürüm yüklenince silinmez.
 - NFR-5 İzleme: `/health`, `/metrics` ve JSON loglar.
 - NFR-6 Güvenlik: Gizli bilgiler kodda yok, konteyner root olmayan kullanıcıyla çalışır, formlarda CSRF koruması var,
   SQL sorguları parametreli.
