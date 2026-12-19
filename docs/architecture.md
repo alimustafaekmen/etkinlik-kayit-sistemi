@@ -73,10 +73,12 @@ erDiagram
   bunun için oluşturduğu indeksi etkinliğin kayıtlarını sayarken de kullandığı için ayrıca indeks eklemedim.
 - Kayıtlı sayısını ayrı bir sütunda tutmadım, her seferinde `COUNT` ile hesaplanıyor. Böylece sayı ile gerçek kayıtlar
   birbirinden ayrı düşemiyor.
-- Girdiler önce `services/validation.py` içinde kontrol ediliyor ve kullanıcıya Türkçe mesaj dönüyor. Aynı sınırlar
-  tabloda `CHECK` olarak da var, uygulama dışından yazılan hatalı satır da kabul edilmiyor.
+- Girdiler önce `services/validation.py` içinde kontrol ediliyor ve kullanıcıya Türkçe mesaj dönüyor. Uzunluk, tarih
+  biçimi ve kontenjan sınırları tabloda `CHECK` olarak da var. E-postanın biçimini uygulama kontrol ediyor.
 - `event_date` etkinliğin yapılacağı saat olduğu için İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak
   saklanıyor.
+- Ayrı bir migration aracı kullanmadım. `schema.sql` sadece olmayan tabloyu oluşturur. Sütun eklenirse var olan
+  veritabanında önce `ALTER TABLE` çalıştırmak gerekir, yerelde `data/events.db` silinip yeniden oluşturulabilir.
 
 ## API
 

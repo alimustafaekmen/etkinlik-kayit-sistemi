@@ -3,7 +3,7 @@
 import logging
 from datetime import datetime
 
-from ..db import Connection
+from ..db import Connection, transaction
 from ..errors import NotFoundError, ValidationError
 from .validation import clean_text, fold, local_now, parse_capacity, parse_event_date
 
@@ -47,11 +47,21 @@ def validate_event(data: dict) -> dict:
 def create_event(conn: Connection, data: dict) -> dict:
     """F1: Yeni etkinlik oluşturur."""
     event = validate_event(data)
-    row = conn.execute(
-        "INSERT INTO events (title, description, location, event_date, capacity) "
-        "VALUES (?, ?, ?, ?, ?) RETURNING id",
-        (event["title"], event["description"], event["location"], event["event_date"], event["capacity"]),
-    ).fetchone()
+    values = (event["title"], event["description"], event["location"], event["event_date"], event["capacity"])
+    with transaction(conn):
+        # Düğmeye çift tıklanınca form iki kez gönderiliyor, aynı etkinlik bir kez eklensin
+        existing = conn.execute(
+            "SELECT id FROM events "
+            "WHERE (title, description, location, event_date, capacity) = (?, ?, ?, ?, ?)",
+            values,
+        ).fetchone()
+        if existing:
+            return get_event(conn, existing["id"])
+        row = conn.execute(
+            "INSERT INTO events (title, description, location, event_date, capacity) "
+            "VALUES (?, ?, ?, ?, ?) RETURNING id",
+            values,
+        ).fetchone()
     logger.info("event_created", extra={"event_id": row["id"], "capacity": event["capacity"]})
     return get_event(conn, row["id"])
 

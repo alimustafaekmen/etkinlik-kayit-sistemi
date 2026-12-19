@@ -40,7 +40,7 @@ APP_ENV=production ve varsayılan SECRET_KEY ile uygulama açılmıyor",PR #51: 
 TEST-01,Birim testleri (pytest),DevOps & Cloud,DevOps & Cloud;Testing,12,7–13 Aralık 2026,P1,4,Done,feature/birim-testleri,"tests/ altında F1-F5, web ve veritabanı için pytest testleri yazılır, conftest.py her teste ayrı geçici veritabanı verir.","pytest geçiyor, kapsam en az %80 (bu PR'da 39 test)
 Kontenjan, mükerrer kayıt ve iptal tests/test_registrations.py içinde test ediliyor
 Testler CI'da her PR'da otomatik çalışıyor",PR #52: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/52
-CI-01,GitHub Actions CI,DevOps & Cloud,DevOps & Cloud;CI/CD,12,7–13 Aralık 2026,P1,3,Done,feature/ci-pipeline,"Her push ve PR'da çalışan .github/workflows/ci.yml yazılır: ruff ile lint, pytest ile test ve kapsam, pip-audit ile bağımlılık taraması.","""Lint ve otomatik testler"" job'u push ve PR'da otomatik çalışıyor
+CI-01,GitHub Actions CI,DevOps & Cloud,DevOps & Cloud;CI/CD,12,7–13 Aralık 2026,P1,3,Done,feature/ci-pipeline,"Her PR'da ve main'e her push'ta çalışan .github/workflows/ci.yml yazılır: ruff ile lint, pytest ile test ve kapsam, pip-audit ile bağımlılık taraması.","""Lint ve otomatik testler"" job'u push ve PR'da otomatik çalışıyor
 Bozuk test içeren deneme PR'ında pipeline kırmızı oluyor
 Run Summary'de kapsam tablosu görünüyor (DEV-15'te sadeleştirildi, kapsam artık test adımının logunda)",PR #53: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/53 - yeşil run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134647237 - kırmızı run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134884955
 GIT-03,main branch koruması,DevOps & Cloud,DevOps & Cloud;Git,12,7–13 Aralık 2026,P2,1,Done,-,"Settings > Branches altında main için koruma açılır: PR zorunlu ve ""Lint ve otomatik testler"" check'i geçmeli. CI-02'den sonra Docker check'i de eklenir.","main branch protection aktif, doğrudan push reddediliyor
@@ -72,9 +72,11 @@ DEV-16,Öğrenci etkinlikleri ve arayüz düzenlemesi,Software Development,Softw
 Kayıt olduktan sonra sayfada açık bir onay görünüyor
 Sayfalar telefonda ve projeksiyonda okunuyor","PR #88: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/88, canlı site: https://etkinlik-kayit-sistemi.pages.dev"
 DEV-17,Son kontrolde çıkan hatalar,Software Development,Software Development;Development;Bug,13,14–20 Aralık 2026,P2,2,Done,fix/son-kontrol,"Projeyi baştan sona denerken çıkan küçük hatalar düzeltilir: reddedilen formdan sonra adres yeniden açılınca hata sayfası geliyor, boşluksuz uzun konum telefonda sayfayı taşırıyor, make run adresi yazmıyor, API yarım emojide 500 veriyor.","Reddedilen formun adresi yeniden açılınca etkinlik sayfası geliyor
-Uzun bağlantı yazılan etkinlik 390 piksel genişlikte taşmıyor
-make run ve make up uygulamanın adresini yazıyor
-Yarım emoji içeren istek 400 dönüyor",PR #92: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/92
+Uzun bağlantı 390 pikselde taşmıyor, yarım emoji içeren istek 400 dönüyor
+make run ve make up uygulamanın adresini yazıyor","PR #92: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/92, telefonda bölünen ay adları PR #94: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/94"
+DEV-18,Arayüzde son düzenleme,Software Development,Software Development;Development,13,14–20 Aralık 2026,P2,2,Done,feature/arayuz-son-duzen,"Kullanıcı sayfalarındaki teknik bağlantılar kaldırılır, sadece GitHub bağlantısı kalır. Etkinlik formunda düğmeye çift tıklanınca aynı etkinliğin iki kez eklenmesi düzeltilir.","Alt bilgide sadece GitHub bağlantısı var
+Aynı form iki kez gönderilince tek etkinlik oluşuyor, testi var
+Sayfalar açık ve koyu temada okunuyor",PR #96: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/96
 BUG,Z ile biten tarih İstanbul saatine çevrilmiyor,Software Development,Bug,13,14–20 Aralık 2026,P2,1,Done,fix/iyilestirmeler,"API'ye event_date=2030-01-15T14:30Z gönderince 14:30 kaydediliyor, 17:30 olmalı.","Saat dilimi olan tarih İstanbul saatine çevrilip saklanıyor
 Bu durum için test var",PR #74: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/74
 CLOUD-01,Bulut platformu kararı: Cloudflare,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P1,2,Done,-,"Başta Render düşünmüştüm ama ücretsiz planında disk kalıcı değil, uygulama yeniden başlayınca kayıtlar siliniyor. Cloudflare'in ücretsiz planında hem Flask çalışıyor hem de SQLite kalıcı, bu yüzden Cloudflare'i seçtim.","Render ve Cloudflare ücretsiz planları karşılaştırıldı
@@ -89,19 +91,19 @@ Aynı anda gelen kayıtlar kontenjanı aşmıyor","PR #84: https://github.com/al
 CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,3,Issues / Blocked,feature/cd-pipeline,Testler ve Docker job'u geçince main'deki son sürüm GitHub Actions ile otomatik olarak Cloudflare'e yayınlanır. Yayından sonra canlı sitede smoke test çalışır.,"main'e merge sonrası deploy job'u yeşil
 /health yeni commit'i gösteriyor
 Canlıda smoke test geçiyor",PR ve Actions çalışma linki
-MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,In Progress,feature/monitoring,"/health uygulamanın ve veritabanının durumunu, /metrics etkinlik ve kayıt sayılarını gösterir. İstek ve hata sayıları Cloudflare panelinden izlenir.","/health normalde 200, veritabanı hatasında 503 dönüyor
+MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Done,feature/monitoring,"/health uygulamanın ve veritabanının durumunu, /metrics etkinlik ve kayıt sayılarını gösterir. İstek ve hata sayıları Cloudflare'den izlenir.","/health normalde 200, veritabanı hatasında 503 dönüyor
 /metrics canlı sitede çalışıyor
-Cloudflare panelindeki istek ve hata grafikleri incelendi","PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76, /metrics'in son hâli PR #83: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/83, canlı: https://etkinlik-kayit-sistemi.pages.dev/health ve https://etkinlik-kayit-sistemi.pages.dev/metrics"
-MON-02,Loglama ve log takibi,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Done,feature/monitoring,"Her istek method, path, status, süre ve request_id ile JSON olarak loglanır. Kayıt, iptal ve kontenjan dolu olayları da loglara yazılır.","Her istek satırında method, path, status, süre ve request_id var
+Cloudflare'deki istek ve hata sayıları incelendi","PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76, /metrics'in son hâli PR #83: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/83, canlı: https://etkinlik-kayit-sistemi.pages.dev/health ve https://etkinlik-kayit-sistemi.pages.dev/metrics, Cloudflare sayıları yorumda"
+MON-02,Loglama ve log takibi,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Done,feature/monitoring,"/health ve statik dosyalar dışındaki her istek method, path, status, süre ve request_id ile JSON olarak loglanır. Kayıt, iptal ve kontenjan dolu olayları da loglara yazılır.","Her istek satırında method, path, status, süre ve request_id var
 Kontenjan reddi capacity_full olarak loglanıyor
 Hata loglarında da request_id görünüyor",PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76
 SEC-01,Temel güvenlik kontrolleri,DevOps & Cloud,DevOps & Cloud;Security,13,14–20 Aralık 2026,P2,2,Done,feature/guvenlik,"CSRF, güvenlik başlıkları ve SECRET_KEY kontrolü için otomatik testler yazılır. Paketler CI'da pip-audit ile taranır.","Token'sız form 400 dönüyor, varsayılan SECRET_KEY ile canlı mod açılmıyor
 Canlı sitede CSP, X-Frame-Options ve X-Content-Type-Options başlıkları var
 pip-audit taraması CI'da geçiyor","PR #75: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/75, canlı başlıklar yorumda"
-DOC-01,README ve dokümanlar,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"README ve docs/ klasörü projenin son hâliyle karşılaştırılıp güncellenir, eski bilgiler çıkarılır.","README'deki adımlarla temiz klonda kurulum ve testler çalışıyor
+DOC-01,README ve dokümanlar,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Done,docs/final,"README ve docs/ klasörü projenin son hâliyle karşılaştırılıp güncellenir, eski bilgiler çıkarılır.","README'deki adımlarla temiz klonda kurulum ve testler çalışıyor
 README'de canlı site ve Kanban linki var
-Dokümanlarda kırık link ve olmayan dosya adı yok",PR linki
-TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Todo,-,Beş fonksiyon canlı sitede bilgisayardan ve telefondan elle denenir. Sonuçlar rapordaki test tablosuna yazılır.,"Rapordaki test tablosu dolu (senaryo, beklenen, sonuç)
+Dokümanlarda kırık link ve olmayan dosya adı yok",PR #97: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/97
+TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Todo,-,Beş fonksiyon canlı sitede bilgisayar ve telefon ekranı boyutunda denenir. Sonuçlar rapordaki test tablosuna yazılır.,"Rapordaki test tablosu dolu (senaryo, beklenen, sonuç)
 Canlıda smoke test geçiyor (make smoke APP_URL=https://etkinlik-kayit-sistemi.pages.dev)
 Açık Bug kartı yok",Rapordaki test tablosu ve smoke test çıktısı
 GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 2026,P2,1,Todo,main,Projenin son hâli v1.0.0 etiketiyle işaretlenir ve GitHub Release açılır.,"v1.0.0 etiketi GitHub'da
