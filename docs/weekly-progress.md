@@ -2,10 +2,10 @@
 
 Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum. İşler planlandıkları haftada yazıyor;
 F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün kartlarını da
-(dokümanlar, son testler, v1.0.0, rapor, teslim paketi, sunum hazırlığı) 19 Aralık'ta bitirdim.
+(dokümanlar, son testler, v1.0.0, rapor, teslim paketi, sunum hazırlığı, açık tema) 19 Aralık'ta bitirdim.
 
 Hafta 10 ve 12 görüntülerini hafta bitmeden aldım (27 Kasım ve 8 Aralık). Bu yüzden F2-F4 Hafta 10'un, SQLite kararı
-Hafta 12'nin görüntüsünde henüz Done değil.
+Hafta 12'nin görüntüsünde henüz Done değil. Hafta 14 görüntüsünü de bütün kartlar bitince, 19 Aralık'ta aldım.
 
 ## Hafta 10 (23-29 Kasım)
 
@@ -52,9 +52,9 @@ Hafta 12'nin görüntüsünde henüz Done değil.
 
 ## Hafta 14 (21-27 Aralık)
 
-- Done: README ve dokümanların son hâli, son testler, v1.0.0 sürümü, final raporu, teslim paketi, sunum hazırlığı.
-  Hepsini hafta başlamadan, 19 Aralık'ta bitirdim.
+- Done: README ve dokümanların son hâli, son testler, v1.0.0 sürümü, final raporu, teslim paketi, sunum hazırlığı,
+  sitenin açık teması. Hepsini hafta başlamadan, 19 Aralık'ta bitirdim.
 - Devam eden: -
 - Sorunlar: Dokümanlarda eskimiş bilgiler kalmıştı, kodla karşılaştırıp düzelttim.
-- Plan: Sunum provası, hafta sonunda pano görüntüsü, teslim ve sunum
-- Kanıt: PR #97, #102, #103, v1.0.0 sürümü
+- Plan: Sunum provası, teslim ve sunum
+- Kanıt: PR #97, #102, #103, #106, v1.0.0 sürümü
