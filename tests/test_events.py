@@ -38,6 +38,8 @@ def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
         ("event_date", "2026-11-01T10:00"),  # geçmiş tarih
         ("capacity", "0"),
         ("capacity", "on"),
+        ("event_date", "9999-12-31T23:59-10:00"),  # saat dilimi çevrilirken taşıyor, 500 değil 400
+        ("title", "Ad\x00min"),  # NUL karakteri
     ],
 )
 def test_gecersiz_alan_alan_bazli_hata_verir(field, value):
@@ -53,6 +55,11 @@ def test_api_gecersiz_veride_400_doner(client):
     assert body["error"] == "validation_error"
     assert {"title", "location", "event_date", "capacity"} <= set(body["details"])
     assert client.post("/api/events", data="json değil", content_type="text/plain").status_code == 400
+
+
+def test_saat_dilimli_tarih_uygulama_saatine_cevrilir(make_event):
+    """F1: 14:30 UTC, İstanbul saatiyle 17:30 olarak saklanır."""
+    assert make_event(event_date="2030-01-15T14:30Z")["event_date"] == "2030-01-15T17:30"
 
 
 def test_liste_tarihe_gore_sirali_ve_kalan_yer_dogru(client, make_event, register):
