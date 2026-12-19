@@ -1,10 +1,12 @@
 """Web arayüzü testleri."""
 
+import re
 from datetime import datetime
 
 import pytest
 
-from etkinlik import services
+from etkinlik import create_app, services
+from etkinlik.config import DEFAULT_SECRET_KEY
 from etkinlik.routes.web import event_status, tr_date
 
 FORM = {
@@ -77,12 +79,46 @@ def test_form_ile_kayit_ve_iptal(client, make_event):
     assert "Kaydınız iptal edildi" in html.get_data(as_text=True)
 
 
+def test_csrf_tokeni_olmayan_form_reddedilir(app, client):
+    """Formlar CSRF token ister; JSON API istemez."""
+    app.config["CSRF_ENABLED"] = True
+    response = client.post("/events/new", data=FORM)
+    assert response.status_code == 400
+    assert "Geçersiz veya süresi dolmuş form" in response.get_data(as_text=True)
+
+    html = client.get("/events/new").get_data(as_text=True)
+    token = re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
+    assert client.post("/events/new", data={**FORM, "csrf_token": token}).status_code == 302
+    assert client.post("/api/events", json={**FORM}).status_code == 201
+
+
 def test_404_sayfasi_turkce(client):
     """Olmayan sayfa ve etkinlikte Türkçe 404 sayfası."""
     response = client.get("/olmayan-sayfa")
     assert response.status_code == 404
     assert "Aradığınız sayfa bulunamadı." in response.get_data(as_text=True)
     assert client.get("/events/9999").status_code == 404
+
+
+def test_guvenlik_basliklari_ve_request_id(client):
+    """Yanıtlarda güvenlik başlıkları ve request id var."""
+    response = client.get("/")
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert "default-src 'self'" in response.headers["Content-Security-Policy"]
+    assert len(response.headers["X-Request-ID"]) == 12
+
+
+def test_sayfalarda_inline_stil_ve_script_yok(client, conn, make_event, register):
+    """CSP yüzünden sayfalarda inline stil ve script olmamalı."""
+    event = make_event()
+    register(event["id"])
+    past = _past_event(conn)
+    urls = ["/", "/events/new", f"/events/{event['id']}", f"/events/{past['id']}", "/olmayan-sayfa"]
+    pages = [client.get(url) for url in urls] + [client.post("/events/new", data={"title": "x"})]
+    for response in pages:
+        html = response.get_data(as_text=True)
+        assert not re.search(r"style=|<script|<style|\son[a-z]+=", html), response.request.path
 
 
 def test_turkce_tarih_filtresi():
@@ -110,3 +146,9 @@ def test_etkinlik_durum_etiketi(registered, capacity, is_past, expected):
         "is_past": is_past,
     }
     assert event_status(event) == expected
+
+
+def test_canlida_varsayilan_secret_key_ile_acilmaz():
+    """production'da SECRET_KEY verilmezse uygulama hiç açılmaz."""
+    with pytest.raises(RuntimeError, match="SECRET_KEY tanımlanmalı"):
+        create_app({"APP_ENV": "production", "SECRET_KEY": DEFAULT_SECRET_KEY})
