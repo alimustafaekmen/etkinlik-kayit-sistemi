@@ -7,6 +7,7 @@ from flask import Blueprint, flash, redirect, render_template, request, url_for
 from .. import services
 from ..db import get_db
 from ..errors import ServiceError, ValidationError
+from ..logging_config import log_rejected
 from ..services.validation import DATE_FORMAT, local_now
 
 web_bp = Blueprint("web", __name__)
@@ -36,14 +37,10 @@ def event_status(event: dict) -> tuple[str, str]:
     if event["is_past"]:
         return "past", "Sona erdi"
     if event["is_full"]:
-        return "full", "Dolu"
+        return "full", "Kontenjan dolu"
     if event["registered_count"] * 5 >= event["capacity"] * 4:
         return "low", f"Son {event['remaining_seats']} yer"
-    return "open", "Kayıt açık"
-
-
-def _flash_error(exc: ServiceError) -> None:
-    flash(" ".join([exc.message, *exc.details.values()]), "error")
+    return "open", f"{event['remaining_seats']} yer var"
 
 
 def _render_event_form(form: dict, errors: dict, status: int = 200):
@@ -71,40 +68,50 @@ def new_event():
     try:
         event = services.create_event(get_db(), form)
     except ValidationError as exc:
+        log_rejected(exc)
         flash("Etkinlik oluşturulamadı. Lütfen işaretli alanları düzeltin.", "error")
         return _render_event_form(form=form, errors=exc.details, status=400)
     flash(f"“{event['title']}” etkinliği oluşturuldu.", "success")
     return redirect(url_for("web.event_detail", event_id=event["id"]))
 
 
+def _render_detail(event_id: int, action: str = "", error: ServiceError | None = None):
+    """Detay sayfası. Form reddedildiyse (action: register/cancel) yazılanlar ve hatalar formda kalır."""
+    event = services.get_event(get_db(), event_id)  # etkinlik yoksa 404
+    if error:
+        log_rejected(error)
+        flash(error.message, "error")
+    return render_template(
+        "event_detail.html",
+        event=event,
+        registrations=services.list_registrations(get_db(), event_id),
+        action=action,
+        form=request.form,
+        errors=error.details if error else {},
+    ), error.status_code if error else 200
+
+
 @web_bp.get("/events/<int:event_id>")
 def event_detail(event_id: int):
-    conn = get_db()
-    event = services.get_event(conn, event_id)
-    return render_template(
-        "event_detail.html", event=event, registrations=services.list_registrations(conn, event_id)
-    )
+    return _render_detail(event_id)
 
 
 @web_bp.post("/events/<int:event_id>/register")
 def register(event_id: int):
-    conn = get_db()
-    services.get_event(conn, event_id)  # etkinlik yoksa 404
     try:
-        services.register_participant(conn, event_id, request.form.to_dict())
-        flash("Kaydınız alındı. Etkinlikte görüşürüz!", "success")
+        services.register_participant(get_db(), event_id, request.form.to_dict())
     except ServiceError as exc:
-        _flash_error(exc)
+        return _render_detail(event_id, "register", exc)
+    flash("Kaydınız alındı. Gelemezseniz bu sayfadan iptal edebilirsiniz.", "success")
     return redirect(url_for("web.event_detail", event_id=event_id))
 
 
 @web_bp.post("/events/<int:event_id>/cancel")
 def cancel(event_id: int):
-    conn = get_db()
-    services.get_event(conn, event_id)
+    form = request.form
     try:
-        services.cancel_registration(conn, event_id, request.form.get("email"), request.form.get("full_name"))
-        flash("Kaydınız iptal edildi.", "success")
+        services.cancel_registration(get_db(), event_id, form.get("email"), form.get("full_name"))
     except ServiceError as exc:
-        _flash_error(exc)
+        return _render_detail(event_id, "cancel", exc)
+    flash("Kaydınız iptal edildi.", "success")
     return redirect(url_for("web.event_detail", event_id=event_id))

@@ -9,7 +9,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from . import db
 from .config import DEFAULT_SECRET_KEY, Config
 from .errors import ServiceError
-from .logging_config import init_logging
+from .logging_config import init_logging, log_rejected
 from .security import init_security
 
 logger = logging.getLogger(__name__)
@@ -33,9 +33,7 @@ def _error_response(status: int, body: dict):
 def register_error_handlers(app: Flask) -> None:
     @app.errorhandler(ServiceError)
     def handle_service_error(exc: ServiceError):
-        logger.warning(
-            "request_rejected", extra={"error": exc.code, "reason": exc.message, "path": request.path}
-        )
+        log_rejected(exc)
         return _error_response(exc.status_code, exc.to_dict())
 
     @app.errorhandler(HTTPException)

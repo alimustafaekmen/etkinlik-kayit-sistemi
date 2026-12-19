@@ -41,7 +41,7 @@ def test_ana_sayfa_yaklasanlari_gecmislerden_once_listeler(client, conn, make_ev
 
 def test_bos_arama_sonucu_mesaji(client):
     """Sonuç yoksa mesaj gösterilir."""
-    assert "Aramanıza uyan etkinlik yok." in client.get("/?q=olmayan").get_data(as_text=True)
+    assert "Aramanıza uyan etkinlik yok" in client.get("/?q=olmayan").get_data(as_text=True)
 
 
 def test_form_ile_etkinlik_olusturma(client):
@@ -77,6 +77,32 @@ def test_form_ile_kayit_ve_iptal(client, make_event):
     form = {"full_name": "Ayşe Yılmaz", "email": "ayse@ornek.com"}
     html = client.post(f"{url}/cancel", data=form, follow_redirects=True)
     assert "Kaydınız iptal edildi" in html.get_data(as_text=True)
+
+
+def test_dolu_etkinlikte_form_409_ve_log(client, make_event, register, caplog):
+    """F4: Form açıkken kontenjan dolarsa kullanıcı nedenini görür, ret loga yazılır."""
+    event = make_event(capacity=1)
+    register(event["id"])
+    form = {"full_name": "Veli Can", "email": "veli@ornek.com"}
+    response = client.post(f"/events/{event['id']}/register", data=form)
+    assert response.status_code == 409
+    assert "Kontenjan dolu (1/1)" in response.get_data(as_text=True)
+    assert "capacity_full" in [getattr(r, "error", None) for r in caplog.records]
+
+
+@pytest.mark.parametrize("action", ["register", "cancel"])
+def test_hatali_formda_yazilanlar_korunur(client, make_event, register, action):
+    """Kayıt ve iptal formu hata verince yazılan ad silinmez, hata alanın altında çıkar."""
+    event = make_event(capacity=5)
+    register(event["id"])
+    response = client.post(
+        f"/events/{event['id']}/{action}", data={"full_name": "Zeynep Kurt", "email": "zeynep@"}
+    )
+    html = response.get_data(as_text=True)
+    assert response.status_code == 400
+    assert html.count('value="Zeynep Kurt"') == 1  # sadece gönderilen formda
+    assert html.count('id="email-error"') == 1
+    assert client.post(f"/events/999/{action}", data={}).status_code == 404
 
 
 def test_csrf_tokeni_olmayan_form_reddedilir(app, client):
@@ -130,9 +156,9 @@ def test_turkce_tarih_filtresi():
 @pytest.mark.parametrize(
     ("registered", "capacity", "is_past", "expected"),
     [
-        (7, 10, False, ("open", "Kayıt açık")),
+        (7, 10, False, ("open", "3 yer var")),
         (8, 10, False, ("low", "Son 2 yer")),  # %80 dolu
-        (10, 10, False, ("full", "Dolu")),
+        (10, 10, False, ("full", "Kontenjan dolu")),
         (10, 10, True, ("past", "Sona erdi")),
     ],
 )

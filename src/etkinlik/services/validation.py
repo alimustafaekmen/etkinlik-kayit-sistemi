@@ -52,7 +52,7 @@ def parse_datetime(value, field: str, errors: dict, *, label: str) -> datetime |
         if parsed.tzinfo:  # "...T14:30Z" gibi tarihler yerel saate çevrilir
             parsed = parsed.astimezone(TIMEZONE)
     except (ValueError, OverflowError):  # 9999-12-31T23:59-10:00 gibi uç tarihler OverflowError verir
-        errors[field] = f"{label} geçerli bir tarih olmalıdır (ör. 2026-12-12T19:00)."
+        errors[field] = f"{label} geçerli değil (ör. 2026-12-12T19:00)."
         return None
     return parsed.replace(tzinfo=None, second=0, microsecond=0)
 

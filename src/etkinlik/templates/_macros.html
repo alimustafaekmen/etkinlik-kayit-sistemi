@@ -1,44 +1,42 @@
 {# Ortak parçalar #}
 
-{% macro date_box(event) -%}
-  {%- set d = event.event_date | tr_date -%}
-  <time class="date" datetime="{{ event.event_date }}"><span>{{ d.month[:3] }}</span><strong>{{ d.day }}</strong></time>
-{%- endmacro %}
-
 {# CSP inline stile izin vermiyor, bu yüzden <progress> kullandım #}
-{% macro capacity_bar(event) -%}
-  <div class="capacity capacity-{{ (event | event_status)[0] }}">
-    <progress class="meter" max="{{ event.capacity }}" value="{{ event.registered_count }}"
-      aria-label="Doluluk">{{ event.registered_count }}/{{ event.capacity }}</progress>
-    <p class="capacity-text">
-      <span><strong>{{ event.registered_count }}</strong> / {{ event.capacity }} kayıt</span>
-      {%- if not event.is_past and not event.is_full %}<span>{{ event.remaining_seats }} yer kaldı</span>{% endif %}
-    </p>
+{% macro seats(event) -%}
+  {%- set state, label = event | event_status -%}
+  <div class="seats seats-{{ state }}">
+    <strong>{{ label }}</strong>
+    <progress class="meter" max="{{ event.capacity }}" value="{{ event.registered_count }}" aria-label="Doluluk"></progress>
+    {{ event.registered_count }} / {{ event.capacity }} kayıt
   </div>
 {%- endmacro %}
 
-{% macro badge(event) -%}
-  {%- set state, label = event | event_status -%}
-  <span class="badge badge-{{ state }}">{{ label }}</span>
-{%- endmacro %}
-
-{# Kartın tamamı tıklanabilir #}
-{% macro event_card(event) -%}
+{% macro event_row(event, show_desc=true) -%}
   {%- set d = event.event_date | tr_date -%}
-  <article class="card card-{{ (event | event_status)[0] }}">
-    {{ date_box(event) }}
-    <div class="card-body">
-      {{ badge(event) }}
-      <h3><a href="{{ url_for('web.event_detail', event_id=event.id) }}">{{ event.title }}</a></h3>
-      <p class="meta">{{ d.weekday }} {{ d.time }} · {{ event.location }}</p>
-      {% if event.description %}<p class="desc">{{ event.description | truncate(120) }}</p>{% endif %}
-      {{ capacity_bar(event) }}
+  <li>
+    <time class="date" datetime="{{ event.event_date }}"><strong>{{ d.day }}</strong><span>{{ d.month }}</span></time>
+    <div>
+      <h2><a href="{{ url_for('web.event_detail', event_id=event.id) }}">{{ event.title }}</a></h2>
+      <p>{{ d.weekday }} {{ d.time }}, {{ event.location }}</p>
+      {% if show_desc and event.description %}<p class="desc muted small">{{ event.description | truncate(110) }}</p>{% endif %}
     </div>
-  </article>
+    {{ seats(event) }}
+  </li>
 {%- endmacro %}
 
 {% macro field_error(errors, name) -%}
   {%- if errors.get(name) %}<p class="field-error" id="{{ name }}-error">{{ errors.get(name) }}</p>{% endif -%}
+{%- endmacro %}
+
+{# Kayıt ve iptal formlarının ortak alanları. İkisi aynı sayfada, id'ler çakışmasın diye önek alıyor #}
+{% macro person_fields(prefix, form, errors) -%}
+  <label for="{{ prefix }}_full_name">Ad soyad</label>
+  <input id="{{ prefix }}_full_name" name="full_name" value="{{ form.full_name or '' }}" autocomplete="name"
+    maxlength="100" required {{- invalid_attrs(errors, 'full_name') }}>
+  {{ field_error(errors, 'full_name') }}
+  <label for="{{ prefix }}_email">E-posta</label>
+  <input id="{{ prefix }}_email" name="email" type="email" value="{{ form.email or '' }}" autocomplete="email"
+    maxlength="254" required {{- invalid_attrs(errors, 'email') }}>
+  {{ field_error(errors, 'email') }}
 {%- endmacro %}
 
 {# Hatalı alan ekran okuyucuya da bildiriliyor #}

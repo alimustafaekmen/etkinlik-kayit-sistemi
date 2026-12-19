@@ -36,14 +36,15 @@
       <label for="capacity">Kontenjan <span class="req" aria-hidden="true">*</span></label>
       <input id="capacity" name="capacity" type="number" inputmode="numeric" min="1" max="10000"
         value="{{ form.capacity or '' }}" required {{- invalid_attrs(errors, 'capacity', hint_id='capacity-hint') }}>
-      <p class="hint" id="capacity-hint">En fazla kaç kişi kaydolabilir (1–10000).</p>
+      <p class="hint" id="capacity-hint">En fazla kaç kişi kaydolabilir (1-10.000).</p>
       {{ field_error(errors, 'capacity') }}
     </div>
   </div>
 
+  <p class="hint">Oluşturulan etkinlik sonradan değiştirilemez, bilgileri kontrol edin.</p>
   <div class="actions">
-    <a class="btn" href="{{ url_for('web.index') }}">Vazgeç</a>
     <button class="btn btn-primary" type="submit">Etkinliği oluştur</button>
+    <a class="btn" href="{{ url_for('web.index') }}">Vazgeç</a>
   </div>
 </form>
 {% endblock %}

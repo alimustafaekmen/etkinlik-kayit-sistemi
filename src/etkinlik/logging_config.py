@@ -12,11 +12,18 @@ from datetime import UTC, datetime
 
 from flask import Flask, g, has_request_context, request
 
+from .errors import ServiceError
+
 # LogRecord'un kendi alanları, geri kalanlar extra={...} ile geliyor
 _RECORD_KEYS = set(vars(logging.makeLogRecord({}))) | {"message", "asctime"}
 _QUIET_PATHS = ("/health", "/static/")  # sık health check'ler logu doldurmasın
 
 logger = logging.getLogger("etkinlik.http")
+
+
+def log_rejected(exc: ServiceError) -> None:
+    """Kurala takılan istek (kontenjan dolu, geçersiz bilgi...) loglarda nedeniyle aranabilsin."""
+    logger.warning("request_rejected", extra={"error": exc.code, "reason": exc.message, "path": request.path})
 
 
 class JsonFormatter(logging.Formatter):
