@@ -49,11 +49,11 @@ def test_veri_yeniden_baslatmada_kalir(tmp_path):
 
 
 def test_demo_verisi_bir_kez_eklenir(conn):
-    """6 demo etkinlik (1 geçmiş, 1 dolu, 1 neredeyse dolu), ikinci kez eklenmez."""
+    """7 demo etkinlik (1 geçmiş, 1 dolu, 1 neredeyse dolu), ikinci kez eklenmez."""
     seed_demo_data(conn)
     seed_demo_data(conn)
     events = services.list_events(conn)
-    assert len(events) == len(DEMO_EVENTS) == 6
+    assert len(events) == len(DEMO_EVENTS) == 7
     assert sum(e["is_past"] for e in events) == 1
     assert sum(e["is_full"] for e in events) == 1
     assert any(e["remaining_seats"] == 2 for e in events)
