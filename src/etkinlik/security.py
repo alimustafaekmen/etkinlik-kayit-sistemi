@@ -12,8 +12,7 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "same-origin",
     # Sadece kendi CSS ve görsellerimiz, inline stil ve script yok
     "Content-Security-Policy": (
-        "default-src 'self'; img-src 'self' data:; style-src 'self'; "
-        "form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+        "default-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
     ),
 }
 
@@ -37,7 +36,7 @@ def init_security(app: Flask) -> None:
         sent = request.form.get("csrf_token", "")
         # compare_digest ASCII olmayan str'de hata veriyor, bytes karşılaştırıyorum
         if not expected or not secrets.compare_digest(expected.encode(), sent.encode()):
-            raise ValidationError("Geçersiz veya süresi dolmuş form. Sayfayı yenileyip tekrar deneyin.")
+            raise ValidationError("Formun süresi dolmuş. Etkinliklere dönüp formu yeniden açın.")
 
     @app.after_request
     def _add_security_headers(response):

@@ -17,7 +17,7 @@
       <a class="brand" href="{{ url_for('web.index') }}">
         <span>{{ config.APP_NAME }}</span>
       </a>
-      <nav class="topnav" aria-label="Ana menü">
+      <nav aria-label="Ana menü">
         <a class="btn" href="{{ url_for('web.new_event') }}"
           {%- if request.endpoint == 'web.new_event' %} aria-current="page"{% endif %}>Etkinlik ekle</a>
       </nav>

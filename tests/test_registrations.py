@@ -94,8 +94,8 @@ def test_iptalde_bos_alanlar_400(client, make_event):
     response = client.post(f"/api/events/{event['id']}/registrations/cancel", json={})
     assert response.status_code == 400
     assert response.get_json()["details"] == {
-        "email": "E-posta zorunludur.",
-        "full_name": "Ad soyad zorunludur.",
+        "email": "E-posta zorunlu.",
+        "full_name": "Ad soyad zorunlu.",
     }
 
 

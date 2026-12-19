@@ -72,7 +72,7 @@ def get_event(conn: Connection, event_id: int) -> dict:
     if event_id < 2**53 - 1:  # daha büyük sayılar veritabanında hata veriyor
         row = conn.execute(EVENT_SELECT + " WHERE e.id = ? GROUP BY e.id", (event_id,)).fetchone()
     if row is None:
-        raise NotFoundError(f"Etkinlik bulunamadı (id={event_id}).")
+        raise NotFoundError("Etkinlik bulunamadı.")
     return _with_occupancy(row)
 
 

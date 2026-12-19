@@ -41,6 +41,7 @@ def test_aciklamadaki_satir_sonu_tek_karakter_sayilir():
         ("capacity", "on"),
         ("event_date", "9999-12-31T23:59-10:00"),  # saat dilimi çevrilirken taşıyor, 500 değil 400
         ("title", "Ad\x00min"),  # NUL karakteri
+        ("title", "Ad\ud83dmin"),  # yarım emoji
     ],
 )
 def test_gecersiz_alan_alan_bazli_hata_verir(field, value):
