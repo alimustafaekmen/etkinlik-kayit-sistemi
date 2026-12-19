@@ -42,4 +42,4 @@ Haftanın kartları bitince Kanban panosunun görüntüsünü alıp aşağıdaki
   veritabanını Cloudflare'in içine taşıdım. Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye
   alıp kök klasörü 16 dosyadan 9'a indirdim.
 - Plan: Otomatik deploy, canlıda son testler, v1.0.0, rapor ve sunum
-- Kanıt: PR #74-#76, #81, #82, #84, #87, #88 ve canlı site
+- Kanıt: PR #74-#76, #81, #82, #84, #87, #88, #92 ve canlı site
