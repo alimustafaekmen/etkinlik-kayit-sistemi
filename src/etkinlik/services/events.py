@@ -5,7 +5,7 @@ from datetime import datetime
 
 from ..db import Connection
 from ..errors import NotFoundError, ValidationError
-from .validation import DATE_FORMAT, clean_text, local_now, parse_datetime, parse_int
+from .validation import DATE_FORMAT, clean_text, fold, local_now, parse_datetime, parse_int
 
 logger = logging.getLogger(__name__)
 
@@ -65,19 +65,20 @@ def create_event(conn: Connection, data: dict, now: datetime | None = None) -> d
 
 def list_events(conn: Connection, query: str | None = None, now: datetime | None = None) -> list[dict]:
     """F2: Tarihe göre liste, `query` varsa ad veya konumda arar."""
-    sql, params = EVENT_SELECT, ()
-    query = (query or "").strip().lower()
-    if query:
-        sql += " WHERE lower(e.title) LIKE ? OR lower(e.location) LIKE ?"
-        params = (f"%{query}%",) * 2
-    sql += " GROUP BY e.id ORDER BY e.event_date, e.id"
     now = now or local_now()
-    return [_with_occupancy(row, now) for row in conn.execute(sql, params).fetchall()]
+    query = fold(query or "")
+    rows = conn.execute(EVENT_SELECT + " GROUP BY e.id ORDER BY e.event_date, e.id").fetchall()
+    # SQLite'ın LIKE ve lower() işlevleri Ş, İ, Ö gibi harfleri çevirmediği için arama Python'da
+    return [
+        _with_occupancy(row, now)
+        for row in rows
+        if query in fold(row["title"]) or query in fold(row["location"])
+    ]
 
 
 def get_event(conn: Connection, event_id: int, now: datetime | None = None) -> dict:
     """F2: Etkinlik detayı."""
-    if not 0 < event_id <= 2**63 - 1:  # SQLite çok büyük sayıda hata veriyor, 404 dönsün
+    if not 0 < event_id < 2**53 - 1:  # daha büyük sayılar veritabanında hata veriyor, 404 dönsün
         raise NotFoundError(f"Etkinlik bulunamadı (id={event_id}).")
     row = conn.execute(EVENT_SELECT + " WHERE e.id = ? GROUP BY e.id", (event_id,)).fetchone()
     if row is None:

@@ -1,22 +1,42 @@
 """Veritabanı katmanı ve demo verisi testleri."""
 
+import sqlite3
+
 import pytest
 
 from etkinlik import create_app, services
 from etkinlik.db import transaction
 from etkinlik.seed import DEMO_EVENTS, seed_demo_data
 
+EVENT_SQL = "INSERT INTO events (title, location, event_date, capacity) VALUES (?, ?, ?, ?)"
+PERSON_SQL = "INSERT INTO registrations (event_id, full_name, email) VALUES (?, ?, ?)"
 
-def test_soru_isareti_parametresi_ve_sutun_adiyla_okuma(conn):
-    """Soru işareti parametresi ve sütun adıyla okuma çalışır."""
-    row = conn.execute("SELECT ? AS title, ? AS capacity", ("Docker", 30)).fetchone()
-    assert row == {"title": "Docker", "capacity": 30}
+
+@pytest.mark.parametrize(
+    ("sql", "values"),
+    [
+        (EVENT_SQL, ("ab", "Salon", "2030-01-01T10:00", 10)),  # kısa ad
+        (EVENT_SQL, ("Etkinlik", "Salon", "01.01.2030 10:00", 10)),  # tarih biçimi
+        (EVENT_SQL, ("Etkinlik", "Salon", "2030-02-30T10:00", 10)),  # olmayan gün
+        (EVENT_SQL, ("Etkinlik", "Salon", "2030-01-01T10:00", 0)),
+        (EVENT_SQL, ("Etkinlik", "Salon", "2030-01-01T10:00", "on")),  # sayı olmayan kontenjan
+        (PERSON_SQL, (1, "Ali Veli", "ALI@ornek.com")),  # e-posta küçük harfle saklanır
+        (PERSON_SQL, (1, "Ali Veli", "ali@ornek.com")),  # aynı e-posta ikinci kez
+        (PERSON_SQL, (99, "Ali Veli", "veli@ornek.com")),  # olmayan etkinlik
+    ],
+)
+def test_gecersiz_satir_veritabanina_yazilamaz(conn, sql, values):
+    """Kurallar uygulama atlansa da schema.sql'deki kısıtlarla korunuyor."""
+    conn.execute(EVENT_SQL, ("Etkinlik", "Salon", "2030-01-01T10:00", 10))
+    conn.execute(PERSON_SQL, (1, "Ali Veli", "ali@ornek.com"))
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(sql, values)
 
 
 def test_hata_olursa_transaction_geri_alinir(conn):
     """Hata olursa INSERT geri alınır."""
     with pytest.raises(RuntimeError), transaction(conn):
-        conn.execute("INSERT INTO events (title, location, event_date, capacity) VALUES ('A', 'B', 'C', 1)")
+        conn.execute(EVENT_SQL, ("Etkinlik", "Salon", "2030-01-01T10:00", 1))
         raise RuntimeError("iptal")
     assert services.list_events(conn) == []
 

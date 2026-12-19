@@ -16,7 +16,7 @@ def health():
     """Render ve Docker HEALTHCHECK kullanıyor. Veritabanına ulaşılamazsa 503."""
     cfg = current_app.config
     try:
-        get_db().execute("SELECT 1").fetchone()
+        get_db().execute("SELECT COUNT(*) AS n FROM events").fetchone()
         database_ok = True
     except Exception as exc:
         database_ok = False
