@@ -42,6 +42,7 @@ class EtkinlikApp(DurableObject):
                 "SECRET_KEY": env.SECRET_KEY,
                 "GIT_SHA": env.GIT_SHA,
                 "SEED_DEMO_DATA": True,  # sadece veritabanı boşsa ekler
+                "SEND_FILE_MAX_AGE_DEFAULT": 86400,  # CSS 1 gün önbellekte, adresi her sürümde değişiyor
                 "DB_CONNECT": lambda: Connection(ctx.storage.sql),
             }
         )

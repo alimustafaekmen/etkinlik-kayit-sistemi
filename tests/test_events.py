@@ -18,6 +18,14 @@ def test_etkinlik_olusturma_201_ve_doluluk_bilgisi(client):
     assert response.headers["Location"] == f"/api/events/{event['id']}"
 
 
+def test_ayni_form_iki_kez_gelirse_tek_etkinlik_olusur(client):
+    """Düğmeye çift tıklanınca form iki kez gönderiliyor, etkinlik de silinemiyor."""
+    first, second = (client.post("/api/events", json=VALID).get_json()["event"]["id"] for _ in range(2))
+    assert first == second
+    other_day = client.post("/api/events", json={**VALID, "event_date": "2030-01-22T14:30"})
+    assert other_day.get_json()["event"]["id"] != first
+
+
 def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
     cleaned = validate_event({**VALID, "title": "  Tiyatro Provası  "})
     assert cleaned["title"] == "Tiyatro Provası"

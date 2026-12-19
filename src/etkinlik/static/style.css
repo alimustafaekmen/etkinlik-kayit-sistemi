@@ -44,7 +44,7 @@ main:focus { outline: none; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; background: #fff; color: var(--bar); padding: .5rem 1rem; }
 .skip-link:focus { top: .75rem; }
 .container { width: 100%; max-width: 65rem; margin: 0 auto; padding: 0 1rem; }
 .main { flex: 1; padding-top: 1.75rem; padding-bottom: 3rem; }
