@@ -1,55 +1,43 @@
 # Sık kullanılan komutlar. Liste için: make help
-# Geliştirme .venv ile yapılıyor (uv, Python 3.12). Docker sadece üretim imajı için.
 .DEFAULT_GOAL := help
-.PHONY: help setup run test lint format up down logs docker-build smoke kanban-snapshot package clean check-venv
+.PHONY: help setup run test lint format up down logs smoke kanban-snapshot package clean
 
-VENV := .venv
-BIN := $(VENV)/bin
-PORT ?= 8000
-IMAGE ?= etkinlik-kayit-sistemi
-# .venv eski bir Python ile (ör. sistemdeki 3.9) kurulduysa yakalamak için
-PY312 := $(BIN)/python -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null
-export PORT
+# PORT verilmezse 8000'den başlayıp ilk boş port seçilir. Elle: make run PORT=8080
+free_port = $(shell p=8000; while lsof -nP -iTCP:$$p -sTCP:LISTEN >/dev/null 2>&1; do p=$$((p+1)); done; echo $$p)
+docker_port = $(shell docker compose port web 8000 2>/dev/null | cut -d: -f2)
 
 help:
-	@awk 'BEGIN { FS = ":.*## " } /^# [^ ]+$$/ { printf "\n%s\n", substr($$0, 3) } /^[a-zA-Z_-]+:.*## / { printf "  make %-16s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk 'BEGIN { FS = ":.*## " } /^## / { printf "\n%s\n", substr($$0, 4) } /^[a-z-]+:.*## / { printf "  make %-16s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@echo
 
-# Geliştirme
+## Geliştirme
 setup:              ## Ortamı kur (.venv + paketler)
 	@command -v uv >/dev/null || { echo "uv bulunamadı. Kurulum: brew install uv"; exit 1; }
-	@uv python install --quiet 3.12
-	@if [ -d $(VENV) ]; then echo "> .venv zaten var, paketler güncelleniyor"; \
-	else echo "> .venv oluşturuluyor"; uv venv --quiet --python 3.12 $(VENV); fi
-	@$(PY312) || { echo ".venv Python 3.12 ile kurulmamış. Silip yeniden kurun: rm -rf .venv && make setup"; exit 1; }
-	@uv pip install --quiet --python $(VENV) -r requirements-dev.txt
-	@echo "> Hazır ($$($(BIN)/python --version)). Uygulamayı açmak için: make run"
+	@uv sync --quiet --locked
+	@echo "> Hazır ($$(uv run python --version)). Uygulamayı açmak için: make run"
 
-check-venv:
-	@test -x $(BIN)/python || { echo ".venv bulunamadı, önce: make setup"; exit 1; }
-	@$(PY312) || { echo ".venv Python 3.12 değil. Silip yeniden kurun: rm -rf .venv && make setup"; exit 1; }
+run:                ## Uygulamayı aç (demo verisiyle)
+	@PORT=$(or $(PORT),$(free_port)); \
+	echo "> http://127.0.0.1:$$PORT adresinde açılıyor (durdurmak için Ctrl+C)"; \
+	SEED_DEMO_DATA=true uv run flask run --port $$PORT
 
-run: check-venv     ## Uygulamayı aç (demo verisiyle)
-	@echo "> http://127.0.0.1:$(PORT) adresinde açılıyor (durdurmak için Ctrl+C)"
-	@SEED_DEMO_DATA=true LOG_FORMAT=text $(BIN)/flask run --port $(PORT)
+test:               ## Testleri çalıştır
+	@uv run coverage run -m pytest -q --no-header
+	@T=$$(uv run coverage report --format=total) && echo "> Kapsam: %$$T" || { echo "> Kapsam %$$T, sınırın altında"; exit 1; }
 
-test: check-venv    ## Testleri çalıştır
-	@$(BIN)/coverage run -m pytest -q --no-header
-	@T=$$($(BIN)/coverage report --format=total); echo "> Kapsam: %$$T"; \
-	[ $$T -ge 80 ] || { echo "Kapsam %80'in altında"; exit 1; }
+lint:               ## Kod stilini kontrol et
+	@uv run ruff check -q . && uv run ruff format -q --check . && echo "> Lint temiz"
 
-lint: check-venv    ## Kod stilini kontrol et
-	@$(BIN)/ruff check -q . && $(BIN)/ruff format -q --check . && echo "> Lint temiz"
+format:             ## Kodu otomatik düzelt
+	@uv run ruff format . && uv run ruff check --fix .
 
-format: check-venv  ## Kodu otomatik düzelt
-	@$(BIN)/ruff format . && $(BIN)/ruff check --fix .
-
-# Docker
+## Docker
 up:                 ## Docker ile başlat
 	@echo "> İmaj derleniyor ve başlatılıyor..."
-	@docker compose --progress quiet up --build -d --wait || { docker compose --progress quiet stop; \
-	echo "> Başlatılamadı, konteyner durduruldu. Sebep için: make logs, kaldırmak için: make down"; exit 1; }
-	@echo "> Hazır: http://localhost:$(PORT)  (loglar: make logs, durdurmak: make down)"
+	@export PORT=$(or $(PORT),$(docker_port),$(free_port)); \
+	docker compose --progress quiet up --build -d --wait || { docker compose --progress quiet stop; \
+	echo "> Başlatılamadı, konteyner durduruldu. Sebep için: make logs, kaldırmak için: make down"; exit 1; }; \
+	echo "> Hazır: http://localhost:$$PORT  (loglar: make logs, durdurmak: make down)"
 
 down:               ## Docker'ı durdur
 	@docker compose --progress quiet down
@@ -58,15 +46,11 @@ down:               ## Docker'ı durdur
 logs:               ## Docker loglarını izle
 	@docker compose logs -f
 
-docker-build:       ## Sadece imajı derle
-	docker build --build-arg GIT_SHA=$$(git rev-parse HEAD 2>/dev/null || echo local) -t $(IMAGE):latest .
+smoke:              ## Çalışan uygulamayı hızlıca test et (APP_URL ile canlıyı da)
+	@bash scripts/smoke_test.sh $(or $(APP_URL),http://localhost:$(or $(PORT),$(docker_port),8000))
 
-smoke:              ## Çalışan uygulamayı hızlıca test et
-	@bash scripts/smoke_test.sh $${APP_URL:-http://localhost:$(PORT)}
-
-# Teslim
+## Teslim
 kanban-snapshot:    ## Haftalık Kanban dosyaları (WEEK=10)
-	@test -n "$(WEEK)" || { echo "Hafta numarası gerekli: make kanban-snapshot WEEK=10"; exit 1; }
 	@bash scripts/kanban_snapshot.sh $(WEEK)
 
 package:            ## Final teslim paketi
@@ -74,5 +58,5 @@ package:            ## Final teslim paketi
 
 clean:              ## Önbellekleri sil
 	@rm -rf .pytest_cache .ruff_cache .coverage htmlcov
-	@find . -name __pycache__ -type d -prune -not -path "./$(VENV)/*" -exec rm -rf {} +
+	@find src tests -name __pycache__ -type d -prune -exec rm -rf {} +
 	@echo "> Temizlendi"
