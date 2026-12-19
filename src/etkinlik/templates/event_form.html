@@ -2,7 +2,7 @@
 {% from "_macros.html" import field_error, invalid_attrs %}
 {% block title %}Yeni etkinlik{% endblock %}
 {% block content %}
-<p class="back"><a href="{{ url_for('web.index') }}">← Tüm etkinlikler</a></p>
+<p><a href="{{ url_for('web.index') }}">← Tüm etkinlikler</a></p>
 
 {# novalidate: kontrol sunucuda, mesajlar Türkçe görünsün #}
 <h1>Yeni etkinlik</h1>
@@ -42,7 +42,7 @@
     {{- invalid_attrs(errors, 'description') }}>{{ form.description or '' }}</textarea>
   {{ field_error(errors, 'description') }}
 
-  <p class="hint">Oluşturulan etkinlik sonradan değiştirilemez, bilgileri kontrol edin.</p>
+  <p class="hint">Oluşturulan etkinlik sonradan değiştirilemez ve silinemez, bilgileri kontrol edin.</p>
   <div class="actions">
     <button class="btn btn-primary" type="submit">Etkinliği oluştur</button>
     <a class="btn" href="{{ url_for('web.index') }}">Vazgeç</a>

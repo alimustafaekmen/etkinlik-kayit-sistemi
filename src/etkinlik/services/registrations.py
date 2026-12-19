@@ -25,7 +25,7 @@ def register_participant(conn: Connection, event_id: int, data: dict) -> dict:
         if conn.execute(
             "SELECT 1 FROM registrations WHERE event_id = ? AND email = ?", (event_id, email)
         ).fetchone():
-            raise DuplicateRegistrationError("Bu e-posta adresiyle bu etkinliğe zaten kayıt var.")
+            raise DuplicateRegistrationError("Bu e-postayla bu etkinliğe zaten kaydolunmuş.")
         if event["is_full"]:
             raise CapacityFullError(
                 f"Kontenjan dolu ({event['registered_count']}/{event['capacity']}). Kayıt yapılamadı."

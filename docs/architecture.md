@@ -103,4 +103,5 @@ için sayma ve ekleme işlemi bölünmeden yapılıyor:
 
 Sırayla etkinliğin var olup olmadığı, tarihi, e-postanın daha önce kaydolup kaydolmadığı ve kontenjan kontrol ediliyor.
 Yer varsa kayıt ekleniyor, yoksa `409 capacity_full` dönüyor. `tests/test_registrations.py` bunu aynı anda gelen 12
-istekle deniyor. Cloudflare'de de 4 kişilik etkinliğe aynı anda 40 istek gönderdim, tam 4 kayıt kabul edildi.
+istekle deniyor. Canlıya geçmeden önce Cloudflare'deki bir deneme adresinde 4 kişilik etkinliğe aynı anda 40 istek
+gönderdim, tam 4 kayıt kabul edildi.

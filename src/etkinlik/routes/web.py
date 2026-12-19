@@ -35,7 +35,7 @@ def tr_date(value: str) -> dict:
 def event_status(event: dict) -> tuple[str, str]:
     """Kart rengi ve etiketi (%80 dolunca 'Son N yer')."""
     if event["is_past"]:
-        return "past", "Sona erdi"
+        return "past", "Kayıt kapandı"
     if event["is_full"]:
         return "full", "Kontenjan dolu"
     if event["remaining_seats"] <= event["capacity"] / 5:
@@ -93,6 +93,12 @@ def _render_detail(event_id: int, action: str = "", error: ServiceError | None =
 @web_bp.get("/events/<int:event_id>")
 def event_detail(event_id: int):
     return _render_detail(event_id)
+
+
+@web_bp.get("/events/<int:event_id>/<any(register, cancel):action>")
+def form_address(event_id: int, action: str):
+    # Hatalı formdan sonra adres çubuğunda bu adres kalıyor, yeniden açılınca etkinliğe dönsün
+    return redirect(url_for("web.event_detail", event_id=event_id))
 
 
 @web_bp.post("/events/<int:event_id>/register")

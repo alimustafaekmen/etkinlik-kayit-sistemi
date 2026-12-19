@@ -111,4 +111,4 @@ Diğer dokümanlar: [mimari ve veri modeli](docs/architecture.md), [git akışı
 
 - Kullanıcı girişi yok, herkes etkinlik oluşturabilir. Bu yüzden katılımcı listesinde soyadın sadece ilk harfi var ve
   iptal için e-posta ile ad soyad birlikte isteniyor.
-- E-posta gönderilmiyor, oluşturulan etkinlik sonradan düzenlenemiyor.
+- E-posta gönderilmiyor, oluşturulan etkinlik sonradan düzenlenemiyor ve silinemiyor.

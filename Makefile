@@ -13,7 +13,8 @@ setup:    ## .venv oluştur ve paketleri kur
 	@echo "Hazır. Uygulamayı açmak için: make run"
 
 run:      ## Uygulamayı demo verisiyle aç
-	@SEED_DEMO_DATA=true .venv/bin/flask --app src/etkinlik run --debug --port $(or $(PORT),$(free_port))
+	@export PORT=$(or $(PORT),$(free_port)); echo "Adres: http://localhost:$$PORT"; \
+	SEED_DEMO_DATA=true .venv/bin/flask --app src/etkinlik run --debug --port $$PORT
 
 test:     ## Testleri ve kapsamı çalıştır
 	@.venv/bin/pytest -q --cov

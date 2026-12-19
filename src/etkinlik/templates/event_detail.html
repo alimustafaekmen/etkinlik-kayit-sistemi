@@ -18,7 +18,7 @@
   <aside class="panel" aria-label="Kayıt işlemleri">
     {{ seats(event) }}
     {% if event.is_past %}
-      <p class="hint">Etkinlik sona erdi, kayıt ve iptal kapalı.</p>
+      <p class="hint">Etkinliğin saati geçti, kayıt ve iptal kapalı.</p>
     {% elif event.is_full %}
       <p class="hint">Biri kaydını iptal ederse burada yeniden kayıt formu açılır.</p>
     {% elif get_flashed_messages(category_filter=["registered"]) %}
