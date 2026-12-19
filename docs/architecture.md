@@ -75,7 +75,7 @@ erDiagram
   birbirinden ayrı düşemiyor.
 - Girdiler önce `services/validation.py` içinde kontrol ediliyor ve kullanıcıya Türkçe mesaj dönüyor. Aynı sınırlar
   tabloda `CHECK` olarak da var, uygulama dışından yazılan hatalı satır da kabul edilmiyor.
-- `event_date` etkinliğin duvar saati olduğu için İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak
+- `event_date` etkinliğin yapılacağı saat olduğu için İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak
   saklanıyor.
 
 ## API

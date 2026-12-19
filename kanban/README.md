@@ -23,7 +23,7 @@ PR açıklamasına `Closes #<issue>` yazınca PR merge olduğunda kart Done'a ge
 
 ## Haftalık rutin
 
-Haftanın kartları bitince:
+Her hafta:
 
 1. Kartların durumunu ve kanıt linklerini güncelliyorum.
 2. Panonun ekran görüntüsünü `kanban/screenshots/Kanban_NN.Hafta.png` adıyla kaydediyorum.
