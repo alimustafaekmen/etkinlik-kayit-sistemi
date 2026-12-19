@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 import sys
 import threading
 import time
@@ -9,7 +10,7 @@ import uuid
 from collections import Counter
 from datetime import UTC, datetime
 
-from flask import Flask, g, request
+from flask import Flask, g, has_request_context, request
 
 # LogRecord'un kendi alanları, geri kalanlar extra={...} ile geliyor
 _RECORD_KEYS = set(vars(logging.makeLogRecord({}))) | {"message", "asctime"}
@@ -27,9 +28,28 @@ class JsonFormatter(logging.Formatter):
             "message": record.getMessage(),
         }
         payload.update({k: v for k, v in vars(record).items() if k not in _RECORD_KEYS})
+        # İstek sırasında yazılan her log satırı (hata ve traceback dahil) X-Request-ID ile bulunabilsin
+        if has_request_context() and "request_id" in g:
+            payload.setdefault("request_id", g.request_id)
         if record.exc_info:
             payload["exception"] = self.formatException(record.exc_info)
         return json.dumps(payload, ensure_ascii=False, default=str)
+
+
+class TextFormatter(logging.Formatter):
+    """Geliştirmede okunaklı tek satır: 13:38:03 INFO    GET / -> 200 (12.0 ms)"""
+
+    def format(self, record: logging.LogRecord) -> str:
+        saat = datetime.fromtimestamp(record.created).strftime("%H:%M:%S")
+        data = {k: v for k, v in vars(record).items() if k not in _RECORD_KEYS}
+        if record.getMessage() == "http_request":
+            text = f"{data['method']} {data['path']} -> {data['status']} ({data['duration_ms']} ms)"
+        else:
+            text = " ".join([record.getMessage()] + [f"{k}={v}" for k, v in data.items()])
+        line = f"{saat} {record.levelname:<7} {text}"
+        if record.exc_info:
+            line += "\n" + self.formatException(record.exc_info)
+        return line.rstrip()
 
 
 class Metrics:
@@ -62,9 +82,10 @@ class Metrics:
 def init_logging(app: Flask) -> None:
     root = logging.getLogger()
     # Testlerde create_app tekrar çağrılınca handler çoğalmasın
-    if not any(isinstance(h.formatter, JsonFormatter) for h in root.handlers):
+    if not any(isinstance(h.formatter, (JsonFormatter, TextFormatter)) for h in root.handlers):
         handler = logging.StreamHandler(sys.stdout)
-        handler.setFormatter(JsonFormatter())
+        # Canlıda JSON (Render Logs'ta aranabilir), make run'da LOG_FORMAT=text ile okunaklı satır
+        handler.setFormatter(TextFormatter() if os.environ.get("LOG_FORMAT") == "text" else JsonFormatter())
         root.addHandler(handler)
     root.setLevel(app.config["LOG_LEVEL"])
     logging.getLogger("werkzeug").setLevel(logging.WARNING)  # istek logunu kendimiz yazıyoruz
