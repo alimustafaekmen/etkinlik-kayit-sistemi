@@ -21,9 +21,7 @@ def fold(text: str) -> str:
     return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
 
 
-def clean_text(
-    data: dict, field: str, errors: dict, *, label: str, min_len=0, max_len=200, required=True
-) -> str:
+def clean_text(data: dict, field: str, errors: dict, *, label: str, max_len, min_len=0, required=True) -> str:
     value = data.get(field) or ""
     if not isinstance(value, str):  # JSON'dan sayı veya liste gelebilir
         errors[field] = f"{label} metin olmalıdır."
@@ -41,47 +39,40 @@ def clean_text(
     return value
 
 
-def parse_datetime(value, field: str, errors: dict, *, label: str) -> datetime | None:
-    if not value:
-        errors[field] = f"{label} zorunludur."
-        return None
+def parse_event_date(data: dict, errors: dict) -> str:
+    value = str(data.get("event_date") or "").strip()
     try:
-        parsed = datetime.fromisoformat(str(value).strip())
-        if parsed.tzinfo:  # "...T14:30Z" gibi tarihler yerel saate çevrilir
-            parsed = parsed.astimezone(TIMEZONE)
+        date = datetime.fromisoformat(value)
+        if date.tzinfo:  # "...T14:30Z" gibi tarihler İstanbul saatine çevrilir
+            date = date.astimezone(TIMEZONE).replace(tzinfo=None)
     except (ValueError, OverflowError):  # 9999-12-31T23:59-10:00 gibi uç tarihler OverflowError verir
-        errors[field] = f"{label} geçerli değil (ör. 2026-12-12T19:00)."
-        return None
-    return parsed.replace(tzinfo=None, second=0, microsecond=0)
+        errors["event_date"] = "Geçerli bir tarih ve saat giriniz." if value else "Tarih ve saat zorunludur."
+        return ""
+    if date <= local_now():
+        errors["event_date"] = "Etkinlik tarihi gelecekte olmalıdır."
+    return date.strftime(DATE_FORMAT)
 
 
-def parse_int(value, field: str, errors: dict, *, label: str, maximum: int) -> int | None:
-    text = "" if value is None else str(value).strip()
-    if not text:
-        errors[field] = f"{label} zorunludur."
-        return None
+def parse_capacity(data: dict, errors: dict) -> int:
+    value = data.get("capacity")
+    if value in (None, ""):
+        errors["capacity"] = "Kontenjan zorunludur."
+        return 0
     try:
-        number = int(text)
+        capacity = int(str(value))
     except ValueError:
-        errors[field] = f"{label} tam sayı olmalıdır."
-        return None
-    if not 1 <= number <= maximum:
-        errors[field] = f"{label} 1 ile {maximum} arasında olmalıdır."
-        return None
-    return number
+        errors["capacity"] = "Kontenjan tam sayı olmalıdır."
+        return 0
+    if not 1 <= capacity <= 10_000:
+        errors["capacity"] = "Kontenjan 1 ile 10000 arasında olmalıdır."
+    return capacity
 
 
-def clean_email(value, errors: dict) -> str:
+def clean_email(data: dict, errors: dict) -> str:
     """Küçük harfe çevirir (Ali@X.com = ali@x.com) ve biçimi kontrol eder."""
-    email = str(value or "").strip().lower()
+    email = str(data.get("email") or "").strip().lower()
     if not email:
         errors["email"] = "E-posta zorunludur."
     elif len(email) > 254 or not EMAIL_RE.fullmatch(email):
         errors["email"] = "Geçerli bir e-posta adresi giriniz."
     return email
-
-
-def mask_email(email: str) -> str:
-    """ali.veli@ornek.com -> al***@ornek.com"""
-    local, _, domain = email.partition("@")
-    return f"{local[:2] if len(local) > 2 else local[:1]}***@{domain}"

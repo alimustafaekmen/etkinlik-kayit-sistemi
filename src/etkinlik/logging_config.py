@@ -34,7 +34,7 @@ class JsonFormatter(logging.Formatter):
         payload.update({k: v for k, v in vars(record).items() if k not in _RECORD_KEYS})
         # İstek sırasında yazılan her log satırı (hata ve traceback dahil) X-Request-ID ile bulunabilsin
         if has_request_context() and "request_id" in g:
-            payload.setdefault("request_id", g.request_id)
+            payload["request_id"] = g.request_id
         if record.exc_info:
             payload["exception"] = self.formatException(record.exc_info)
         return json.dumps(payload, ensure_ascii=False, default=str)
@@ -59,13 +59,14 @@ def init_logging(app: Flask) -> None:
     def _log_request(response):
         duration_ms = round((time.perf_counter() - g.started) * 1000, 2)
         response.headers["X-Request-ID"] = g.request_id
-        quiet = request.path.startswith(_QUIET_PATHS)
         if response.status_code >= 500:
             level = logging.ERROR
         elif response.status_code >= 400:
             level = logging.WARNING
+        elif request.path.startswith(_QUIET_PATHS):
+            level = logging.DEBUG
         else:
-            level = logging.DEBUG if quiet else logging.INFO
+            level = logging.INFO
         logger.log(
             level,
             "http_request",
@@ -74,7 +75,6 @@ def init_logging(app: Flask) -> None:
                 "path": request.path,
                 "status": response.status_code,
                 "duration_ms": duration_ms,
-                "request_id": g.request_id,
             },
         )
         return response

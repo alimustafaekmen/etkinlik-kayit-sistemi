@@ -5,11 +5,9 @@ from datetime import datetime
 
 from ..db import Connection
 from ..errors import NotFoundError, ValidationError
-from .validation import DATE_FORMAT, clean_text, fold, local_now, parse_datetime, parse_int
+from .validation import clean_text, fold, local_now, parse_capacity, parse_event_date
 
 logger = logging.getLogger(__name__)
-
-MAX_CAPACITY = 10_000
 
 # Doluluk için kayıtlı kişi sayısıyla birlikte okunuyor
 EVENT_SELECT = """
@@ -19,17 +17,17 @@ EVENT_SELECT = """
 """
 
 
-def _with_occupancy(row: dict, now: datetime) -> dict:
+def _with_occupancy(row) -> dict:
     remaining = row["capacity"] - row["registered_count"]
     return {
         **row,
         "remaining_seats": max(remaining, 0),
         "is_full": remaining <= 0,
-        "is_past": datetime.fromisoformat(row["event_date"]) < now,
+        "is_past": datetime.fromisoformat(row["event_date"]) < local_now(),
     }
 
 
-def validate_event(data: dict, now: datetime) -> dict:
+def validate_event(data: dict) -> dict:
     """Hatalı alanların hepsini tek ValidationError ile döndürür."""
     errors: dict[str, str] = {}
     cleaned = {
@@ -38,52 +36,44 @@ def validate_event(data: dict, now: datetime) -> dict:
             data, "description", errors, label="Açıklama", max_len=1000, required=False
         ),
         "location": clean_text(data, "location", errors, label="Konum", min_len=2, max_len=120),
-        "capacity": parse_int(
-            data.get("capacity"), "capacity", errors, label="Kontenjan", maximum=MAX_CAPACITY
-        ),
+        "event_date": parse_event_date(data, errors),
+        "capacity": parse_capacity(data, errors),
     }
-    event_date = parse_datetime(data.get("event_date"), "event_date", errors, label="Tarih ve saat")
-    if event_date and event_date <= now:
-        errors["event_date"] = "Etkinlik tarihi gelecekte olmalıdır."
     if errors:
         raise ValidationError("Etkinlik bilgileri geçersiz.", errors)
-    return {**cleaned, "event_date": event_date.strftime(DATE_FORMAT)}
+    return cleaned
 
 
-def create_event(conn: Connection, data: dict, now: datetime | None = None) -> dict:
+def create_event(conn: Connection, data: dict) -> dict:
     """F1: Yeni etkinlik oluşturur."""
-    now = now or local_now()
-    event = validate_event(data, now)
+    event = validate_event(data)
     row = conn.execute(
         "INSERT INTO events (title, description, location, event_date, capacity) "
         "VALUES (?, ?, ?, ?, ?) RETURNING id",
         (event["title"], event["description"], event["location"], event["event_date"], event["capacity"]),
     ).fetchone()
     logger.info("event_created", extra={"event_id": row["id"], "capacity": event["capacity"]})
-    return get_event(conn, row["id"], now)
+    return get_event(conn, row["id"])
 
 
-def list_events(conn: Connection, query: str | None = None, now: datetime | None = None) -> list[dict]:
+def list_events(conn: Connection, query: str = "") -> list[dict]:
     """F2: Tarihe göre liste, `query` varsa ad veya konumda arar."""
-    now = now or local_now()
-    query = fold(query or "")
+    query = fold(query)
     rows = conn.execute(EVENT_SELECT + " GROUP BY e.id ORDER BY e.event_date, e.id").fetchall()
     # SQLite'ın LIKE ve lower() işlevleri Ş, İ, Ö gibi harfleri çevirmediği için arama Python'da
     return [
-        _with_occupancy(row, now)
-        for row in rows
-        if query in fold(row["title"]) or query in fold(row["location"])
+        _with_occupancy(row) for row in rows if query in fold(row["title"]) or query in fold(row["location"])
     ]
 
 
-def get_event(conn: Connection, event_id: int, now: datetime | None = None) -> dict:
+def get_event(conn: Connection, event_id: int) -> dict:
     """F2: Etkinlik detayı."""
-    if not 0 < event_id < 2**53 - 1:  # daha büyük sayılar veritabanında hata veriyor, 404 dönsün
-        raise NotFoundError(f"Etkinlik bulunamadı (id={event_id}).")
-    row = conn.execute(EVENT_SELECT + " WHERE e.id = ? GROUP BY e.id", (event_id,)).fetchone()
+    row = None
+    if event_id < 2**53 - 1:  # daha büyük sayılar veritabanında hata veriyor
+        row = conn.execute(EVENT_SELECT + " WHERE e.id = ? GROUP BY e.id", (event_id,)).fetchone()
     if row is None:
         raise NotFoundError(f"Etkinlik bulunamadı (id={event_id}).")
-    return _with_occupancy(row, now or local_now())
+    return _with_occupancy(row)
 
 
 def get_stats(conn: Connection) -> dict:

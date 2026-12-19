@@ -48,6 +48,13 @@ def make_event(client):
 
 
 @pytest.fixture()
+def past_event(conn):
+    """Geçmiş etkinliğin id'si. Servis geçmiş tarihi kabul etmediği için doğrudan ekleniyor."""
+    sql = "INSERT INTO events (title, location, event_date, capacity) VALUES (?, ?, ?, ?)"
+    return conn.execute(sql, ("Geçen Yılın Etkinliği", "Salon", "2020-01-01T10:00", 5)).lastrowid
+
+
+@pytest.fixture()
 def register(client):
     """API ile kayıt isteği gönderir."""
 

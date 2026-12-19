@@ -38,7 +38,7 @@ def event_status(event: dict) -> tuple[str, str]:
         return "past", "Sona erdi"
     if event["is_full"]:
         return "full", "Kontenjan dolu"
-    if event["registered_count"] * 5 >= event["capacity"] * 4:
+    if event["remaining_seats"] <= event["capacity"] / 5:
         return "low", f"Son {event['remaining_seats']} yer"
     return "open", f"{event['remaining_seats']} yer var"
 
@@ -64,13 +64,12 @@ def index():
 def new_event():
     if request.method == "GET":
         return _render_event_form(form={}, errors={})
-    form = request.form.to_dict()
     try:
-        event = services.create_event(get_db(), form)
+        event = services.create_event(get_db(), request.form)
     except ValidationError as exc:
         log_rejected(exc)
         flash("Etkinlik oluşturulamadı. Lütfen işaretli alanları düzeltin.", "error")
-        return _render_event_form(form=form, errors=exc.details, status=400)
+        return _render_event_form(form=request.form, errors=exc.details, status=400)
     flash(f"“{event['title']}” etkinliği oluşturuldu.", "success")
     return redirect(url_for("web.event_detail", event_id=event["id"]))
 
@@ -99,7 +98,7 @@ def event_detail(event_id: int):
 @web_bp.post("/events/<int:event_id>/register")
 def register(event_id: int):
     try:
-        services.register_participant(get_db(), event_id, request.form.to_dict())
+        services.register_participant(get_db(), event_id, request.form)
     except ServiceError as exc:
         return _render_detail(event_id, "register", exc)
     flash("Kaydınız alındı. Gelemezseniz bu sayfadan iptal edebilirsiniz.", "success")
@@ -108,9 +107,8 @@ def register(event_id: int):
 
 @web_bp.post("/events/<int:event_id>/cancel")
 def cancel(event_id: int):
-    form = request.form
     try:
-        services.cancel_registration(get_db(), event_id, form.get("email"), form.get("full_name"))
+        services.cancel_registration(get_db(), event_id, request.form)
     except ServiceError as exc:
         return _render_detail(event_id, "cancel", exc)
     flash("Kaydınız iptal edildi.", "success")
