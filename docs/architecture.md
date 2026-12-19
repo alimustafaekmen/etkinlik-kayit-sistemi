@@ -102,5 +102,5 @@ için sayma ve ekleme işlemi bölünmeden yapılıyor:
   bitirmeden diğerine geçmiyor, ayrıca kilide gerek kalmıyor.
 
 Sırayla etkinliğin var olup olmadığı, tarihi, e-postanın daha önce kaydolup kaydolmadığı ve kontenjan kontrol ediliyor.
-Yer varsa kayıt ekleniyor, yoksa `409 capacity_full` dönüyor. İki ortam da aynı anda çok sayıda istek gönderen testlerle
-kontrol ediliyor (`tests/test_registrations.py` ve `scripts/race_test.sh`).
+Yer varsa kayıt ekleniyor, yoksa `409 capacity_full` dönüyor. `tests/test_registrations.py` bunu aynı anda gelen 12
+istekle deniyor. Cloudflare'de de 4 kişilik etkinliğe aynı anda 40 istek gönderdim, tam 4 kayıt kabul edildi.

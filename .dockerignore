@@ -1,6 +1,5 @@
 # İmaja sadece bunlar giriyor
 *
 !src
-!pyproject.toml
-!uv.lock
+!requirements.txt
 **/__pycache__

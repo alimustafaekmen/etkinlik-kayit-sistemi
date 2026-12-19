@@ -1,31 +1,15 @@
-[project]
-name = "etkinlik-kayit-sistemi"
-version = "1.0.0"
-description = "Etkinlik oluşturma, katılımcı kaydı ve kontenjan kontrolü (Bulut ve DevOps dönem projesi)"
-requires-python = ">=3.12"
-dependencies = ["Flask==3.1.3", "tzdata==2026.6"]
-
-[dependency-groups]
-dev = [
-    "pip-audit==2.10.1",
-    "pytest==9.2.0",
-    "pytest-cov==7.1.0",
-    "python-dotenv==1.2.4",
-    "ruff==0.17.7",
-]
-docker = ["gunicorn==27.0.1"]
-cloudflare = ["workers-py==1.17.10", "workers-runtime-sdk==1.9.7"]
-
+# Test ve lint ayarları. Paketler requirements.txt dosyalarında.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.coverage.run]
 source = ["etkinlik"]
-branch = true
+data_file = ".pytest_cache/.coverage"
 
 [tool.coverage.report]
 fail_under = 80
+show_missing = true
 
 [tool.ruff]
 line-length = 110

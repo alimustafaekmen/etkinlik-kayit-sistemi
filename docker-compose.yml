@@ -1,22 +1,17 @@
-# Üretim imajını yerelde çalıştırmak için: docker compose up --build -d (http://localhost:8000)
-# İsimler sabit: hangi klasörden çalıştırılırsa çalıştırılsın aynı konteyner ve volume kullanılır.
+# Uygulamayı Docker ile çalıştırır: make up
 name: etkinlik-kayit-sistemi
 
 services:
   web:
     build: .
-    image: etkinlik-kayit-sistemi:local
     container_name: etkinlik-kayit-sistemi
     ports:
-      - "127.0.0.1:${PORT:-8000}:8000"   # 8000 doluysa: PORT=8080 docker compose up -d
+      - "127.0.0.1:${PORT:-8000}:8000"
     environment:
-      # Yerelde HTTPS yok, bu yüzden development
-      APP_ENV: development
-      SECRET_KEY: yerel-gelistirme-anahtari
+      APP_ENV: development   # yerelde HTTPS yok
       SEED_DEMO_DATA: "true"
-      LOG_LEVEL: INFO
     volumes:
-      - event-data:/app/data   # SQLite dosyası konteyner silinse de kalır
+      - event-data:/app/data   # veritabanı konteyner silinse de kalır
     restart: unless-stopped
 
 volumes:

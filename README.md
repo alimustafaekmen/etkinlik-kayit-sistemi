@@ -9,7 +9,7 @@ Docker, bulut ve izleme adımlarını uygulamaktı.
 - Canlı uygulama: https://etkinlik-kayit-sistemi.pages.dev
 - Kanban panosu: https://github.com/users/alimustafaekmen/projects/1/views/2
 
-Kullandığım teknolojiler: Python 3.14, Flask, SQLite, pytest, Ruff, uv, Docker, GitHub Actions, Cloudflare.
+Kullandığım teknolojiler: Python, Flask, SQLite, pytest, Docker, GitHub Actions, Cloudflare.
 
 ![Etkinlik listesi](docs/images/event-list.png)
 
@@ -27,14 +27,13 @@ Kuralların tamamı [docs/requirements.md](docs/requirements.md) dosyasında.
 
 ## Çalıştırma
 
-Yerelde (macOS):
+Yerelde ([uv](https://docs.astral.sh/uv/) gerekiyor, macOS'ta `brew install uv`):
 
 ```bash
-brew install uv
 git clone https://github.com/alimustafaekmen/etkinlik-kayit-sistemi.git
 cd etkinlik-kayit-sistemi
 make setup   # .venv oluşturur, paketleri kurar
-make run     # http://127.0.0.1:8000
+make run     # uygulamayı örnek verilerle açar
 make test    # testler ve kapsam
 ```
 
@@ -42,24 +41,22 @@ Docker ile:
 
 ```bash
 make up      # http://localhost:8000
-make down    # durdurur, veriler volume'da kalır
+make down    # durdurur, veriler kalır
 ```
 
-8000 doluysa sıradaki boş port seçilir ve adres ekrana yazılır. Diğer komutlar için `make help`.
+8000 doluysa sıradaki boş port seçilir ve adres ekrana yazılır. Bütün komutlar için `make help`.
 
-`docker compose down -v` volume'ü, yani yereldeki bütün kayıtları siler.
+### Ayarlar
 
-### Ortam değişkenleri
+Ortam değişkenlerinden okunuyor. Yerelde hiçbirini vermek gerekmiyor.
 
 | Değişken | Varsayılan | Açıklama |
 |---|---|---|
-| `SECRET_KEY` | `dev-secret-degistirin` | Oturum ve CSRF anahtarı, `production`'da zorunlu |
+| `SECRET_KEY` | geliştirme anahtarı | Oturum ve form güvenliği, canlıda zorunlu |
 | `DATABASE_PATH` | `data/events.db` | SQLite dosyasının yolu |
 | `SEED_DEMO_DATA` | `false` | `true` ise boş veritabanına örnek etkinlikler eklenir |
-| `APP_ENV` | `development` | Docker imajında `production` |
+| `APP_ENV` | `development` | Canlıda `production` |
 | `LOG_LEVEL` | `INFO` | Log seviyesi |
-
-Örnek dosya: [.env.example](.env.example)
 
 ## API örnekleri
 
@@ -70,41 +67,36 @@ curl -X POST http://localhost:8000/api/events -H 'Content-Type: application/json
 # yanıttaki id ile
 curl -X POST http://localhost:8000/api/events/7/registrations -H 'Content-Type: application/json' \
   -d '{"full_name":"Ayşe Yılmaz","email":"ayse@ornek.com"}'
-
-curl -X POST http://localhost:8000/api/events/7/registrations/cancel -H 'Content-Type: application/json' \
-  -d '{"full_name":"Ayşe Yılmaz","email":"ayse@ornek.com"}'
 ```
 
-Hatalı isteklerde `{"error": "...", "message": "..."}` döner.
+Hatalı isteklerde `{"error": "...", "message": "..."}` döner. Bütün adresler [docs/architecture.md](docs/architecture.md)
+dosyasında.
 
 ## CI
 
-Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışır:
+Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışıyor:
 
-- Ruff, pytest (en az %80 kapsam) ve pip-audit
-- Docker build ve çalışan konteynerde smoke test, main'de imaj GHCR'ye gönderilir
-- Cloudflare sürümünün yerel ortamda smoke ve yarış testi
+1. Ruff, pytest (en az %80 kapsam) ve pip-audit
+2. Docker imajı ve çalışan konteynerde smoke test, main'de imaj GHCR'ye gönderiliyor
 
 main korumalı, CI geçmeden merge yapılamıyor.
 
 ## Yayın
 
-Site Cloudflare'in ücretsiz planında: Flask uygulaması kendi SQLite veritabanıyla bir Durable Object içinde çalışıyor,
-kayıtlar kalıcı. Kurulum, deploy, izleme ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
+Site Cloudflare'in ücretsiz planında. Flask uygulaması kendi SQLite veritabanıyla bir Durable Object içinde çalışıyor,
+kayıtlar kalıcı. Yayınlama, izleme ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
 
 ## Klasör yapısı
 
 ```
-src/etkinlik/     uygulama (routes, services, templates, static, db.py, schema.sql)
-tests/            pytest testleri
-src/worker.py     aynı uygulamanın Cloudflare girişi
-cloudflare/       pages.dev adresinin ayarları
-docs/             gereksinimler, mimari, yayın, git akışı, haftalık ilerleme
-kanban/           görev listesi (tasks.csv) ve haftalık pano görüntüleri
-scripts/          smoke test, yarış testi, deploy ve teslim betikleri
-.github/          CI, Dependabot, PR ve issue şablonları
-pyproject.toml    bağımlılıklar ve araç ayarları (sürümler uv.lock'ta)
-wrangler.jsonc    Cloudflare Worker ayarları (araç sürümü package-lock.json'da)
+src/etkinlik/       uygulama
+src/worker.py       uygulamanın Cloudflare'deki başlangıç dosyası
+tests/              pytest testleri ve smoke test
+cloudflare/         Cloudflare ayarları ve deploy betiği
+docs/               gereksinimler, mimari, yayın, git akışı, haftalık ilerleme
+kanban/             kart listesi ve haftalık pano görüntüleri
+requirements.txt    uygulamanın paketleri (requirements-dev.txt: test ve lint)
+pyproject.toml      pytest ve Ruff ayarları
 Dockerfile, docker-compose.yml, Makefile
 ```
 

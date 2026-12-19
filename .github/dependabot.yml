@@ -1,31 +1,23 @@
-# Haftalık bağımlılık güncelleme PR'ları
+# Her hafta güncel sürümler için PR açar
 version: 2
 updates:
-  - package-ecosystem: uv
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps"
-
-  - package-ecosystem: github-actions
+  - package-ecosystem: pip
     directory: /
     schedule:
       interval: weekly
     commit-message:
-      prefix: "ci"
+      prefix: deps
 
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
     commit-message:
-      prefix: "build"
+      prefix: deps
 
-  - package-ecosystem: npm
+  - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     commit-message:
-      prefix: "deps"
+      prefix: deps

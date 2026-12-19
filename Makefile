@@ -1,62 +1,41 @@
-# Sık kullanılan komutlar. Liste için: make help
-.DEFAULT_GOAL := help
-.PHONY: help setup run test lint format up down logs smoke kanban-snapshot package clean
+.PHONY: help setup run test lint format up down logs smoke deploy
 
-# PORT verilmezse 8000'den başlayıp ilk boş port seçilir. Elle: make run PORT=8080
-free_port = $(shell p=8000; while lsof -nP -iTCP:$$p -sTCP:LISTEN >/dev/null 2>&1; do p=$$((p+1)); done; echo $$p)
+# 8000 doluysa sıradaki boş port seçilir. Elle seçmek için: make run PORT=8080
+free_port = $(shell p=8000; while lsof -ti tcp:$$p -s tcp:listen >/dev/null; do p=$$((p+1)); done; echo $$p)
 docker_port = $(shell docker compose port web 8000 2>/dev/null | cut -d: -f2)
 
-help:
-	@awk 'BEGIN { FS = ":.*## " } /^## / { printf "\n%s\n", substr($$0, 4) } /^[a-z-]+:.*## / { printf "  make %-16s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
-	@echo
+help:     ## Komutları listele
+	@grep -E '^[a-z]+: *##' Makefile | sed -E 's/^([a-z]+): *## /  make \1	/'
 
-## Geliştirme
-setup:              ## Ortamı kur (.venv + paketler)
-	@command -v uv >/dev/null || { echo "uv bulunamadı. Kurulum: brew install uv"; exit 1; }
-	@uv sync --quiet --locked
-	@echo "> Hazır ($$(uv run python --version)). Uygulamayı açmak için: make run"
+setup:    ## .venv oluştur ve paketleri kur
+	@uv venv --quiet --clear --python 3.14
+	@uv pip install --quiet --python .venv -r requirements-dev.txt
+	@echo "Hazır. Uygulamayı açmak için: make run"
 
-run:                ## Uygulamayı aç (demo verisiyle)
-	@PORT=$(or $(PORT),$(free_port)); \
-	echo "> http://127.0.0.1:$$PORT adresinde açılıyor (durdurmak için Ctrl+C)"; \
-	SEED_DEMO_DATA=true uv run flask run --port $$PORT
+run:      ## Uygulamayı demo verisiyle aç
+	@SEED_DEMO_DATA=true .venv/bin/flask --app src/etkinlik run --debug --port $(or $(PORT),$(free_port))
 
-test:               ## Testleri çalıştır
-	@uv run coverage run -m pytest -q --no-header
-	@T=$$(uv run coverage report --format=total) && echo "> Kapsam: %$$T" || { echo "> Kapsam %$$T, sınırın altında"; exit 1; }
+test:     ## Testleri ve kapsamı çalıştır
+	@.venv/bin/pytest -q --cov
 
-lint:               ## Kod stilini kontrol et
-	@uv run ruff check -q . && uv run ruff format -q --check . && echo "> Lint temiz"
+lint:     ## Kod stilini kontrol et
+	@.venv/bin/ruff check . && .venv/bin/ruff format --check .
 
-format:             ## Kodu otomatik düzelt
-	@uv run ruff format . && uv run ruff check --fix .
+format:   ## Kod stilini düzelt
+	@.venv/bin/ruff check --fix . && .venv/bin/ruff format .
 
-## Docker
-up:                 ## Docker ile başlat
-	@echo "> İmaj derleniyor ve başlatılıyor..."
+up:       ## Docker ile başlat
 	@export PORT=$(or $(PORT),$(docker_port),$(free_port)); \
-	docker compose --progress quiet up --build -d --wait || { docker compose --progress quiet stop; \
-	echo "> Başlatılamadı, konteyner durduruldu. Sebep için: make logs, kaldırmak için: make down"; exit 1; }; \
-	echo "> Hazır: http://localhost:$$PORT  (loglar: make logs, durdurmak: make down)"
+	docker compose up --build --detach --wait && echo "Hazır: http://localhost:$$PORT"
 
-down:               ## Docker'ı durdur
-	@docker compose --progress quiet down
-	@echo "> Durduruldu (veriler volume'da duruyor)"
+down:     ## Docker'ı durdur (veriler kalır)
+	@docker compose down
 
-logs:               ## Docker loglarını izle
-	@docker compose logs -f
+logs:     ## Docker loglarını izle
+	@docker compose logs --follow
 
-smoke:              ## Çalışan uygulamayı hızlıca test et (APP_URL ile canlıyı da)
-	@bash scripts/smoke_test.sh $(or $(APP_URL),http://localhost:$(or $(PORT),$(docker_port),8000))
+smoke:    ## Çalışan uygulamayı hızlıca kontrol et (APP_URL ile canlıyı da)
+	@bash tests/smoke_test.sh $(or $(APP_URL),http://localhost:$(or $(docker_port),8000))
 
-## Teslim
-kanban-snapshot:    ## Haftalık Kanban dosyaları (WEEK=10)
-	@bash scripts/kanban_snapshot.sh $(WEEK)
-
-package:            ## Final teslim paketi
-	@bash scripts/package_submission.sh
-
-clean:              ## Önbellekleri sil
-	@rm -rf .pytest_cache .ruff_cache .coverage htmlcov
-	@find src tests -name __pycache__ -type d -prune -exec rm -rf {} +
-	@echo "> Temizlendi"
+deploy:   ## Cloudflare'e gönder
+	@bash cloudflare/deploy.sh

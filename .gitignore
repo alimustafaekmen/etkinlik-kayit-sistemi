@@ -1,41 +1,23 @@
 # Python
 __pycache__/
-*.py[cod]
 .venv/
-venv/
-*.egg-info/
-
-# Test araçları
 .pytest_cache/
 .ruff_cache/
-.coverage
-htmlcov/
 
-# Cloudflare (wrangler, pywrangler)
-node_modules/
+# Cloudflare (make deploy oluşturuyor)
+cloudflare/python_modules/
 .wrangler/
 .dev.vars
-.venv-workers/
-python_modules/
-cloudflare/public/static/
 
-# Yerel veritabanı ve .env
+# Yerel veritabanı ve ayarlar
 data/
-*.db
-*.db-wal
-*.db-shm
 .env
-.env.*
-!.env.example
 
-# Sistem ve editör dosyaları
+# Editör ve sistem
 .DS_Store
 .idea/
 .vscode/
 
-# Kişisel notlar
+# Kişisel notlar ve OnlineBeykoz'a yüklenen dosyalar
 private/
-
-# Teslim dosyaları (OnlineBeykoz'a yükleniyor)
 submission/
-*.zip
