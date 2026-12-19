@@ -2,7 +2,7 @@
 
 Projeyi GitHub Projects panosunda takip ediyorum: https://github.com/users/alimustafaekmen/projects/1/views/2
 
-Kartlar GitHub Issue olarak açıldı (32 kart, Hafta 10-14). Kartların listesi [tasks.csv](tasks.csv) dosyasında da var.
+Kartlar GitHub Issue olarak açıldı (33 kart, Hafta 10-14). Kartların listesi [tasks.csv](tasks.csv) dosyasında da var.
 
 ## Sütunlar
 
