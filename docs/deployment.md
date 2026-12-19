@@ -73,12 +73,14 @@ docker compose restart
 Canlı veritabanının yedeği için Data Studio'da `SELECT * FROM events` ve `SELECT * FROM registrations` sorgularının sonuçları
 dışa aktarılır.
 
-## Uygunsuz etkinliği silme
+## Veritabanından elle etkinlik silme
 
 Uygulamada etkinlik silme özelliği yoktur. Gerekirse Cloudflare panelinde Durable Objects > `EtkinlikApp` > Data Studio
 açılır ve nesne adı olarak `etkinlikler` yazılır. Önce o etkinliğin `registrations` satırları, sonra `events` satırı silinir.
 
 ## Geri alma
 
-Hatalı PR GitHub'daki Revert düğmesiyle geri alınıp yeniden yayınlanır. Acil durumda
-`cd cloudflare && npx wrangler@4.176.0 rollback` bir önceki sürüme döner. İkisi de kayıtları değiştirmez.
+Hatalı PR, GitHub'daki Revert düğmesiyle açılan yeni bir PR ile geri alınır. Bu PR merge edilince sitenin önceki hâli
+otomatik yayınlanır. Acil durumda `cd cloudflare && npx wrangler@4.176.0 rollback` komutu Worker'ı (`etkinlik-app`) bir
+önceki sürüme döndürür. `cloudflare/pages/public/_worker.js` de değiştiyse Pages projesi Cloudflare panelinden ayrıca geri
+alınır. Bu işlemler kayıtları değiştirmez.

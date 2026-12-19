@@ -8,8 +8,9 @@ bulunmadığından etkinliği oluşturan ve kayıt olan kişiler aynı sayfalar�
 
 ## Fonksiyonel gereksinimler
 
-- F1 Etkinlik oluşturma: Ad (3-120 karakter), konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunludur,
-  açıklama isteğe bağlıdır. Hatalı alanlar ayrı ayrı gösterilir (400), başarılı olursa 201 döner.
+- F1 Etkinlik oluşturma: Ad (3-120 karakter), konum (2-120 karakter), gelecekte bir tarih ve 1-10.000 arası
+  kontenjan zorunludur. Açıklama isteğe bağlıdır ve en fazla 1000 karakterdir. Hatalı alanlar ayrı ayrı gösterilir (400),
+  başarılı olursa 201 döner.
 - F2 Listeleme ve detay: Etkinlikler tarihe göre sıralanır, kayıtlı sayısı ve kalan yer görünür. Ad veya konuma göre
   arama yapılabilir, büyük/küçük harf ve Türkçe karakter farkı sonucu değiştirmez. Olmayan etkinlik 404 döner.
   Katılımcı listesinde soyad kısaltılır (Ayşe Y.), e-posta gösterilmez.
@@ -38,8 +39,8 @@ Kullanıcı hesabı, ödeme, e-posta bildirimi, bekleme listesi, etkinlik düzen
 
 ## Demo senaryosu
 
-1. Kontenjanı 2 olan "Kitap Sohbeti" oluşturulur. (F1)
-2. Etkinlik listede "2 yer var" etiketiyle görünür. (F2)
-3. Ayşe ve Mehmet kaydolur, etiket "Kontenjan dolu" olur. (F3)
-4. Önceden açık kalan sayfadan Zeynep kaydolmaya çalışır ve "Kontenjan dolu (2/2)" mesajını alır. (F4)
-5. Mehmet kaydını iptal eder, Zeynep kaydolabilir. (F5)
+1. Etkinlik formu boş gönderilir, hatalar ilgili alanların altında görünür. (F1)
+2. Kontenjanı 1 olan "Satranç Akşamı" oluşturulur. Listede arandığında "1 yer var" etiketiyle görünür. (F1, F2)
+3. Ayşe kaydolur, etiket "Kontenjan dolu" olur. (F3)
+4. Önceden açık kalan sayfadan Zeynep kaydolmaya çalışır ve "Kontenjan dolu (1/1)" mesajını alır. (F4)
+5. Ayşe kaydını iptal eder, kayıt formu yeniden açılır. (F5)

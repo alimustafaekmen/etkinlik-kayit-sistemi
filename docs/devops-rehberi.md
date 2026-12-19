@@ -45,7 +45,7 @@ make down     # kapatır, kayıtlar silinmez
 `make` olmadan:
 
 ```bash
-docker compose up --build --detach
+docker compose up --build --detach --wait
 docker compose ps
 docker compose down
 ```
@@ -53,7 +53,7 @@ docker compose down
 Uygulama http://localhost:8000 adresinde açılır. `make up`, 8000 portu doluysa sıradaki boş portu seçer.
 
 Kayıtlar `etkinlik-kayit-sistemi-data` adlı volume'de tutulur. Konteyner silinip yeniden oluşturulsa da kayıtlar kalır.
-Kayıtları da silip baştan başlamak için `docker compose down -v` kullanılır.
+`docker compose down -v` ise bu volume'ü, yani Docker'daki bütün kayıtları siler. Sadece baştan başlamak için kullanılır.
 
 ## 2. `.venv` ile çalıştırma
 
@@ -61,9 +61,9 @@ Kayıtları da silip baştan başlamak için `docker compose down -v` kullanıl�
 make run
 ```
 
-Bu komut ilk çalıştırmada `.venv` klasörünü oluşturur, paketleri kurar ve uygulamayı açar. Bilgisayarda
-[uv](https://docs.astral.sh/uv/) varsa o kullanılır ve Python 3.14 gerekirse indirilir. Yoksa `python3 -m venv` ve `pip` ile
-kurulum yapılır.
+Bu komut ilk çalıştırmada `.venv` klasörünü oluşturur, paketleri kurar ve uygulamayı açar. Paket listesi değişirse kurulumu
+kendiliğinden yeniler. Bilgisayarda [uv](https://docs.astral.sh/uv/) varsa o kullanılır ve Python 3.14 gerekirse indirilir.
+Yoksa `python3 -m venv` ve `pip` ile kurulum yapılır.
 
 `make` olmadan, macOS ve Linux'ta:
 
@@ -159,7 +159,7 @@ Cloudflare'de Docker imajı kullanılmaz. Aynı Flask kodu Python Workers ile ç
 | Sorun | Çözüm |
 |---|---|
 | `Cannot connect to the Docker daemon` | Docker Desktop açılır ve komut tekrarlanır |
-| `port is already allocated` | Başka bir port verilir: `make up PORT=8080`. `make` yoksa `PORT=8080 docker compose up --build --detach`, PowerShell'de önce `$env:PORT = "8080"` |
+| `port is already allocated` | Başka bir port verilir: `make up PORT=8080`. `make` yoksa `PORT=8080 docker compose up --build --detach --wait`, PowerShell'de önce `$env:PORT = "8080"` |
 | `Python 3.12 veya daha yeni bir sürüm gerekiyor` | Yeni bir Python veya uv kurulur ya da Docker kullanılır |
 | `.venv/bin/flask: No such file or directory` | Kurulum yarıda kalmıştır, `make setup` çalıştırılır |
 | `no matching manifest for linux/arm64` | `docker run` komutuna `--platform linux/amd64` eklenir |

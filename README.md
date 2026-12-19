@@ -71,11 +71,13 @@ veritabanı Cloudflare'in ücretsiz planında birlikte çalışır. Yeni sürüm
 
 ### Fonksiyonel gereksinimler
 
-- F1: Ad, konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunludur. Hatalı alanlar ayrı ayrı gösterilir.
-- F2: Etkinlikler tarihe göre sıralanır, kalan yer görünür. Ad veya konuma göre arama yapılabilir.
-- F3: Ad soyad ve e-posta ile kayıt olunur. Aynı e-posta aynı etkinliğe ikinci kez kaydolamaz.
-- F4: Kontenjan dolunca yeni kayıt alınmaz, aynı anda gelen isteklerde de kontenjan aşılmaz.
-- F5: Kayıt olurken yazılan e-posta ve ad soyad ile iptal yapılır, yer yeniden boşalır.
+- F1: Ad 3-120, konum 2-120, açıklama en fazla 1000 karakterdir. Tarih gelecekte, kontenjan 1-10.000 arasında olmalıdır.
+  Hatalı alanlar ayrı ayrı gösterilir (400).
+- F2: Etkinlikler tarihe göre sıralanır. Arama ad ve konumda yapılır, büyük/küçük harf ve Türkçe karakter farkı sonucu
+  değiştirmez.
+- F3: Aynı e-posta aynı etkinliğe ikinci kez kaydolamaz (409).
+- F4: Kontenjan dolunca yeni kayıt alınmaz (409). Aynı anda gelen isteklerde de kontenjan aşılmaz.
+- F5: E-posta ve ad soyad kayıttakiyle aynı olmalıdır (aksi hâlde 404). İptal edilen yer yeniden kayda açılır.
 
 Ayrıntılar ve fonksiyonel olmayan gereksinimler [docs/requirements.md](docs/requirements.md) dosyasındadır.
 
@@ -85,7 +87,7 @@ Ayrıntılar ve fonksiyonel olmayan gereksinimler [docs/requirements.md](docs/re
 curl -X POST http://localhost:8000/api/events -H 'Content-Type: application/json' \
   -d '{"title":"Kitap Sohbeti","location":"Kütüphane","event_date":"2027-01-15T14:00","capacity":2}'
 
-# yanıttaki id ile
+# 8 yerine ilk isteğin yanıtındaki id yazılır
 curl -X POST http://localhost:8000/api/events/8/registrations -H 'Content-Type: application/json' \
   -d '{"full_name":"Ayşe Yılmaz","email":"ayse@ornek.com"}'
 ```
