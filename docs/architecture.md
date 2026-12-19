@@ -6,26 +6,42 @@ Uygulama tek bir Flask uygulaması. Proje küçük olduğu için mikroservis yer
 
 - `routes/`: HTML sayfaları (`web.py`), JSON API (`api.py`), `/health` ve `/metrics` (`health.py`)
 - `services/`: iş kuralları (etkinlik, kayıt, doğrulama)
-- `db.py`: SQLite bağlantısı. Yerelde, testlerde, Docker'da ve Render'da aynı veritabanı kullanılır.
+- `db.py`: SQLite bağlantısı ve transaction
 
-İş kuralları route'lardan ayrı olduğu için tek başına test edilebilir.
+İş kuralları route'lardan ayrı olduğu için tek başına test edilebilir. Aynı kod iki ortamda çalışıyor:
 
 ```mermaid
 flowchart LR
-    U[Tarayıcı / curl] --> R[Render]
-    R --> G[Gunicorn]
-    G --> W[routes/web.py]
-    G --> A[routes/api.py]
-    G --> H[routes/health.py]
-    W --> S[services]
-    A --> S
-    H --> S
-    S --> D[db.py]
-    D --> Q[(SQLite)]
+    subgraph canli["Canlı (Cloudflare)"]
+        P[pages.dev] --> DO[Durable Object<br>src/worker.py]
+    end
+    subgraph yerel["Yerel ve CI"]
+        G[Flask veya<br>Docker + Gunicorn]
+    end
+    T[Tarayıcı / curl] --> P
+    T --> G
+    DO --> F[Flask: routes, services, db.py]
+    G --> F
+    F --> Q1[(Durable Object SQLite)]
+    F --> Q2[(events.db dosyası)]
 ```
 
-Uygulama Docker konteynerinde Gunicorn ile çalışıyor. Ayarlar ortam değişkenlerinden okunuyor, böylece aynı imaj
-yerelde, CI'da ve Render'da çalışıyor.
+Ayarlar koddan ayrı: yerelde ve Docker'da ortam değişkenlerinden, Cloudflare'de Worker ayarlarından geliyor.
+
+## Bulut platformu
+
+Başta Render düşünüyordum. Ücretsiz planında disk kalıcı değil: deploy, yeniden başlatma ve 15 dakika istek gelmeyince
+uyku sonrası SQLite dosyası siliniyor. Cloudflare'in ücretsiz planında Python Workers Flask'ı doğrudan çalıştırıyor,
+Durable Object içindeki SQLite da kalıcı. Bu yüzden Cloudflare'i seçtim.
+
+| | Render (ücretsiz) | Cloudflare (ücretsiz) |
+|---|---|---|
+| Kayıtlar | Yeniden başlatmada siliniyor | Kalıcı |
+| Boşta kalınca | Uyuyor, ilk açılış yaklaşık 1 dakika | Boşta duruyor, ilk istekte hemen açılıyor |
+| Veritabanı | Ayrı servis gerekiyor | Uygulamanın yanında SQLite |
+
+Docker imajı da duruyor: CI'da derlenip test ediliyor, GHCR'ye gönderiliyor ve `make up` ile her bilgisayarda
+çalışıyor. Yayın adımları [deployment.md](deployment.md) dosyasında.
 
 ## Veri modeli
 
@@ -74,14 +90,17 @@ Web sayfalarının yanında aynı işlemler JSON API olarak da var.
 | POST | `/api/events/<id>/registrations` | Kayıt olur | 201, 400, 404, 409 |
 | POST | `/api/events/<id>/registrations/cancel` | Kaydı iptal eder | 200, 400, 404 |
 | GET | `/health` | Uygulama ve veritabanı durumu | 200, 503 |
-| GET | `/metrics` | İstek sayıları | 200 |
+| GET | `/metrics` | Etkinlik, kayıt ve dolu etkinlik sayısı | 200 |
 
 ## Kontenjan aşımı nasıl önleniyor
 
 Son bir yer kalmışken iki kişi aynı anda kayıt olmaya çalışırsa ikisi de "yer var" görüp kaydolabilir. Bunu önlemek
-için sayma ve ekleme işlemini tek transaction içinde yapıyorum. SQLite'ta `BEGIN IMMEDIATE` ile yazma kilidi
-baştan alınıyor, aynı anda gelen ikinci kayıt ilki bitene kadar bekliyor.
+için sayma ve ekleme işlemi bölünmeden yapılıyor:
 
-Kilit alındıktan sonra etkinliğin var olup olmadığı, tarihinin geçip geçmediği, e-postanın daha önce kaydolup
-kaydolmadığı ve kontenjan kontrol ediliyor. Yer varsa kayıt ekleniyor, yoksa `409 capacity_full` dönüyor. Bu durum
-aynı anda çok sayıda istek gönderen bir testle kontrol edilir.
+- SQLite dosyasında `BEGIN IMMEDIATE` yazma kilidini baştan alıyor, ikinci kayıt ilki bitene kadar bekliyor.
+- Cloudflare'de veritabanına tek bir Durable Object erişiyor. Kayıt kodunda `await` olmadığı için nesne bir kaydı
+  bitirmeden diğerine geçmiyor, ayrıca kilide gerek kalmıyor.
+
+Sırayla etkinliğin var olup olmadığı, tarihi, e-postanın daha önce kaydolup kaydolmadığı ve kontenjan kontrol ediliyor.
+Yer varsa kayıt ekleniyor, yoksa `409 capacity_full` dönüyor. İki ortam da aynı anda çok sayıda istek gönderen testlerle
+kontrol ediliyor (`tests/test_registrations.py` ve `scripts/race_test.sh`).

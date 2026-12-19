@@ -26,6 +26,10 @@ def connect(path: str) -> Connection:
 
 @contextmanager
 def transaction(conn: Connection):
+    if not isinstance(conn, sqlite3.Connection):
+        # Cloudflare: Durable Object bir isteği bitirmeden diğerine geçmez, kilide gerek yok
+        yield
+        return
     # BEGIN IMMEDIATE yazma kilidini baştan alır, aynı anda gelen kayıtlar kontenjanı aşamaz
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -39,7 +43,8 @@ def transaction(conn: Connection):
 def get_db() -> Connection:
     """İstek başına bir bağlantı."""
     if "db" not in g:
-        g.db = connect(current_app.config["DATABASE_PATH"])
+        open_db = current_app.config.get("DB_CONNECT")  # Cloudflare'de src/worker.py veriyor
+        g.db = open_db() if open_db else connect(current_app.config["DATABASE_PATH"])
     return g.db
 
 

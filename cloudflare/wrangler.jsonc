@@ -1,0 +1,21 @@
+// pages.dev adresi: CSS ve görselleri kendisi verir, diğer istekleri uygulamaya iletir.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "etkinlik-kayit-sistemi",
+  "pages_build_output_dir": "public",
+  "compatibility_date": "2026-12-16",
+  "send_metrics": false,
+  "vars": { "DB": "main" },
+  "durable_objects": {
+    "bindings": [{ "name": "APP", "class_name": "EtkinlikApp", "script_name": "etkinlik-app" }]
+  },
+  // Deneme yayını (main dışındaki branch) ayrı bir veritabanı kullanır
+  "env": {
+    "preview": {
+      "vars": { "DB": "deneme" },
+      "durable_objects": {
+        "bindings": [{ "name": "APP", "class_name": "EtkinlikApp", "script_name": "etkinlik-app" }]
+      }
+    }
+  }
+}
