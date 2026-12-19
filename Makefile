@@ -25,28 +25,30 @@ logs:     ## Docker loglarını izle (Ctrl+C ile çık)
 
 # Docker olmadan
 setup:    ## .venv oluştur ve paketleri kur
+	@echo "Sanal ortam hazırlanıyor (.venv)..."
 	@if command -v uv >/dev/null; then \
 		uv venv --quiet --clear --python 3.14 && uv pip install --quiet --python .venv -r requirements-dev.txt; \
 	else \
-		python3 -c 'import sys; sys.exit(sys.version_info < (3, 12) and "Python 3.12 veya daha yeni bir sürüm gerekiyor.")' && \
+		python3 -c 'import sys; sys.version_info >= (3, 12) or sys.exit("Python 3.12 veya daha yeni bir sürüm gerekiyor.")' && \
 		python3 -m venv --clear .venv && .venv/bin/pip install --quiet --disable-pip-version-check -r requirements-dev.txt; \
 	fi
 	@echo "Paketler .venv klasörüne kuruldu."
 
-.venv:
+# .venv yoksa veya paket listesi değiştiyse kurulum kendiliğinden çalışır
+.venv/bin/pytest: requirements.txt requirements-dev.txt
 	@$(MAKE) --no-print-directory setup
 
-run: .venv     ## Uygulamayı örnek verilerle aç (Ctrl+C ile kapat)
+run: .venv/bin/pytest     ## Uygulamayı örnek verilerle aç (Ctrl+C ile kapat)
 	@export PORT=$(or $(PORT),$(free_port)); echo "Adres: http://localhost:$$PORT"; \
 	SEED_DEMO_DATA=true .venv/bin/flask --app src/etkinlik run --debug --port $$PORT
 
-test: .venv    ## Testleri çalıştır, kapsamı göster
+test: .venv/bin/pytest    ## Testleri çalıştır, kapsamı göster
 	@.venv/bin/pytest -q --cov
 
-lint: .venv    ## Kod stilini kontrol et
+lint: .venv/bin/pytest    ## Kod stilini kontrol et
 	@.venv/bin/ruff check . && .venv/bin/ruff format --check .
 
-format: .venv  ## Kod stilini düzelt
+format: .venv/bin/pytest  ## Kod stilini düzelt
 	@.venv/bin/ruff check --fix . && .venv/bin/ruff format .
 
 # Kontrol ve yayın
@@ -56,7 +58,7 @@ smoke:    ## Docker'daki uygulamanın sayfalarını kontrol et
 check: lint test up smoke  ## Stil, test, Docker ve smoke testi sırayla çalıştır
 
 live:     ## Canlı siteyi kontrol et
-	@curl -fsS $(SITE)/health && curl -fsS $(SITE)/metrics && bash tests/smoke_test.sh $(SITE)
+	@curl -fsS --max-time 15 $(SITE)/health && curl -fsS --max-time 15 $(SITE)/metrics && bash tests/smoke_test.sh $(SITE)
 
 deploy:   ## Cloudflare'e yükle (hesap gerekir)
 	@bash cloudflare/deploy.sh

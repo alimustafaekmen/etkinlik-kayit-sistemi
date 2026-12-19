@@ -7,7 +7,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 
 # Uygulama root olmayan kullanıcıyla çalışır, sadece data klasörüne yazabilir
-RUN useradd --uid 10001 appuser && mkdir data && chown appuser data
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser \
+    && mkdir data && chown appuser data
 USER appuser
 
 # CI commit kimliğini build-arg olarak veriyor, /health'te görünüyor
