@@ -14,9 +14,7 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="{{ url_for('web.index') }}">
-        <span>{{ config.APP_NAME }}</span>
-      </a>
+      <a class="brand" href="{{ url_for('web.index') }}">{{ config.APP_NAME }}</a>
       <nav aria-label="Ana menü">
         <a class="btn" href="{{ url_for('web.new_event') }}"
           {%- if request.endpoint == 'web.new_event' %} aria-current="page"{% endif %}>Etkinlik ekle</a>
@@ -32,20 +30,7 @@
   </main>
 
   <footer class="footer">
-    {% set sha = config.GIT_SHA[:7] %}
-    <div class="container footer-inner">
-      <p>
-        v{{ config.APP_VERSION }} · commit {% if sha != "unknown" -%}
-          <a href="{{ config.REPO_URL }}/commit/{{ config.GIT_SHA }}"><code>{{ sha }}</code></a>
-        {%- else %}<code>{{ sha }}</code>{% endif %} · {{ config.APP_ENV }}
-      </p>
-      <nav aria-label="Teknik bağlantılar">
-        <a href="{{ url_for('health.health') }}">/health</a>
-        <a href="{{ url_for('health.metrics') }}">/metrics</a>
-        <a href="{{ url_for('api.list_events') }}">/api/events</a>
-        <a href="{{ config.REPO_URL }}">Kaynak kod</a>
-      </nav>
-    </div>
+    <div class="container"><a href="{{ config.REPO_URL }}">Projenin GitHub sayfası</a></div>
   </footer>
 </body>
 </html>
