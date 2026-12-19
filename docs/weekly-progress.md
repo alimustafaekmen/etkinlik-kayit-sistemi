@@ -1,7 +1,8 @@
 # Haftalık İlerleme
 
 Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum. İşler planlandıkları haftada yazıyor;
-F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti.
+F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün dört kartını da
+(dokümanlar, son testler, v1.0.0, rapor) 19 Aralık'ta bitirdim.
 
 ## Hafta 10 (23-29 Kasım)
 
@@ -34,13 +35,13 @@ F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken 
 
 ## Hafta 13 (14-20 Aralık)
 
-- Done: Sitenin Cloudflare'de yayınlanması, `/health` ve `/metrics`, JSON loglar, güvenlik kontrolleri, Türkçe arama ve
-  iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun örnek etkinlikler, klasörlerin
-  ve kurulumun sadeleştirilmesi
-- Devam eden: Otomatik deploy (CD-01) Cloudflare token'ını bekliyor, Cloudflare panelindeki grafikler (MON-01)
+- Done: Sitenin Cloudflare'de yayınlanması, `/health` ve `/metrics`, JSON loglar, Cloudflare istek sayıları, güvenlik
+  kontrolleri, Türkçe arama ve iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun
+  örnek etkinlikler, klasörlerin ve kurulumun sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi
+- Devam eden: Otomatik deploy (CD-01) Cloudflare token'ını bekliyor; teslim paketi ve sunum
 - Sorunlar: Küçük bir uygulama için ayrı bir PostgreSQL sunucusu gereksizdi, sadece SQLite ile devam ettim. Planladığım
   Render'ın ücretsiz planında disk kalıcı değil, kayıtlar silinecekti; Cloudflare'e geçtim. İlk yayın bilgisayarımdaki
   konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve veritabanını Cloudflare'in içine taşıdım.
   Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye alıp kök klasörü 16 dosyadan 9'a indirdim.
-- Plan: Otomatik deploy, canlıda son testler, v1.0.0, rapor ve sunum
-- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #92 ve canlı site
+- Plan: Otomatik deploy, sunum provası, dosyaların yüklenmesi
+- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site

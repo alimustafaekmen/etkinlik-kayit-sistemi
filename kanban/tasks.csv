@@ -103,17 +103,17 @@ pip-audit taraması CI'da geçiyor","PR #75: https://github.com/alimustafaekmen/
 DOC-01,README ve dokümanlar,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Done,docs/final,"README ve docs/ klasörü projenin son hâliyle karşılaştırılıp güncellenir, eski bilgiler çıkarılır.","README'deki adımlarla temiz klonda kurulum ve testler çalışıyor
 README'de canlı site ve Kanban linki var
 Dokümanlarda kırık link ve olmayan dosya adı yok",PR #97: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/97
-TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Todo,-,Beş fonksiyon canlı sitede bilgisayar ve telefon ekranı boyutunda denenir. Sonuçlar rapordaki test tablosuna yazılır.,"Rapordaki test tablosu dolu (senaryo, beklenen, sonuç)
+TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Done,-,Beş fonksiyon canlı sitede bilgisayar ve telefon ekranı boyutunda denenir. Sonuçlar rapordaki test tablosuna yazılır.,"Rapordaki test tablosu dolu (senaryo, beklenen, sonuç)
 Canlıda smoke test geçiyor (make smoke APP_URL=https://etkinlik-kayit-sistemi.pages.dev)
-Açık Bug kartı yok",Rapordaki test tablosu ve smoke test çıktısı
-GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 2026,P2,1,Todo,main,Projenin son hâli v1.0.0 etiketiyle işaretlenir ve GitHub Release açılır.,"v1.0.0 etiketi GitHub'da
+Açık Bug kartı yok",Test sonuçları yorumda ve rapordaki tabloda
+GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 2026,P2,1,Done,main,Projenin son hâli v1.0.0 etiketiyle işaretlenir ve GitHub Release açılır.,"v1.0.0 etiketi GitHub'da
 Release sayfasında kısa bir sürüm notu var",Release: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/releases/tag/v1.0.0
-DOC-02,Final raporu,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,4,Todo,-,Projede yaptıklarımı anlatan 4-6 sayfalık rapor yazılır ve PDF'e çevrilir.,"Ödevdeki 7 bölüm yazıldı, boş alan kalmadı
+DOC-02,Final raporu,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,4,Done,-,Projede yaptıklarımı anlatan 4-6 sayfalık rapor yazılır ve PDF'e çevrilir.,"Ödevdeki 7 bölüm yazıldı, boş alan kalmadı
 Linkler, test sayısı ve ekran görüntüleri güncel
-PDF 4-6 sayfa",Final_Project_Report.pdf (OnlineBeykoz teslimi)
-DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"Rapor, linkler, kanıtlar ve kaynak kod hazırlanıp OnlineBeykoz'a yüklenir.","Project_Links.txt içindeki linkler çalışıyor
+PDF 4-6 sayfa","Final_Project_Report.pdf (5 sayfa, OnlineBeykoz teslimi)"
+DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,In Progress,docs/final,"Rapor, linkler, kanıtlar ve kaynak kod hazırlanıp OnlineBeykoz'a yüklenir.","Project_Links.txt içindeki linkler çalışıyor
 Rapor PDF'i, Project_Evidence.zip, kaynak kod zip'i ve Kanban_10-14.Hafta.zip hazır
 Dosyalar OnlineBeykoz'a yüklendi",OnlineBeykoz teslim ekranı görüntüsü
-PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,Todo,-,"7 dakikalık sunum ve canlı demo hazırlanır. Önce uygulama (etkinlik oluşturma, kayıt, dolu etkinlik, iptal), sonra Git, CI/CD, Docker, Cloudflare ve Kanban gösterilir.","Sunum dosyası hazır
+PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,In Progress,-,"7 dakikalık sunum ve canlı demo hazırlanır. Önce uygulama (etkinlik oluşturma, kayıt, dolu etkinlik, iptal), sonra Git, CI/CD, Docker, Cloudflare ve Kanban gösterilir.","Sunum dosyası hazır
 Demo prova edildi ve 7 dakikayı geçmedi
-Canlı sitede biri dolu, biri boş yeri olan iki etkinlik var",Sunum dosyası
+Canlı sitede biri dolu, biri boş yeri olan iki etkinlik var",Sunum.pdf (OnlineBeykoz teslimi)
