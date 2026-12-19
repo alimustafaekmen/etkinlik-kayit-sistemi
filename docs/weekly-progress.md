@@ -1,6 +1,6 @@
 # Haftalık İlerleme
 
-Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum.
+Haftanın kartları bitince Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum.
 
 ## Hafta 10 (23-29 Kasım)
 
@@ -13,10 +13,11 @@ Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları 
 ## Hafta 11 (30 Kasım - 6 Aralık)
 
 - Done: Listeleme ve detay (F2), katılımcı kaydı (F3), kontenjan kontrolü (F4), kayıt iptali (F5), web arayüzü
-- Devam eden: Hata yönetimi ve entegrasyon
-- Sorunlar: Aynı anda gelen iki kayıt kontenjanı aşabiliyordu, kilitli transaction ile çözdüm. Aynı e-posta büyük
-  harfle tekrar kaydolabiliyordu, e-postaları küçük harfle saklamaya başladım.
-- Plan: Testler, CI, Docker
+- Devam eden: -
+- Sorunlar: En çok kontenjan kısmını düşündüm. İki kişi son yere aynı anda kaydolursa kontenjan aşılabilir, bu yüzden
+  saymayı ve eklemeyi baştan kilitli bir transaction içine aldım. İlk aldığım pano görüntüsünde Done sütununun altı
+  kesikti, yeniden aldım.
+- Plan: Hata yönetimi ve entegrasyon, testler, CI, Docker
 - Kanıt: merge edilen PR'lar, uygulama demosu
 
 ## Hafta 12 (7-13 Aralık)
@@ -39,6 +40,6 @@ Her hafta sonunda Kanban panosunun görüntüsünü alıp aşağıdaki notları 
 - Sorunlar: Planladığım Render'ın ücretsiz planında disk kalıcı olmadığı için kayıtlar siliniyordu, Cloudflare'e
   geçtim. İlk yayın bilgisayarımdaki konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve
   veritabanını Cloudflare'in içine taşıdım. Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye
-  alıp kök klasörü 18 dosyadan 9'a indirdim.
+  alıp kök klasörü 16 dosyadan 9'a indirdim.
 - Plan: Otomatik deploy, canlıda son testler, v1.0.0, rapor ve sunum
 - Kanıt: PR #74-#76, #81, #82, #84, #87, #88 ve canlı site

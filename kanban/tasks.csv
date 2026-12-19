@@ -18,7 +18,7 @@ DEV-04,F1: Etkinlik oluşturma,Software Development,Software Development;Develop
 Eksik veya hatalı alanda 400 ve Türkçe hata mesajı dönüyor
 Geçmiş tarihli etkinlik oluşturulamıyor",PR #39: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/39
 DEV-05,F2: Etkinlik listeleme ve detay,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Done,feature/etkinlik-listeleme,"Etkinlikler tarihe göre listelenir, ad veya konuma göre aranır ve detayda kalan yer görünür. Kod src/etkinlik/services/events.py ve src/etkinlik/routes/api.py dosyalarında.","GET /api/events tarihe göre sıralı liste dönüyor
-curl -s ""localhost:8000/api/events?q=docker"" sadece eşleşen etkinliği dönüyor
+curl -s ""localhost:8000/api/events?q=kitap"" sadece eşleşen etkinliği dönüyor
 GET /api/events/1 içinde registered_count ve remaining_seats var",PR #42: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/42
 DEV-06,F3: Katılımcı kaydı,Software Development,Software Development;Development,11,30 Kasım – 6 Aralık 2026,P1,3,Done,feature/katilimci-kaydi,"Ad soyad ve e-posta ile POST /api/events/{id}/registrations üzerinden kayıt olunur. Aynı e-posta, harf büyüklüğü farklı olsa da, aynı etkinliğe ikinci kez kayıt olamaz (src/etkinlik/services/registrations.py).","Geçerli kayıt 201 dönüyor
 Aynı e-posta ile ikinci kayıt 409 duplicate_registration dönüyor
@@ -42,9 +42,9 @@ Kontenjan, mükerrer kayıt ve iptal tests/test_registrations.py içinde test ed
 Testler CI'da her PR'da otomatik çalışıyor",PR #52: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/52
 CI-01,GitHub Actions CI,DevOps & Cloud,DevOps & Cloud;CI/CD,12,7–13 Aralık 2026,P1,3,Done,feature/ci-pipeline,"Her push ve PR'da çalışan .github/workflows/ci.yml yazılır: ruff ile lint, pytest ile test ve kapsam, pip-audit ile bağımlılık taraması.","""Lint ve otomatik testler"" job'u push ve PR'da otomatik çalışıyor
 Bozuk test içeren deneme PR'ında pipeline kırmızı oluyor
-Run Summary'de kapsam tablosu görünüyor",PR #53: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/53 - yeşil run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134647237 - kırmızı run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134884955
+Run Summary'de kapsam tablosu görünüyor (DEV-15'te sadeleştirildi, kapsam artık test adımının logunda)",PR #53: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/53 - yeşil run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134647237 - kırmızı run: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/48134884955
 GIT-03,main branch koruması,DevOps & Cloud,DevOps & Cloud;Git,12,7–13 Aralık 2026,P2,1,Done,-,"Settings > Branches altında main için koruma açılır: PR zorunlu ve ""Lint ve otomatik testler"" check'i geçmeli. CI-02'den sonra Docker check'i de eklenir.","main branch protection aktif, doğrudan push reddediliyor
-Kırmızı CI'lı deneme/kirmizi-ci PR'ında Merge düğmesi pasif",main branch protection açık; kırmızı CI ile bekleyen PR #54: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/54
+Kırmızı CI'lı deneme/kirmizi-ci PR'ında Merge düğmesi pasif","main branch protection açık; kırmızı CI yüzünden merge edilemeyen, sonra kapatılan PR #54: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/54"
 CI-03,Dependabot ayarı,DevOps & Cloud,DevOps & Cloud;CI/CD;Security,12,7–13 Aralık 2026,P2,1,Done,feature/dependabot,".github/dependabot.yml ile pip, GitHub Actions ve Docker imajı için haftalık güncelleme PR'ları açılır. Bu PR'lar CI yeşilse merge edilir.","dependabot.yml main'de
 Dependabot'un açtığı PR'da CI çalıştı",PR #55: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/55 - Dependabot PR'ları: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+author%3Aapp%2Fdependabot
 DOCKER-01,Dockerfile ve Docker Compose,DevOps & Cloud,DevOps & Cloud;Docker,12,7–13 Aralık 2026,P1,3,Done,feature/docker,"Uygulama için Dockerfile, docker-compose.yml ve Makefile hazırlanır. Konteyner Gunicorn ile ve root olmayan kullanıcıyla çalışır.","docker ps konteyneri healthy gösteriyor
@@ -71,6 +71,12 @@ README'deki klasör yapısı depoyla aynı",PR #87: https://github.com/alimustaf
 DEV-16,Öğrenci etkinlikleri ve arayüz düzenlemesi,Software Development,Software Development;Development,13,14–20 Aralık 2026,P1,3,Done,feature/ogrenci-etkinlikleri,"Site, öğrencilerin ve kulüplerin kendi aralarında düzenlediği etkinliklere göre düzenlenir (tiyatro provası, kitap sohbeti, yürüyüş gibi). Kayıttan sonraki onay belirginleşir, etkinlik formu tek ekrana sığar.","Örnek etkinlikler ve yazılar öğrenci etkinliklerine uygun
 Kayıt olduktan sonra sayfada açık bir onay görünüyor
 Sayfalar telefonda ve projeksiyonda okunuyor","PR #88: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/88, canlı site: https://etkinlik-kayit-sistemi.pages.dev"
+DEV-17,Son kontrolde çıkan hatalar,Software Development,Software Development;Development;Bug,13,14–20 Aralık 2026,P2,2,In Progress,fix/son-kontrol,"Projeyi baştan sona denerken çıkan küçük hatalar düzeltilir: reddedilen formdan sonra adres yeniden açılınca hata sayfası geliyor, boşluksuz uzun konum telefonda sayfayı taşırıyor, make run adresi yazmıyor, API yarım emojide 500 veriyor.","Reddedilen formun adresi yeniden açılınca etkinlik sayfası geliyor
+Uzun bağlantı yazılan etkinlik 390 piksel genişlikte taşmıyor
+make run ve make up uygulamanın adresini yazıyor
+Yarım emoji içeren istek 400 dönüyor",PR linki
+BUG,Z ile biten tarih İstanbul saatine çevrilmiyor,Software Development,Bug,13,14–20 Aralık 2026,P2,1,Done,fix/iyilestirmeler,"API'ye event_date=2030-01-15T14:30Z gönderince 14:30 kaydediliyor, 17:30 olmalı.","Saat dilimi olan tarih İstanbul saatine çevrilip saklanıyor
+Bu durum için test var",PR #74: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/74
 CLOUD-01,Bulut platformu kararı: Cloudflare,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P1,2,Done,-,"Başta Render düşünmüştüm ama ücretsiz planında disk kalıcı değil, uygulama yeniden başlayınca kayıtlar siliniyor. Cloudflare'in ücretsiz planında hem Flask çalışıyor hem de SQLite kalıcı, bu yüzden Cloudflare'i seçtim.","Render ve Cloudflare ücretsiz planları karşılaştırıldı
 Flask uygulaması Cloudflare'in yerel ortamında SQLite ile denendi
 Karar ve nedeni docs/architecture.md içinde yazıyor",https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/blob/main/docs/architecture.md#bulut-platformu
@@ -85,7 +91,7 @@ CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 
 Canlıda smoke test geçiyor",PR ve Actions çalışma linki
 MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,In Progress,feature/monitoring,"/health uygulamanın ve veritabanının durumunu, /metrics etkinlik ve kayıt sayılarını gösterir. İstek ve hata sayıları Cloudflare panelinden izlenir.","/health normalde 200, veritabanı hatasında 503 dönüyor
 /metrics canlı sitede çalışıyor
-Cloudflare panelindeki istek ve hata grafikleri incelendi","PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76, canlı: https://etkinlik-kayit-sistemi.pages.dev/health ve https://etkinlik-kayit-sistemi.pages.dev/metrics"
+Cloudflare panelindeki istek ve hata grafikleri incelendi","PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76, /metrics'in son hâli PR #83: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/83, canlı: https://etkinlik-kayit-sistemi.pages.dev/health ve https://etkinlik-kayit-sistemi.pages.dev/metrics"
 MON-02,Loglama ve log takibi,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Done,feature/monitoring,"Her istek method, path, status, süre ve request_id ile JSON olarak loglanır. Kayıt, iptal ve kontenjan dolu olayları da loglara yazılır.","Her istek satırında method, path, status, süre ve request_id var
 Kontenjan reddi capacity_full olarak loglanıyor
 Hata loglarında da request_id görünüyor",PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76

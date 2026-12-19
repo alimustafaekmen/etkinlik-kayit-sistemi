@@ -12,7 +12,8 @@ Tarayıcı -> pages.dev -> etkinlik-app (Flask + SQLite)
 | Worker `etkinlik-app` | `cloudflare/wrangler.jsonc`, `src/worker.py` | Flask uygulamasını Durable Object içinde çalıştırır |
 
 Durable Object, kodu ve SQLite veritabanını aynı yerde tutan tek bir nesne. Yerelde `data/events.db` ne işe yarıyorsa
-canlıda onun veritabanı o işi görüyor. Yeni sürüm yüklenince kayıtlar silinmiyor.
+canlıda onun veritabanı o işi görüyor. Yeni sürüm yüklenince kayıtlar silinmiyor. Veritabanının adı `_worker.js` içinde
+(`etkinlikler`); bu ad değişirse site boş bir veritabanıyla açılır.
 
 ## Yeni sürüm yayınlama
 
@@ -49,6 +50,11 @@ make deploy
 - Loglar: Cloudflare panelinde Workers > `etkinlik-app` > Logs. `request_id` veya `capacity_full` ile aranabiliyor,
   7 gün saklanıyor. Metrics sekmesinde istek, hata ve CPU süresi var. Cloudflare kod çalışırken saati durdurduğu
   için loglardaki `duration_ms` canlıda hep 0 çıkıyor, süreler için Metrics'e bakılıyor.
+
+## Uygunsuz etkinliği silme
+
+Uygulamada silme yok. Gerekirse Cloudflare panelinde Durable Objects > `EtkinlikApp` > Data Studio açılır, nesne adı olarak
+`etkinlikler` yazılır ve satır silinir. Önce o etkinliğin `registrations` satırları, sonra `events` satırı.
 
 ## Geri alma
 
