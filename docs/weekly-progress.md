@@ -50,14 +50,13 @@ sütununda değildir.
   Sayısı artan kurulum dosyaları sadeleştirildi, paketler yeniden `requirements.txt` dosyasında toplandı ve kök
   klasördeki dosya sayısı 16'dan 9'a indi.
 - Plan: Sunum provası, teslim dosyalarının OnlineBeykoz'a yüklenmesi
-- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #90, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site
+- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #90, #92, #94, #96 ve canlı site
 
 ## Hafta 14 (21-27 Aralık)
 
 - Done: README ve dokümanların son hâli, son testler, v1.0.0 sürümü, final raporu, teslim paketi, sunum hazırlığı,
-  sitenin açık teması. Bu işler hafta başlamadan, 19 Aralık'ta tamamlandı. Çalıştırma
-  komutlarını anlatan DevOps rehberi de aynı gün eklendi.
+  sitede açık temaya geçiş, çalıştırma komutlarını anlatan DevOps rehberi
 - Devam eden: -
 - Sorunlar: Dokümanlardaki bazı bilgiler eskimişti, kodla karşılaştırılarak güncellendi.
 - Plan: Sunum provası, teslim ve sunum
-- Kanıt: PR #97, #102, #103, #106, v1.0.0 sürümü
+- Kanıt: PR #97, #102-#104, #106-#112, v1.0.0 sürümü

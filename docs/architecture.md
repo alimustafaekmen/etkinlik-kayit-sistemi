@@ -8,22 +8,22 @@ Proje küçük ölçekli olduğu için mikroservis yerine tek bir Flask uygulama
 - `services/`: iş kuralları (etkinlik, kayıt, doğrulama)
 - `db.py`: SQLite bağlantısı ve transaction
 
+Güvenlik başlıkları ve CSRF koruması `security.py`, JSON loglar `logging_config.py` dosyasındadır.
+
 İş kuralları ayrı dosyalarda tutulduğu için sayfalardan bağımsız olarak test edilebilir. Uygulamanın çalıştığı ortamlar:
 
 ```mermaid
 flowchart LR
-    subgraph canli["Canlı (Cloudflare)"]
-        P[pages.dev] --> DO[Durable Object<br>src/worker.py]
+    T[Tarayıcı / curl] --> P[pages.dev]
+    T --> L[localhost:8000]
+    P --> F1
+    L --> F2
+    subgraph canli["Canlı: Durable Object (src/worker.py)"]
+        F1[Flask: routes, services, db.py] --> Q1[(SQLite)]
     end
-    subgraph yerel["Yerel ve CI"]
-        G[Flask veya<br>Docker + Gunicorn]
+    subgraph yerel["Yerel ve CI: Docker + Gunicorn veya make run"]
+        F2[Flask: aynı uygulama kodu] --> Q2[(data/events.db)]
     end
-    T[Tarayıcı / curl] --> P
-    T --> G
-    DO --> F[Flask: routes, services, db.py]
-    G --> F
-    F --> Q1[(Durable Object SQLite)]
-    F --> Q2[(events.db dosyası)]
 ```
 
 Ayarlar yerelde ve Docker'da ortam değişkenlerinden, Cloudflare'de Worker ayarlarından okunur.
@@ -75,11 +75,11 @@ erDiagram
   indeks oluşturur ve kayıtları sayarken de aynı indeksi kullanır. Bu nedenle ayrıca indeks tanımlanmamıştır.
 - Kayıtlı kişi sayısı için ayrı bir sütun yoktur, sayı `COUNT` ile hesaplanır.
 - Formdan gelen bilgiler önce `services/validation.py` içinde kontrol edilir ve hata varsa Türkçe mesaj döner. Uzunluk,
-  tarih biçimi ve kontenjan sınırları tabloda `CHECK` ile de tanımlıdır. E-postanın biçimi uygulamada kontrol edilir.
+  tarih biçimi ve kontenjan sınırları tabloda `CHECK` ile de tanımlıdır. E-postanın biçimi ayrıntılı olarak
+  uygulamada doğrulanır, tabloda küçük harf ve `@` kuralı `CHECK` ile kontrol edilir.
 - `event_date` İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak saklanır.
-- Migration aracı kullanılmamıştır. `schema.sql`, tablolar yoksa bunları oluşturur, var olan
-  tabloyu değiştirmez. Sonradan sütun
-  eklenirse veritabanında `ALTER TABLE` çalıştırmak gerekir. Yerelde `data/events.db` silinip yeniden de oluşturulabilir.
+- Migration aracı kullanılmamıştır. `schema.sql`, tablolar yoksa bunları oluşturur, var olan tabloyu değiştirmez. Sonradan
+  sütun eklenirse veritabanında `ALTER TABLE` çalıştırmak gerekir. Yerelde `data/events.db` silinip yeniden de oluşturulabilir.
 
 ## API
 
