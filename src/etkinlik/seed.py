@@ -20,7 +20,7 @@ LAST_NAMES = ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Aydın", "Öztür
 # (bugüne göre gün, saat, kayıtlı kişi, ad, konum, kontenjan, açıklama), negatif gün = geçmiş etkinlik
 DEMO_EVENTS = [
     (-4, 17, 14, "Satranç Turnuvası", "Öğrenci Merkezi, Kantin Üstü", 16,
-     "Beş tur oynayacağız, ilk üçe kitap hediye. Yeni öğrenenler de gelebilir."),
+     "Beş tur oynadık, ilk üçe kitap hediye ettik. Bir sonraki turnuva bahar döneminde."),
     (10, 18, 12, "Tiyatro Provası: Keşanlı Ali Destanı", "Kültür Merkezi, Prova Salonu", 12,
      "Bahar gösterisi için ilk okuma provası. Daha önce sahneye çıkmış olmanız gerekmiyor, rolleri birlikte "
      "dağıtacağız."),
