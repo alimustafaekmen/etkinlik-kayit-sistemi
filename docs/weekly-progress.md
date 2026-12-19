@@ -40,11 +40,12 @@ Hafta 12'nin görüntüsünde henüz Done değil.
 
 - Done: Sitenin Cloudflare'de yayınlanması, `/health` ve `/metrics`, JSON loglar, Cloudflare istek sayıları, güvenlik
   kontrolleri, Türkçe arama ve iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun
-  örnek etkinlikler, klasörlerin ve kurulumun sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi
-- Devam eden: Otomatik deploy (CD-01) Cloudflare token'ını bekliyor; teslim paketi ve sunum
+  örnek etkinlikler, klasörlerin ve kurulumun sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi,
+  main'den otomatik deploy
+- Devam eden: Teslim paketi ve sunum
 - Sorunlar: Küçük bir uygulama için ayrı bir PostgreSQL sunucusu gereksizdi, sadece SQLite ile devam ettim. Planladığım
   Render'ın ücretsiz planında disk kalıcı değil, kayıtlar silinecekti; Cloudflare'e geçtim. İlk yayın bilgisayarımdaki
   konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve veritabanını Cloudflare'in içine taşıdım.
   Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye alıp kök klasörü 16 dosyadan 9'a indirdim.
-- Plan: Otomatik deploy, sunum provası, dosyaların yüklenmesi
-- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site
+- Plan: Sunum provası, dosyaların yüklenmesi
+- Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #90, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site
