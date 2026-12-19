@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml/badge.svg)](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml)
 
-YZM6443 Bulut ve DevOps dersi için hazırladığım dönem projesi. Etkinlik oluşturma, katılımcı kaydı ve kontenjan
-kontrolü yapan küçük bir Flask uygulaması. Uygulamayı bilerek basit tuttum; asıl amaç Kanban, Git, test, CI/CD,
-Docker, bulut ve izleme adımlarını uygulamaktı.
+YZM6443 Bulut ve DevOps dersi için hazırladığım dönem projesi. Üniversitede öğrencilerin ve kulüplerin kendi aralarında
+düzenlediği tiyatro provası, kitap sohbeti, yürüyüş gibi etkinlikler için kayıt toplayan küçük bir Flask uygulaması.
+Uygulamayı bilerek basit tuttum; asıl amaç Kanban, Git, test, CI/CD, Docker, bulut ve izleme adımlarını uygulamaktı.
 
 - Canlı uygulama: https://etkinlik-kayit-sistemi.pages.dev
 - Kanban panosu: https://github.com/users/alimustafaekmen/projects/1/views/2
@@ -12,6 +12,9 @@ Docker, bulut ve izleme adımlarını uygulamaktı.
 Kullandığım teknolojiler: Python, Flask, SQLite, pytest, Docker, GitHub Actions, Cloudflare.
 
 ![Etkinlik listesi](docs/images/event-list.png)
+
+Diğer ekranlar: [etkinlik detayı](docs/images/event-detail.png), [form kontrolü](docs/images/event-form-validation.png),
+[telefon](docs/images/mobile-view.png)
 
 ## Fonksiyonlar
 
@@ -62,10 +65,10 @@ Ortam değişkenlerinden okunuyor. Yerelde hiçbirini vermek gerekmiyor.
 
 ```bash
 curl -X POST http://localhost:8000/api/events -H 'Content-Type: application/json' \
-  -d '{"title":"Git Atölyesi","location":"Lab 2","event_date":"2027-01-15T14:00","capacity":2}'
+  -d '{"title":"Kitap Sohbeti","location":"Kütüphane","event_date":"2027-01-15T14:00","capacity":2}'
 
 # yanıttaki id ile
-curl -X POST http://localhost:8000/api/events/7/registrations -H 'Content-Type: application/json' \
+curl -X POST http://localhost:8000/api/events/8/registrations -H 'Content-Type: application/json' \
   -d '{"full_name":"Ayşe Yılmaz","email":"ayse@ornek.com"}'
 ```
 
