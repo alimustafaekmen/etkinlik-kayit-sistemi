@@ -7,7 +7,7 @@
 - `feature/...`: yeni fonksiyon veya DevOps adımı (ör. `feature/kontenjan-kontrolu`)
 - `fix/...`: hata düzeltme
 - `refactor/...`: davranışı değiştirmeyen düzenleme
-- `docs/...`: sadece doküman (ör. `docs/mimari`)
+- `docs/...`: doküman ve haftalık kapanış (ör. `docs/mimari`)
 
 ## Commit mesajları
 
@@ -20,7 +20,7 @@ test: kontenjan dolu senaryosu için test
 ci: Docker build adımı eklendi
 ```
 
-`.env` ve şifre içeren adresler commit'lenmez.
+`.env`, şifre ve token commit'lenmez.
 
 ## Pull request akışı
 
@@ -35,6 +35,7 @@ gh pr create --base main
 1. PR açıklamasına ilgili kartı yazıyorum (`Closes #12`).
 2. CI yeşil olunca merge ediyorum.
 3. PR merge olunca kart panoda Done'a geçiyor.
+4. Merge edilen `feature/` branch'lerini ders kanıtı olarak bırakıyorum, diğerlerini siliyorum.
 
 Hafta 12'den sonra main korumalı: PR olmadan ve CI geçmeden merge yapılamıyor.
 

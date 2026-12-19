@@ -48,8 +48,27 @@ make deploy
 - `/health`: veritabanı durumu ve yayındaki commit. Veritabanı okunamazsa 503 döner.
 - `/metrics`: etkinlik, kayıt ve dolu etkinlik sayısı.
 - Loglar: Cloudflare panelinde Workers > `etkinlik-app` > Logs. `request_id` veya `capacity_full` ile aranabiliyor,
-  7 gün saklanıyor. Metrics sekmesinde istek, hata ve CPU süresi var. Cloudflare kod çalışırken saati durdurduğu
-  için loglardaki `duration_ms` canlıda hep 0 çıkıyor, süreler için Metrics'e bakılıyor.
+  7 gün saklanıyor. Cloudflare kod çalışırken saati durdurduğu için `duration_ms` canlıda hep 0 çıkıyor.
+- İstek ve hata sayısı: Durable Objects > `EtkinlikApp` > Metrics. İstekler pages.dev'den doğrudan bu nesneye geldiği
+  için `etkinlik-app`'in kendi istek sayısı boş görünüyor.
+
+## Veriler ve yedek
+
+| Ortam | Veritabanı | Ne zaman silinir |
+|---|---|---|
+| Yerel | `data/events.db` | Dosya elle silinirse |
+| Docker | `etkinlik-kayit-sistemi-data` volume'ü, `/app/data/events.db` | `docker compose down -v` ile. `make down` silmez |
+| Canlı | Durable Object'in SQLite'ı | Nesne Cloudflare'den silinirse. Yeni sürüm ve yeniden başlatma silmez |
+
+Docker'daki veritabanının yedeği ve geri yüklenmesi:
+
+```bash
+docker compose cp web:/app/data/events.db ~/yedek.db
+docker compose exec -T web sh -c 'rm -f data/events.db && cat > data/events.db' < ~/yedek.db
+docker compose restart
+```
+
+Canlıda Data Studio'da `SELECT * FROM events` ve `SELECT * FROM registrations` sonuçları saklanır.
 
 ## Uygunsuz etkinliği silme
 
@@ -59,4 +78,4 @@ Uygulamada silme yok. Gerekirse Cloudflare panelinde Durable Objects > `Etkinlik
 ## Geri alma
 
 Hatalı PR GitHub'daki Revert düğmesiyle geri alınıp yeniden yayınlanır. Acil durumda
-`npx wrangler@4.176.0 rollback --name etkinlik-app` bir önceki sürüme döner. İkisi de kayıtları değiştirmez.
+`cd cloudflare && npx wrangler@4.176.0 rollback` bir önceki sürüme döner. İkisi de kayıtları değiştirmez.

@@ -86,6 +86,7 @@ main:focus { outline: none; }
 
 /* Doluluk: yazı asıl bilgi, çubuk destek */
 .seats { font-size: .9375rem; color: var(--muted); }
+aside .seats { margin-bottom: .75rem; }
 .seats strong { display: block; color: var(--accent); font-size: 1.0625rem; }
 .seats-low strong { color: var(--warn); }
 .seats-full strong, .seats-past strong { color: var(--muted); }

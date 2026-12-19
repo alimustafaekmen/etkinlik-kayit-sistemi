@@ -26,7 +26,7 @@ Diğer ekranlar: [etkinlik detayı](docs/images/event-detail.png), [form kontrol
 | F4 | Kontenjan kontrolü | "Kontenjan dolu" etiketi | `409 capacity_full` |
 | F5 | Kayıt iptali (e-posta ve ad soyad ile) | detay sayfası | `POST /api/events/<id>/registrations/cancel` |
 
-Kuralların tamamı [docs/requirements.md](docs/requirements.md) dosyasında.
+Fonksiyonel gereksinimlerin tamamı [docs/requirements.md](docs/requirements.md) dosyasında.
 
 ## Çalıştırma
 
@@ -36,7 +36,7 @@ Yerelde ([uv](https://docs.astral.sh/uv/) gerekiyor, macOS'ta `brew install uv`)
 git clone https://github.com/alimustafaekmen/etkinlik-kayit-sistemi.git
 cd etkinlik-kayit-sistemi
 make setup   # .venv oluşturur, paketleri kurar
-make run     # uygulamayı örnek verilerle açar
+make run     # uygulamayı örnek verilerle açar, Ctrl+C ile kapanır
 make test    # testler ve kapsam
 ```
 
@@ -79,7 +79,7 @@ dosyasında.
 
 Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışıyor:
 
-1. Ruff, pytest (en az %80 kapsam) ve pip-audit
+1. Ruff, pytest (en az %80 kapsam) ve pip-audit (açık bulursa sadece uyarır)
 2. Docker imajı ve çalışan konteynerde smoke test, main'de imaj GHCR'ye gönderiliyor
 
 main korumalı, CI geçmeden merge yapılamıyor.
@@ -87,7 +87,7 @@ main korumalı, CI geçmeden merge yapılamıyor.
 ## Yayın
 
 Site Cloudflare'in ücretsiz planında. Flask uygulaması kendi SQLite veritabanıyla bir Durable Object içinde çalışıyor,
-kayıtlar kalıcı. Yayınlama, izleme ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
+kayıtlar kalıcı. Yayınlama, izleme, yedek ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
 
 ## Klasör yapısı
 
@@ -98,6 +98,7 @@ tests/              pytest testleri ve smoke test
 cloudflare/         Cloudflare ayarları ve deploy betiği
 docs/               gereksinimler, mimari, yayın, git akışı, haftalık ilerleme
 kanban/             kart listesi ve haftalık pano görüntüleri
+.github/            CI, Dependabot, kart ve PR şablonu
 requirements.txt    uygulamanın paketleri (requirements-dev.txt: test ve lint)
 pyproject.toml      pytest ve Ruff ayarları
 Dockerfile, docker-compose.yml, Makefile
