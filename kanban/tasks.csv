@@ -88,9 +88,10 @@ README'ye veri kalıcılığı notu eklendi (Cloudflare'e geçince kaldırıldı
 CLOUD-03,Cloudflare'de yayın ve kalıcı veri,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P1,6,Done,feature/cloudflare-yayin,"Flask uygulaması Cloudflare'de çalışır, kayıtlar oradaki SQLite veritabanında (Durable Object) kalıcı olarak tutulur. Adımlar docs/deployment.md dosyasında.","Bilgisayarımdaki konteyner kapalıyken site açılıyor ve smoke test geçiyor
 Yeni sürüm yayınlandıktan sonra eklenen kayıt duruyor
 Aynı anda gelen kayıtlar kontenjanı aşmıyor","PR #84: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/84, canlı site: https://etkinlik-kayit-sistemi.pages.dev"
-CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,3,Issues / Blocked,feature/cd-pipeline,Testler ve Docker job'u geçince main'deki son sürüm GitHub Actions ile otomatik olarak Cloudflare'e yayınlanır. Yayından sonra canlı sitede smoke test çalışır.,"main'e merge sonrası deploy job'u yeşil
+CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,3,Done,feature/cd-pipeline,Testler ve Docker job'u geçince main'deki son sürüm GitHub Actions ile otomatik olarak Cloudflare'e yayınlanır. Yayından sonra canlı sitede smoke test çalışır.,"main'e merge sonrası deploy job'u yeşil
 /health yeni commit'i gösteriyor
-Canlıda smoke test geçiyor",PR #90 (taslak): https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/90
+Canlıda smoke test geçiyor","PR #90: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/90
+İlk otomatik deploy: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/runs/50510132210"
 MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Done,feature/monitoring,"/health uygulamanın ve veritabanının durumunu, /metrics etkinlik ve kayıt sayılarını gösterir. İstek ve hata sayıları Cloudflare'den izlenir.","/health normalde 200, veritabanı hatasında 503 dönüyor
 /metrics canlı sitede çalışıyor
 Cloudflare'deki istek ve hata sayıları incelendi","PR #76: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/76, /metrics'in son hâli PR #83: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/83, canlı: https://etkinlik-kayit-sistemi.pages.dev/health ve https://etkinlik-kayit-sistemi.pages.dev/metrics, Cloudflare sayıları yorumda"
