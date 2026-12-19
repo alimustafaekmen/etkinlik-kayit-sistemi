@@ -2,9 +2,9 @@
 
 ## Amaç
 
-Üniversitede öğrencilerin ve kulüplerin kendi aralarında düzenlediği tiyatro provası, kitap sohbeti, yürüyüş gibi
-etkinlikler için kayıt toplamak ve kontenjanın aşılmasını önlemek. Dersin odağı DevOps olduğu için uygulamayı 5 temel
-fonksiyonla sınırladım. Kullanıcı girişi yok; etkinliği oluşturan da kayıt olan da aynı arayüzü kullanıyor.
+Tiyatro provası, kitap sohbeti, yürüyüş gibi öğrenci ve kulüp etkinlikleri için kayıt toplamak ve kontenjanın aşılmasını
+önlemek. Ders DevOps ağırlıklı olduğu için uygulamada 5 temel fonksiyon var. Kullanıcı girişi olmadığından etkinliği
+oluşturan ve kayıt olan kişiler aynı sayfaları kullanıyor.
 
 ## Fonksiyonel gereksinimler
 

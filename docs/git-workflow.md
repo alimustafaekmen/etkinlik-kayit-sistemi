@@ -2,7 +2,7 @@
 
 ## Branch'ler
 
-`main` her zaman çalışır durumda tutuluyor. Her iş için ayrı bir branch açıp pull request ile main'e alıyorum.
+Her iş için ayrı bir branch açıyorum ve pull request ile `main`'e alıyorum.
 
 - `feature/...`: yeni fonksiyon veya DevOps adımı (ör. `feature/kontenjan-kontrolu`)
 - `fix/...`: hata düzeltme

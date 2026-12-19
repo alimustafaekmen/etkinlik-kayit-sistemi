@@ -1,8 +1,8 @@
 # Haftalık İlerleme
 
-Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum. İşler planlandıkları haftada yazıyor;
-F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün kartlarını da
-(dokümanlar, son testler, v1.0.0, rapor, teslim paketi, sunum hazırlığı, açık tema) 19 Aralık'ta bitirdim.
+Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncelliyorum. İşleri planladığım haftanın altına yazdım.
+Bazıları planladığımdan erken bitti: F2-F4 28 Kasım'da, SQLite kararı (PR #64) 8 Aralık'ta, Hafta 14'ün kartları 19
+Aralık'ta.
 
 Görüntüleri hafta bitmeden aldım: Hafta 10'u 27 Kasım'da, 11'i 3 Aralık'ta, 12'yi 8 Aralık'ta, 13 ve 14'ü 19 Aralık'ta.
 Bu yüzden F2-F4 Hafta 10'un, SQLite kararı Hafta 12'nin görüntüsünde henüz Done değil.
@@ -43,10 +43,11 @@ Bu yüzden F2-F4 Hafta 10'un, SQLite kararı Hafta 12'nin görüntüsünde henü
   örnek etkinlikler, klasörlerin ve kurulumun sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi,
   main'den otomatik deploy
 - Devam eden: -
-- Sorunlar: Küçük bir uygulama için ayrı bir PostgreSQL sunucusu gereksizdi, sadece SQLite ile devam ettim. Planladığım
-  Render'ın ücretsiz planında disk kalıcı değil, kayıtlar silinecekti; Cloudflare'e geçtim. İlk yayın bilgisayarımdaki
-  konteynere bağlıydı, bilgisayar kapanınca site de kapanıyordu; uygulamayı ve veritabanını Cloudflare'in içine taşıdım.
-  Kurulum için fazla dosya birikmişti, paketleri tekrar `requirements.txt`'ye alıp kök klasörü 16 dosyadan 9'a indirdim.
+- Sorunlar: Küçük bir uygulama için ayrı bir PostgreSQL sunucusuna gerek olmadığına karar verdim ve SQLite ile devam
+  ettim. Render'ın ücretsiz planında disk kalıcı olmadığı için Cloudflare'e geçtim. İlk yayında site bilgisayarımdaki
+  konteynerden çalışıyordu ve bilgisayar kapanınca site de kapanıyordu, uygulamayı ve veritabanını Cloudflare'e taşıdım.
+  Kurulum dosyaları çoğalmıştı, paketleri tekrar `requirements.txt` dosyasına aldım. Kök klasördeki dosya sayısı 16'dan
+  9'a indi.
 - Plan: Sunumu süre tutarak prova etmek, teslim dosyalarını OnlineBeykoz'a yüklemek
 - Kanıt: PR #64, #74-#76, #81-#84, #87, #88, #90, #92, #94, #96, #97, v1.0.0 sürümü ve canlı site
 
@@ -55,6 +56,6 @@ Bu yüzden F2-F4 Hafta 10'un, SQLite kararı Hafta 12'nin görüntüsünde henü
 - Done: README ve dokümanların son hâli, son testler, v1.0.0 sürümü, final raporu, teslim paketi, sunum hazırlığı,
   sitenin açık teması. Hepsini hafta başlamadan, 19 Aralık'ta bitirdim.
 - Devam eden: -
-- Sorunlar: Dokümanlarda eskimiş bilgiler kalmıştı, kodla karşılaştırıp düzelttim.
+- Sorunlar: Dokümanlarda eski bilgiler kalmıştı, kodla karşılaştırıp güncelledim.
 - Plan: Sunum provası, teslim ve sunum
 - Kanıt: PR #97, #102, #103, #106, v1.0.0 sürümü
