@@ -29,6 +29,7 @@ echo "Smoke test: $BASE_URL"
 check "/health" 200 '"status":"ok"'
 check "/" 200 "Etkinlik"
 check "/api/events" 200 '"events"'
+check "/metrics" 200 '"requests_total"'
 check "/api/events/999999" 404 '"not_found"'
 
 if [[ "$FAILED" -ne 0 ]]; then
