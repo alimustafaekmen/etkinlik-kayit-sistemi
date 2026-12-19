@@ -4,10 +4,13 @@ Her hafta Kanban panosunun görüntüsünü alıp aşağıdaki notları güncell
 F2-F4 (28 Kasım) ve SQLite kararı (PR #64, 8 Aralık) planladığımdan erken bitti. Hafta 14'ün dört kartını da
 (dokümanlar, son testler, v1.0.0, rapor) 19 Aralık'ta bitirdim.
 
+Hafta 10 ve 12 görüntülerini hafta bitmeden aldım (27 Kasım ve 8 Aralık). Bu yüzden F2-F4 Hafta 10'un, SQLite kararı
+Hafta 12'nin görüntüsünde henüz Done değil.
+
 ## Hafta 10 (23-29 Kasım)
 
 - Done: Git deposu, Kanban panosu, gereksinimler, mimari ve veri modeli, proje iskeleti, F1 etkinlik oluşturma
-- Devam eden: -
+- Devam eden: Kayıt iptali (F5), 28 Kasım'da başladım
 - Sorunlar: Bilgisayardaki Python 3.9 projeye uymadı, uv ile proje klasöründe Python 3.12 ortamı kurdum.
 - Plan: F2-F5 ve web arayüzü
 - Kanıt: depo, pano, `docs/requirements.md`, `docs/architecture.md`, iskelet ve F1 PR'ları
