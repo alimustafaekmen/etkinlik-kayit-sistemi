@@ -2,9 +2,9 @@
 
 ## Amaç
 
-Uygulamanın amacı, tiyatro provası, kitap sohbeti, yürüyüş gibi öğrenci ve kulüp etkinlikleri için kayıt almak ve kontenjanın
-aşılmasını önlemektir. Ders DevOps ağırlıklı olduğu için uygulama beş temel fonksiyonla sınırlandırılmıştır. Kullanıcı girişi
-bulunmadığından etkinliği oluşturan ve kayıt olan kişiler aynı sayfaları kullanır.
+Uygulamanın amacı, öğrenci ve kulüp etkinlikleri için kayıt almak ve kontenjanın aşılmasını önlemektir. Ders DevOps ağırlıklı
+olduğu için uygulama beş temel fonksiyonla sınırlandırılmıştır. Kullanıcı girişi yoktur, siteyi açan herkes etkinlik
+oluşturabilir ve etkinliklere kayıt olabilir.
 
 ## Fonksiyonel gereksinimler
 
@@ -23,14 +23,16 @@ bulunmadığından etkinliği oluşturan ve kayıt olan kişiler aynı sayfalar�
 
 ## Fonksiyonel olmayan gereksinimler
 
-- NFR-1 Test: En az 3 otomatik test, hedef %80 kapsam.
+- NFR-1 Test: En az 3 otomatik test yazılır. Testler uygulama kodunun en az %80'ini çalıştırır, oran bunun altına düşerse CI
+  başarısız olur.
 - NFR-2 CI: Her pull request'te lint ve testler otomatik çalışır. CI kırmızıysa merge yapılmaz.
   Merge edilen sürüm testlerden geçince otomatik yayınlanır.
 - NFR-3 Docker: Uygulama Docker imajıyla çalışır, ayarlar ortam değişkenlerinden okunur.
 - NFR-4 Bulut: Uygulama Cloudflare'de HTTPS ile yayınlanır. Kayıtlar SQLite'ta tutulur, yeni sürüm yüklenince silinmez.
 - NFR-5 İzleme: Uygulama `/health` ve `/metrics` adreslerini sunar, logları JSON biçiminde yazar.
-- NFR-6 Güvenlik: Gizli bilgiler kodda tutulmaz, konteyner root olmayan kullanıcıyla çalışır, formlarda CSRF koruması
-  bulunur, SQL sorguları parametrelidir.
+- NFR-6 Güvenlik: Şifre ve token gibi gizli bilgiler kodda tutulmaz. Başka bir sitenin kullanıcı adına form göndermesi
+  engellenir (CSRF koruması). Forma yazılan metin SQL komutu olarak çalışmaz (parametreli sorgu). Docker konteyneri
+  yönetici (root) yetkisiyle çalışmaz.
 - NFR-7 Arayüz: Arayüz Türkçedir ve telefonda da okunabilir.
 
 ## Kapsam dışı

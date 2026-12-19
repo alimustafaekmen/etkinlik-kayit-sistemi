@@ -75,8 +75,8 @@ erDiagram
   indeks oluşturur ve kayıtları sayarken de aynı indeksi kullanır. Bu nedenle ayrıca indeks tanımlanmamıştır.
 - Kayıtlı kişi sayısı için ayrı bir sütun yoktur, sayı `COUNT` ile hesaplanır.
 - Formdan gelen bilgiler önce `services/validation.py` içinde kontrol edilir ve hata varsa Türkçe mesaj döner. Uzunluk,
-  tarih biçimi ve kontenjan sınırları tabloda `CHECK` ile de tanımlıdır. E-postanın biçimi ayrıntılı olarak
-  uygulamada doğrulanır, tabloda küçük harf ve `@` kuralı `CHECK` ile kontrol edilir.
+  tarih biçimi ve kontenjan sınırları tabloda `CHECK` ile de tanımlıdır. E-posta için tabloda yalnızca
+  küçük harfle yazıldığı ve `@` içerdiği kontrol edilir, ayrıntılı biçim kontrolü uygulamada yapılır.
 - `event_date` İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak saklanır.
 - Migration aracı kullanılmamıştır. `schema.sql`, tablolar yoksa bunları oluşturur, var olan tabloyu değiştirmez. Sonradan
   sütun eklenirse veritabanında `ALTER TABLE` çalıştırmak gerekir. Yerelde `data/events.db` silinip yeniden de oluşturulabilir.
@@ -97,8 +97,8 @@ Web sayfalarındaki işlemler JSON API ile de yapılabilir.
 
 ## Kontenjan kontrolü
 
-Son bir yer kaldığında iki kişi aynı anda kayıt olmaya çalışırsa ikisi de kaydolabilir ve kontenjan aşılır. Bunu önlemek
-için boş yer kontrolü ve kayıt tek işlemde yapılır:
+Son bir yer kaldığında iki kişi aynı anda kayıt olmaya çalışırsa, önlem alınmadığında ikisi de kaydolabilir ve kontenjan
+aşılabilir. Bu nedenle boş yer kontrolü ve kayıt tek işlemde yapılır:
 
 - Yerelde ve Docker'da işlem `BEGIN IMMEDIATE` ile başlar. Bu komut veritabanını yazmaya kilitler, ikinci kayıt
   birincinin bitmesini bekler. `tests/test_registrations.py` içindeki bir test, 3 kişilik etkinliğe aynı anda 12 istek
