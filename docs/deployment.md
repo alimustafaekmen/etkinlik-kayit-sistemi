@@ -11,17 +11,17 @@ Tarayıcı -> pages.dev -> etkinlik-app (Flask + SQLite)
 | Pages projesi `etkinlik-kayit-sistemi` | `cloudflare/pages/` | pages.dev adresi, gelen isteği uygulamaya iletir |
 | Worker `etkinlik-app` | `cloudflare/wrangler.jsonc`, `src/worker.py` | Flask uygulamasını Durable Object içinde çalıştırır |
 
-Durable Object, kodu ve SQLite veritabanını aynı yerde tutan tek bir nesne. Yerelde `data/events.db` ne işe yarıyorsa
-canlıda onun veritabanı o işi görüyor. Yeni sürüm yüklenince kayıtlar silinmiyor. Veritabanının adı `_worker.js` içinde
-(`etkinlikler`); bu ad değişirse site boş bir veritabanıyla açılır.
+Durable Object, uygulamanın ve SQLite veritabanının birlikte çalıştığı bir Cloudflare nesnesi. Yerelde kayıtlar
+`data/events.db` dosyasında, canlıda bu nesnenin veritabanında duruyor. Yeni sürüm yüklenince kayıtlar silinmiyor. Nesnenin
+adı (`etkinlikler`) `_worker.js` dosyasında yazıyor. Bu ad değiştirilirse site boş bir veritabanıyla açılır.
 
 ## Yeni sürüm yayınlama
 
-PR main'e merge edilince [ci.yml](../.github/workflows/ci.yml) içindeki deploy işi kendiliğinden çalışır. Testler veya
-Docker işi geçmezse başlamaz. Elle yayınlamak için `make deploy`.
+PR main'e merge edilince [ci.yml](../.github/workflows/ci.yml) içindeki deploy işi otomatik çalışır. Testler veya
+Docker işi geçmezse deploy başlamaz. Elle yayınlamak için `make deploy` kullanılabilir.
 
-İkisi de [deploy.sh](../cloudflare/deploy.sh) betiğini kullanır: paketleri indirir, uygulamayı ve pages.dev'i gönderir,
-yeni commit `/health`'te görününce canlıda smoke test çalıştırır.
+İki yöntem de [deploy.sh](../cloudflare/deploy.sh) betiğini çalıştırır. Betik paketleri indirir, uygulamayı Cloudflare'e
+gönderir, `/health` adresinde yeni commit görününce canlı sitede smoke test yapar.
 
 GitHub'ın Cloudflare'e bağlanması için `production` ortamında iki secret var: `CLOUDFLARE_API_TOKEN` (sadece Workers ve
 Pages düzenleme yetkisi) ve `CLOUDFLARE_ACCOUNT_ID`. Bu ortam sadece main'den kullanılabiliyor.

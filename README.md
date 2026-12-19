@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml/badge.svg)](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml)
 
-YZM6443 Bulut ve DevOps dersi için hazırladığım dönem projesi. Üniversitede öğrencilerin ve kulüplerin kendi aralarında
-düzenlediği tiyatro provası, kitap sohbeti, yürüyüş gibi etkinlikler için kayıt toplayan küçük bir Flask uygulaması.
-Uygulamayı bilerek basit tuttum; asıl amaç Kanban, Git, test, CI/CD, Docker, bulut ve izleme adımlarını uygulamaktı.
+YZM6443 Bulut ve DevOps dersi için hazırladığım dönem projesi. Tiyatro provası, kitap sohbeti, yürüyüş gibi öğrenci ve
+kulüp etkinlikleri için kayıt toplayan küçük bir Flask uygulaması. Projede Kanban, Git, test, CI/CD, Docker, bulut ve
+izleme adımlarını uyguladım.
 
 - Canlı uygulama: https://etkinlik-kayit-sistemi.pages.dev
 - Kanban panosu: https://github.com/users/alimustafaekmen/projects/1/views/2
@@ -85,18 +85,18 @@ dosyasında.
 
 ## CI/CD
 
-Her pull request'te ve main'de [ci.yml](.github/workflows/ci.yml) çalışıyor:
+Pull request açılınca ve main güncellenince [ci.yml](.github/workflows/ci.yml) çalışıyor:
 
-1. Ruff, pytest (en az %80 kapsam) ve pip-audit (açık bulursa sadece uyarır)
-2. Docker imajı ve çalışan konteynerde smoke test, main'de imaj GHCR'ye gönderiliyor
-3. main'de ikisi de geçerse Cloudflare'e deploy ve canlı sitede smoke test
+1. Ruff, pytest (kapsam en az %80 olmalı) ve pip-audit (açık bulursa sadece uyarı verir)
+2. Docker imajı derlenir ve konteynerde smoke test yapılır. main'de imaj GHCR'ye gönderilir
+3. main'de ilk iki iş geçerse uygulama Cloudflare'e yüklenir ve canlı sitede smoke test yapılır
 
-main korumalı, CI geçmeden merge yapılamıyor.
+main dalı korumalı, CI geçmeden merge yapılamıyor.
 
 ## Yayın
 
-Site Cloudflare'in ücretsiz planında. Flask uygulaması kendi SQLite veritabanıyla bir Durable Object içinde çalışıyor,
-kayıtlar kalıcı. Yayınlama, izleme, yedek ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
+Site Cloudflare'in ücretsiz planında çalışıyor. Flask uygulaması ve SQLite veritabanı bir Durable Object içinde, yeni sürüm
+yüklenince kayıtlar silinmiyor. Yayınlama, izleme, yedek ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
 
 ## Klasör yapısı
 
@@ -118,6 +118,7 @@ Diğer dokümanlar: [mimari ve veri modeli](docs/architecture.md), [git akışı
 
 ## Bilinen sınırlamalar
 
-- Kullanıcı girişi yok, herkes etkinlik oluşturabilir. Bu yüzden katılımcı listesinde soyadın sadece ilk harfi var ve
-  iptal için e-posta ile ad soyad birlikte isteniyor.
-- E-posta gönderilmiyor, oluşturulan etkinlik sonradan düzenlenemiyor ve silinemiyor.
+- Kullanıcı girişi yok, siteyi açan herkes etkinlik oluşturabiliyor. Bu nedenle katılımcı listesinde soyadlar kısaltılıyor,
+  kayıt iptalinde de e-posta ile ad soyad birlikte isteniyor.
+- E-posta bildirimi yok.
+- Oluşturulan etkinlik sonradan düzenlenemiyor ve silinemiyor.
