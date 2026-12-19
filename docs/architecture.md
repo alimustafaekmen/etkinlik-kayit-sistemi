@@ -37,7 +37,7 @@ Durable Object içindeki SQLite da kalıcı. Bu yüzden Cloudflare'i seçtim.
 | | Render (ücretsiz) | Cloudflare (ücretsiz) |
 |---|---|---|
 | Kayıtlar | Yeniden başlatmada siliniyor | Kalıcı |
-| Boşta kalınca | Uyuyor, ilk açılış yaklaşık 1 dakika | Boşta duruyor, ilk istekte hemen açılıyor |
+| Boşta kalınca | Uyuyor, ilk açılış yaklaşık 1 dakika | İlk istek yaklaşık 0,2 saniye (ölçtüm) |
 | Veritabanı | Ayrı servis gerekiyor | Uygulamanın yanında SQLite |
 
 Docker imajı da duruyor: CI'da derlenip test ediliyor, GHCR'ye gönderiliyor ve `make up` ile her bilgisayarda
