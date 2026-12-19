@@ -6,11 +6,13 @@
 
 - `feature/...`: yeni fonksiyon veya DevOps adımı (ör. `feature/kontenjan-kontrolu`)
 - `fix/...`: hata düzeltme
+- `refactor/...`: davranışı değiştirmeyen düzenleme
 - `docs/...`: sadece doküman (ör. `docs/mimari`)
 
 ## Commit mesajları
 
-Kısa ve Türkçe yazıyorum, başına türünü ekliyorum: `feat`, `fix`, `test`, `ci`, `docs`, `chore`.
+Kısa ve Türkçe yazıyorum, başına türünü ekliyorum: `feat`, `fix`, `refactor`, `test`, `build`, `ci`,
+`docs`, `chore`. `deps` ile başlayanları Dependabot açıyor.
 
 ```
 feat: dolu etkinliğe kaydı 409 ile reddet
@@ -31,19 +33,10 @@ gh pr create --base main
 ```
 
 1. PR açıklamasına ilgili kartı yazıyorum (`Closes #12`).
-2. CI yeşil olunca merge ediyorum, branch'i siliyorum.
+2. CI yeşil olunca merge ediyorum.
 3. PR merge olunca kart panoda Done'a geçiyor.
 
 Hafta 12'den sonra main korumalı: PR olmadan ve CI geçmeden merge yapılamıyor.
 
-## Haftalık branch planı
-
-| Hafta | Branch'ler |
-|---|---|
-| 10 | `docs/gereksinimler`, `docs/mimari`, `feature/proje-iskeleti`, `feature/etkinlik-olusturma` |
-| 11 | `feature/etkinlik-listeleme`, `feature/katilimci-kaydi`, `feature/kontenjan-kontrolu`, `feature/kayit-iptali`, `feature/web-arayuzu`, `docs/git-akisi` |
-| 12 | `feature/entegrasyon`, `feature/birim-testleri`, `feature/ci-pipeline`, `feature/dependabot`, `feature/docker`, `feature/ci-docker` |
-| 13 | `fix/iyilestirmeler`, `feature/render-deploy`, `feature/bulut-veritabani`, `feature/cd-pipeline`, `feature/monitoring`, `feature/guvenlik` |
-| 14 | `docs/final`, `v1.0.0` etiketi |
-
-Her branch'in hangi karta ait olduğu [kanban/tasks.csv](../kanban/tasks.csv) dosyasında yazıyor.
+Hangi işin hangi branch'te yapıldığı [kanban/tasks.csv](../kanban/tasks.csv) dosyasında, merge edilen PR'lar
+[GitHub'da](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+is%3Amerged).
