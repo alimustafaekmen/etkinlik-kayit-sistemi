@@ -2,13 +2,13 @@
 
 ## Genel yapı
 
-Proje küçük olduğu için mikroservis kullanmadım, tek bir Flask uygulaması yazdım. Kod üç bölüme ayrılıyor:
+Proje küçük ölçekli olduğu için mikroservis yerine tek bir Flask uygulaması tercih edilmiştir. Kod üç bölüme ayrılır:
 
 - `routes/`: HTML sayfaları (`web.py`), JSON API (`api.py`), `/health` ve `/metrics` (`health.py`)
 - `services/`: iş kuralları (etkinlik, kayıt, doğrulama)
 - `db.py`: SQLite bağlantısı ve transaction
 
-İş kuralları ayrı dosyalarda olduğu için sayfalardan bağımsız test edilebiliyor. Uygulamanın çalıştığı ortamlar:
+İş kuralları ayrı dosyalarda tutulduğu için sayfalardan bağımsız olarak test edilebilir. Uygulamanın çalıştığı ortamlar:
 
 ```mermaid
 flowchart LR
@@ -26,28 +26,29 @@ flowchart LR
     F --> Q2[(events.db dosyası)]
 ```
 
-Ayarlar yerelde ve Docker'da ortam değişkenlerinden, Cloudflare'de Worker ayarlarından okunuyor.
+Ayarlar yerelde ve Docker'da ortam değişkenlerinden, Cloudflare'de Worker ayarlarından okunur.
 
 ## Bulut platformu
 
-İlk planım Render kullanmaktı. Render'ın ücretsiz planında disk kalıcı değil. Yeni sürüm yüklenince, uygulama yeniden
-başlayınca veya 15 dakika istek gelmeyip uykuya geçince SQLite dosyası siliniyor. Cloudflare'in ücretsiz planında Flask
-Python Workers ile çalışıyor ve Durable Object içindeki SQLite verileri silinmiyor. Bu nedenle Cloudflare'i seçtim.
+Planlama aşamasında Render düşünülmüştür. Render'ın ücretsiz planında disk kalıcı değildir. Yeni sürüm yüklendiğinde,
+uygulama yeniden başladığında veya 15 dakika istek gelmeyip uykuya geçtiğinde SQLite dosyası silinir. Cloudflare'in ücretsiz
+planında ise Flask, Python Workers ile çalışır ve Durable Object içindeki SQLite verileri korunur. Bu nedenle Cloudflare tercih
+edilmiştir.
 
 | | Render (ücretsiz) | Cloudflare (ücretsiz) |
 |---|---|---|
-| Kayıtlar | Yeniden başlatmada siliniyor | Kalıcı |
-| Boşta kalınca | Uyuyor, ilk açılış yaklaşık 1 dakika | İlk istek yaklaşık 0,2 saniye (ölçtüm) |
-| Veritabanı | Ayrı servis gerekiyor | Uygulamanın yanında SQLite |
+| Kayıtlar | Yeniden başlatmada silinir | Kalıcı |
+| Boşta kalınca | Uykuya geçer, ilk açılış yaklaşık 1 dakika | İlk istek yaklaşık 0,2 saniye (ölçülen değer) |
+| Veritabanı | Ayrı servis gerekir | Uygulamanın yanında SQLite |
 
-Cloudflare'de Docker imajı kullanılmıyor. İmaj CI'da derlenip test ediliyor, GHCR'ye gönderiliyor ve yerelde `make up` ile
-çalıştırılıyor. Merge edilen değişiklikler testlerden geçince GitHub Actions ile Cloudflare'e yükleniyor.
-Yayın adımları [deployment.md](deployment.md) dosyasında.
+Cloudflare'de Docker imajı kullanılmaz. İmaj CI'da derlenip test edilir, GHCR'ye gönderilir ve yerelde `make up` ile
+çalıştırılır. Merge edilen değişiklikler testlerden geçtikten sonra GitHub Actions ile Cloudflare'e yüklenir.
+Çalıştırma adımları [devops-rehberi.md](devops-rehberi.md), yayın adımları [deployment.md](deployment.md) dosyasındadır.
 
 ## Veri modeli
 
-Veritabanında `events` ve `registrations` adında iki tablo var. Bir etkinliğin birden fazla kaydı olabilir, her kayıt bir
-etkinliğe aittir. Tanımlar [schema.sql](../src/etkinlik/schema.sql) dosyasında.
+Veritabanında `events` ve `registrations` adında iki tablo vardır. Bir etkinliğin birden fazla kaydı olabilir, her kayıt bir
+etkinliğe aittir. Tanımlar [schema.sql](../src/etkinlik/schema.sql) dosyasındadır.
 
 ```mermaid
 erDiagram
@@ -70,19 +71,19 @@ erDiagram
     }
 ```
 
-- `UNIQUE (event_id, email)` sayesinde aynı e-posta aynı etkinliğe iki kez kaydolamıyor. SQLite bunun için bir indeks
-  oluşturuyor ve kayıtları sayarken de onu kullanıyor, ayrıca indeks eklemedim.
-- Kayıtlı kişi sayısı için ayrı bir sütun yok, `COUNT` ile hesaplanıyor.
-- Formdan gelen bilgiler önce `services/validation.py` içinde kontrol ediliyor ve hata varsa Türkçe mesaj dönüyor.
-  Uzunluk, tarih biçimi ve kontenjan sınırları tabloda `CHECK` olarak da tanımlı. E-postanın biçimini uygulama kontrol
-  ediyor.
-- `event_date` İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak saklanıyor.
-- Migration aracı kullanmadım. `schema.sql` tablolar yoksa oluşturuyor, var olan tabloyu değiştirmiyor. Sonradan sütun
+- `UNIQUE (event_id, email)` kuralı, aynı e-postanın aynı etkinliğe iki kez kaydolmasını engeller. SQLite bu kural için bir
+  indeks oluşturur ve kayıtları sayarken de aynı indeksi kullanır. Bu nedenle ayrıca indeks tanımlanmamıştır.
+- Kayıtlı kişi sayısı için ayrı bir sütun yoktur, sayı `COUNT` ile hesaplanır.
+- Formdan gelen bilgiler önce `services/validation.py` içinde kontrol edilir ve hata varsa Türkçe mesaj döner. Uzunluk,
+  tarih biçimi ve kontenjan sınırları tabloda `CHECK` ile de tanımlıdır. E-postanın biçimi uygulamada kontrol edilir.
+- `event_date` İstanbul saatiyle, `created_at` ve `registered_at` UTC olarak saklanır.
+- Migration aracı kullanılmamıştır. `schema.sql`, tablolar yoksa bunları oluşturur, var olan
+  tabloyu değiştirmez. Sonradan sütun
   eklenirse veritabanında `ALTER TABLE` çalıştırmak gerekir. Yerelde `data/events.db` silinip yeniden de oluşturulabilir.
 
 ## API
 
-Web sayfalarındaki işlemler JSON API ile de yapılabiliyor.
+Web sayfalarındaki işlemler JSON API ile de yapılabilir.
 
 | Metot | Yol | Ne yapar | Dönüş kodları |
 |---|---|---|---|
@@ -97,14 +98,14 @@ Web sayfalarındaki işlemler JSON API ile de yapılabiliyor.
 ## Kontenjan kontrolü
 
 Son bir yer kaldığında iki kişi aynı anda kayıt olmaya çalışırsa ikisi de kaydolabilir ve kontenjan aşılır. Bunu önlemek
-için boş yer kontrolü ve kayıt tek işlemde yapılıyor:
+için boş yer kontrolü ve kayıt tek işlemde yapılır:
 
-- Yerelde ve Docker'da işlem `BEGIN IMMEDIATE` ile başlıyor. Bu komut veritabanını yazmaya kilitliyor, ikinci kayıt
-  birincinin bitmesini bekliyor.
-- Cloudflare'de veritabanına sadece bir Durable Object erişiyor. Kayıt kodunda `await` olmadığı için bir kayıt bitmeden
-  diğeri başlamıyor, kilit kullanmaya gerek yok.
+- Yerelde ve Docker'da işlem `BEGIN IMMEDIATE` ile başlar. Bu komut veritabanını yazmaya kilitler, ikinci kayıt
+  birincinin bitmesini bekler.
+- Cloudflare'de veritabanına sadece bir Durable Object erişir. Kayıt kodunda `await` olmadığı için bir kayıt bitmeden
+  diğeri başlamaz, ayrıca kilit gerekmez.
 
-Kayıt sırasında etkinliğin var olup olmadığına, tarihine, e-postanın daha önce kaydolup kaydolmadığına ve boş yere
-bakılıyor. Yer yoksa `409 capacity_full` dönüyor. `tests/test_registrations.py` içindeki bir test aynı anda 12 istek
-göndererek bunu kontrol ediyor. Siteyi yayına almadan önce Cloudflare'deki bir deneme adresinde 4 kişilik etkinliğe aynı
-anda 40 istek de gönderdim ve 4 kayıt alındı.
+Kayıt sırasında etkinliğin varlığı, tarihi, e-postanın daha önce kaydolup kaydolmadığı ve boş yer kontrol edilir. Yer yoksa
+`409 capacity_full` döner. `tests/test_registrations.py` içindeki bir test aynı anda 12 istek göndererek bu durumu
+doğrular. Uygulama Cloudflare'e taşınmadan önce ayrı bir deneme adresinde 4 kişilik etkinliğe aynı anda 40 istek
+gönderilmiş ve 4 kayıt alınmıştır.

@@ -2,19 +2,62 @@
 
 [![CI](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml/badge.svg)](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml)
 
-YZM6443 Bulut ve DevOps dersi için hazırladığım dönem projesi. Tiyatro provası, kitap sohbeti, yürüyüş gibi öğrenci ve
-kulüp etkinlikleri için kayıt toplayan küçük bir Flask uygulaması. Projede Kanban, Git, test, CI/CD, Docker, bulut ve
-izleme adımlarını uyguladım.
+Etkinlik Kayıt Sistemi, öğrenci ve kulüp etkinlikleri için kayıt alan bir web uygulamasıdır. YZM6443 Bulut ve DevOps dersinin
+dönem projesi olarak hazırlanmıştır. Uygulama beş temel fonksiyondan oluşur. Projede görev takibi, sürüm kontrolü, otomatik
+test, CI/CD, Docker, bulut dağıtımı ve izleme adımları uygulanmıştır.
 
 - Canlı uygulama: https://etkinlik-kayit-sistemi.pages.dev
 - Kanban panosu: https://github.com/users/alimustafaekmen/projects/1/views/2
-
-Kullandığım teknolojiler: Python, Flask, SQLite, pytest, Docker, GitHub Actions, Cloudflare.
+- Çalıştırma ve DevOps rehberi: [docs/devops-rehberi.md](docs/devops-rehberi.md)
 
 ![Etkinlik listesi](docs/images/event-list.png)
 
 Diğer ekranlar: [etkinlik detayı](docs/images/event-detail.png), [form kontrolü](docs/images/event-form-validation.png),
 [telefon](docs/images/mobile-view.png)
+
+## Hızlı başlangıç
+
+```bash
+git clone https://github.com/alimustafaekmen/etkinlik-kayit-sistemi.git
+cd etkinlik-kayit-sistemi
+```
+
+Docker ile:
+
+```bash
+make up      # http://localhost:8000
+make down    # kapatır, kayıtlar kalır
+```
+
+Docker olmadan (Python 3.12 veya üstü):
+
+```bash
+make run     # .venv oluşturur, paketleri kurar, uygulamayı açar
+make test    # testleri çalıştırır
+```
+
+8000 portu doluysa sıradaki boş port seçilir ve adres ekrana yazılır. Windows komutları, hazır Docker imajı ve sorun giderme
+adımları [DevOps rehberinde](docs/devops-rehberi.md) yer alır.
+
+## DevOps ve bulut
+
+```mermaid
+flowchart LR
+    A[Pull request] --> B[Test] --> C[Docker imajı<br>ve smoke test] --> D[main'e merge] --> E[Cloudflare'e<br>otomatik yayın] --> F[Canlı sitede<br>smoke test]
+```
+
+| Adım | Kullanılan araçlar | Bağlantı |
+|---|---|---|
+| Görev takibi | GitHub Projects | [Kanban panosu](https://github.com/users/alimustafaekmen/projects/1/views/2) |
+| Sürüm kontrolü | Git, pull request, main koruması | [Merge edilen PR'lar](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+is%3Amerged) |
+| Test | pytest (72 test, %98 kapsam), Ruff, pip-audit | [tests/](tests) |
+| CI/CD | GitHub Actions, Dependabot | [Çalışmalar](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/actions/workflows/ci.yml), [ci.yml](.github/workflows/ci.yml) |
+| Konteyner | Docker, Docker Compose, GHCR | [Dockerfile](Dockerfile), [hazır imaj](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pkgs/container/etkinlik-kayit-sistemi) |
+| Bulut | Cloudflare Pages, Workers ve Durable Objects | [Yayın adımları](docs/deployment.md) |
+| İzleme | JSON loglar, `/health`, `/metrics` | [/health](https://etkinlik-kayit-sistemi.pages.dev/health), [/metrics](https://etkinlik-kayit-sistemi.pages.dev/metrics) |
+
+main dalı korumalıdır, testler ve Docker kontrolü başarılı olmadan merge yapılamaz. Canlı sitede Flask uygulaması ve SQLite
+veritabanı Cloudflare'in ücretsiz planında birlikte çalışır. Yeni sürüm yüklendiğinde kayıtlar silinmez.
 
 ## Fonksiyonlar
 
@@ -26,48 +69,15 @@ Diğer ekranlar: [etkinlik detayı](docs/images/event-detail.png), [form kontrol
 | F4 | Kontenjan kontrolü | "Kontenjan dolu" etiketi | `409 capacity_full` |
 | F5 | Kayıt iptali (e-posta ve ad soyad ile) | detay sayfası | `POST /api/events/<id>/registrations/cancel` |
 
-## Fonksiyonel gereksinimler
+### Fonksiyonel gereksinimler
 
-- F1: Ad, konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunlu. Hatalı alanlar ayrı ayrı gösterilir.
+- F1: Ad, konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunludur. Hatalı alanlar ayrı ayrı gösterilir.
 - F2: Etkinlikler tarihe göre sıralanır, kalan yer görünür. Ad veya konuma göre arama yapılabilir.
 - F3: Ad soyad ve e-posta ile kayıt olunur. Aynı e-posta aynı etkinliğe ikinci kez kaydolamaz.
 - F4: Kontenjan dolunca yeni kayıt alınmaz, aynı anda gelen isteklerde de kontenjan aşılmaz.
-- F5: Kayıttaki e-posta ve ad soyadla iptal edilir, yer yeniden boşalır.
+- F5: Kayıt olurken yazılan e-posta ve ad soyad ile iptal yapılır, yer yeniden boşalır.
 
-Ayrıntılar ve diğer gereksinimler (test, güvenlik, izleme) [docs/requirements.md](docs/requirements.md) dosyasında.
-
-## Çalıştırma
-
-Yerelde ([uv](https://docs.astral.sh/uv/) gerekiyor, macOS'ta `brew install uv`):
-
-```bash
-git clone https://github.com/alimustafaekmen/etkinlik-kayit-sistemi.git
-cd etkinlik-kayit-sistemi
-make setup   # .venv oluşturur, paketleri kurar
-make run     # uygulamayı örnek verilerle açar, Ctrl+C ile kapanır
-make test    # testler ve kapsam
-```
-
-Docker ile:
-
-```bash
-make up      # http://localhost:8000
-make down    # durdurur, veriler kalır
-```
-
-8000 doluysa sıradaki boş port seçilir ve adres ekrana yazılır. Bütün komutlar için `make help`.
-
-### Ayarlar
-
-Ortam değişkenlerinden okunuyor. Yerelde hiçbirini vermek gerekmiyor.
-
-| Değişken | Varsayılan | Açıklama |
-|---|---|---|
-| `SECRET_KEY` | geliştirme anahtarı | Oturum ve form güvenliği, canlıda zorunlu |
-| `DATABASE_PATH` | `data/events.db` | SQLite dosyasının yolu |
-| `SEED_DEMO_DATA` | `false` | `true` ise boş veritabanına örnek etkinlikler eklenir |
-| `APP_ENV` | `development` | Canlıda `production` |
-| `LOG_LEVEL` | `INFO` | Log seviyesi |
+Ayrıntılar ve fonksiyonel olmayan gereksinimler [docs/requirements.md](docs/requirements.md) dosyasındadır.
 
 ## API örnekleri
 
@@ -81,22 +91,19 @@ curl -X POST http://localhost:8000/api/events/8/registrations -H 'Content-Type: 
 ```
 
 Hatalı isteklerde `{"error": "...", "message": "..."}` döner. Bütün adresler [docs/architecture.md](docs/architecture.md)
-dosyasında.
+dosyasındadır.
 
-## CI/CD
+## Ayarlar
 
-Pull request açılınca ve main güncellenince [ci.yml](.github/workflows/ci.yml) çalışıyor:
+Ayarlar ortam değişkenlerinden okunur. Yerelde hiçbirinin verilmesi gerekmez.
 
-1. Ruff, pytest (kapsam en az %80 olmalı) ve pip-audit (açık bulursa sadece uyarı verir)
-2. Docker imajı derlenir ve konteynerde smoke test yapılır. main'de imaj GHCR'ye gönderilir
-3. main'de ilk iki iş geçerse uygulama Cloudflare'e yüklenir ve canlı sitede smoke test yapılır
-
-main dalı korumalı, CI geçmeden merge yapılamıyor.
-
-## Yayın
-
-Site Cloudflare'in ücretsiz planında çalışıyor. Flask uygulaması ve SQLite veritabanı bir Durable Object içinde, yeni sürüm
-yüklenince kayıtlar silinmiyor. Yayınlama, izleme, yedek ve geri alma adımları [docs/deployment.md](docs/deployment.md) dosyasında.
+| Değişken | Varsayılan | Açıklama |
+|---|---|---|
+| `SECRET_KEY` | geliştirme anahtarı | Oturum ve form güvenliği, canlıda zorunlu |
+| `DATABASE_PATH` | `data/events.db` | SQLite dosyasının yolu |
+| `SEED_DEMO_DATA` | `false` | `true` ise boş veritabanına örnek etkinlikler eklenir |
+| `APP_ENV` | `development` | Canlıda `production` |
+| `LOG_LEVEL` | `INFO` | Log seviyesi |
 
 ## Klasör yapısı
 
@@ -105,7 +112,7 @@ src/etkinlik/       uygulama
 src/worker.py       uygulamanın Cloudflare'deki başlangıç dosyası
 tests/              pytest testleri ve smoke test
 cloudflare/         Cloudflare ayarları ve deploy betiği
-docs/               gereksinimler, mimari, yayın, git akışı, haftalık ilerleme
+docs/               rehber, gereksinimler, mimari, yayın, git akışı, haftalık ilerleme
 kanban/             kart listesi ve haftalık pano görüntüleri
 .github/            CI, Dependabot, kart ve PR şablonu
 requirements.txt    uygulamanın paketleri (requirements-dev.txt: test ve lint)
@@ -113,12 +120,12 @@ pyproject.toml      pytest ve Ruff ayarları
 Dockerfile, docker-compose.yml, Makefile
 ```
 
-Diğer dokümanlar: [mimari ve veri modeli](docs/architecture.md), [git akışı](docs/git-workflow.md),
-[haftalık ilerleme](docs/weekly-progress.md), [Kanban](kanban/README.md).
+Diğer dokümanlar: [mimari ve veri modeli](docs/architecture.md), [yayın](docs/deployment.md),
+[git akışı](docs/git-workflow.md), [haftalık ilerleme](docs/weekly-progress.md), [Kanban](kanban/README.md).
 
 ## Bilinen sınırlamalar
 
-- Kullanıcı girişi yok, siteyi açan herkes etkinlik oluşturabiliyor. Bu nedenle katılımcı listesinde soyadlar kısaltılıyor,
-  kayıt iptalinde de e-posta ile ad soyad birlikte isteniyor.
-- E-posta bildirimi yok.
-- Oluşturulan etkinlik sonradan düzenlenemiyor ve silinemiyor.
+- Kullanıcı girişi yoktur, siteyi açan herkes etkinlik oluşturabilir. Bu nedenle katılımcı listesinde soyadlar kısaltılır,
+  kayıt iptalinde e-posta ve ad soyad birlikte istenir.
+- E-posta bildirimi yoktur.
+- Oluşturulan etkinlik sonradan düzenlenemez ve silinemez.

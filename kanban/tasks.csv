@@ -114,7 +114,7 @@ GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 202
 Release sayfasında kısa bir sürüm notu var",Release: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/releases/tag/v1.0.0
 DOC-02,Final raporu,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,4,Done,-,Projede yaptıklarımı anlatan 4-6 sayfalık rapor yazılır ve PDF'e çevrilir.,"Ödevdeki 7 bölüm yazıldı, boş alan kalmadı
 Linkler, test sayısı ve ekran görüntüleri güncel
-PDF 4-6 sayfa","Final_Project_Report.pdf (5 sayfa, OnlineBeykoz teslimi)"
+PDF 4-6 sayfa","Final_Project_Report.pdf (OnlineBeykoz teslimi)"
 DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Done,-,"Rapor, sunum, linkler, kanıtlar ve kaynak kod tek bir ZIP dosyasında toplanır.","Project_Links.txt içindeki linkler açılıyor
 Rapor ve sunum PDF'i, Project_Evidence.zip ve kaynak kod ZIP'i hazır
 Kaynak kod ZIP'i main ile aynı",Teslim ZIP'i (OnlineBeykoz için)
