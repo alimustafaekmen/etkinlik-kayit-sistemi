@@ -76,7 +76,7 @@ Uzun bağlantı 390 pikselde taşmıyor, yarım emoji içeren istek 400 dönüyo
 make run ve make up uygulamanın adresini yazıyor","PR #92: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/92, telefonda bölünen ay adları PR #94: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/94"
 DEV-18,Arayüzde son düzenleme,Software Development,Software Development;Development,13,14–20 Aralık 2026,P2,2,Done,feature/arayuz-son-duzen,"Kullanıcı sayfalarındaki teknik bağlantılar kaldırılır, sadece GitHub bağlantısı kalır. Etkinlik formunda düğmeye çift tıklanınca aynı etkinliğin iki kez eklenmesi düzeltilir.","Alt bilgide sadece GitHub bağlantısı var
 Aynı form iki kez gönderilince tek etkinlik oluşuyor, testi var
-Sayfalar açık ve koyu temada okunuyor",PR #96: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/96
+Sayfalar açık ve koyu temada okunuyor (koyu tema DEV-19'da kaldırıldı)",PR #96: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/96
 BUG,Z ile biten tarih İstanbul saatine çevrilmiyor,Software Development,Bug,13,14–20 Aralık 2026,P2,1,Done,fix/iyilestirmeler,"API'ye event_date=2030-01-15T14:30Z gönderince 14:30 kaydediliyor, 17:30 olmalı.","Saat dilimi olan tarih İstanbul saatine çevrilip saklanıyor
 Bu durum için test var",PR #74: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/74
 CLOUD-01,Bulut platformu kararı: Cloudflare,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P1,2,Done,-,"Başta Render düşünmüştüm ama ücretsiz planında disk kalıcı değil, uygulama yeniden başlayınca kayıtlar siliniyor. Cloudflare'in ücretsiz planında hem Flask çalışıyor hem de SQLite kalıcı, bu yüzden Cloudflare'i seçtim.","Render ve Cloudflare ücretsiz planları karşılaştırıldı
