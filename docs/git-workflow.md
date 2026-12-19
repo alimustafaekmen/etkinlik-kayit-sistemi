@@ -7,7 +7,7 @@ Her iş için ayrı bir branch açılır ve değişiklikler pull request ile `ma
 - `feature/...`: yeni fonksiyon veya DevOps adımı (ör. `feature/kontenjan-kontrolu`)
 - `fix/...`: hata düzeltme
 - `refactor/...`: davranışı değiştirmeyen düzenleme
-- `docs/...`: doküman ve haftalık kapanış (ör. `docs/mimari`)
+- `docs/...`: doküman, haftalık ilerleme notu ve pano görüntüsü (ör. `docs/mimari`)
 
 ## Commit mesajları
 

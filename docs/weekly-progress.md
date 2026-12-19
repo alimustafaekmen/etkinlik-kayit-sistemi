@@ -1,8 +1,7 @@
 # Haftalık İlerleme
 
-Bu dosyada her haftanın tamamlanan işleri, karşılaşılan sorunlar ve sonraki haftanın planı yer alır. Projeye 10. haftada
-başlandığı için adımlar 10-14. haftalara göre planlandı. İşler, planlandıkları haftanın altında gösterildi, bazıları daha
-erken tamamlandı.
+Bu dosyada her haftanın tamamlanan işleri, karşılaşılan sorunlar ve sonraki haftanın planı yer alır. Bazı işler planlanan
+haftadan önce tamamlandı, bunlar da planlandıkları haftanın altında yer alır.
 
 ## Hafta 10 (23-29 Kasım)
 
@@ -36,9 +35,9 @@ erken tamamlandı.
 ## Hafta 13 (14-20 Aralık)
 
 - Done: Sitenin Cloudflare'de yayınlanması, `/health` ve `/metrics`, JSON loglar, Cloudflare istek sayıları, güvenlik
-  kontrolleri, Türkçe arama ve iptal hataları, veritabanı kısıtları, arayüzün yenilenmesi, öğrenci kulüplerine uygun
-  örnek etkinlikler, klasörlerin ve kurulumun sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi,
-  main'den otomatik deploy
+  kontrolleri, arama ve kayıt iptalindeki Türkçe karakter hatasının düzeltilmesi, hatalı bilgilerin veritabanında da
+  engellenmesi, arayüzün yenilenmesi, örnek etkinliklerin öğrenci kulüplerine göre düzenlenmesi, klasörlerin ve kurulumun
+  sadeleştirilmesi, çift tıklamada aynı etkinliğin iki kez eklenmemesi, main'den otomatik deploy
 - Devam eden: -
 - Sorunlar: Render'ın ücretsiz planında disk kalıcı değildi, SQLite verilerinin kalıcı olması için Cloudflare seçildi.
   Etkinlik formunda düğmeye çift tıklandığında aynı etkinlik iki kez ekleniyordu, ikinci kez eklenmesi engellendi.
