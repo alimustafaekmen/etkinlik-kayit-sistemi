@@ -12,7 +12,6 @@ VALID = {"title": "Docker Atölyesi", "location": "Lab 2", "event_date": "2026-1
 
 
 def test_etkinlik_olusturma_201_ve_doluluk_bilgisi(client):
-    """F1: Yeni etkinlik 201 döner, başta kimse kayıtlı değil."""
     response = client.post("/api/events", json={**VALID, "event_date": "2030-01-15T14:30", "capacity": 50})
     assert response.status_code == 201
     event = response.get_json()["event"]
@@ -23,7 +22,6 @@ def test_etkinlik_olusturma_201_ve_doluluk_bilgisi(client):
 
 
 def test_dogrulama_metni_temizler_ve_kontenjani_sayiya_cevirir():
-    """F1: Boşluklar silinir, "20" -> 20."""
     cleaned = validate_event({**VALID, "title": "  Docker Atölyesi  "}, NOW)
     assert cleaned["title"] == "Docker Atölyesi"
     assert cleaned["capacity"] == 20
@@ -49,14 +47,12 @@ def test_aciklamadaki_satir_sonu_tek_karakter_sayilir():
     ],
 )
 def test_gecersiz_alan_alan_bazli_hata_verir(field, value):
-    """F1: Hatalı alan details içinde kendi adıyla döner."""
     with pytest.raises(ValidationError) as exc_info:
         validate_event({**VALID, field: value}, NOW)
     assert field in exc_info.value.details
 
 
 def test_api_gecersiz_veride_400_doner(client):
-    """F1: Eksik alanlar ve JSON olmayan gövde 400 döner."""
     body = client.post("/api/events", json={"title": ""}).get_json()
     assert body["error"] == "validation_error"
     assert {"title", "location", "event_date", "capacity"} <= set(body["details"])
@@ -69,7 +65,6 @@ def test_saat_dilimli_tarih_uygulama_saatine_cevrilir(make_event):
 
 
 def test_liste_tarihe_gore_sirali_ve_kalan_yer_dogru(client, make_event, register):
-    """F2: En yakın etkinlik önce gelir, kalan yer kayıtla azalır."""
     later = make_event(title="Sonraki", event_date="2031-01-01T10:00")
     first = make_event(title="İlk", event_date="2030-01-01T10:00", capacity=3)
     register(first["id"])
@@ -101,7 +96,6 @@ def test_arama_buyuk_kucuk_harf_ve_turkce_karakter_ayirmaz(client, make_event, q
 
 
 def test_detay_katilimcilari_maskeli_ad_ve_eposta_ile_gosterir(client, make_event, register):
-    """F2: Detayda katılımcılar var, soyad ve e-posta gizli."""
     event = make_event()
     register(event["id"], email="ali.veli@ornek.com")
     body = client.get(f"/api/events/{event['id']}").get_json()
@@ -111,7 +105,6 @@ def test_detay_katilimcilari_maskeli_ad_ve_eposta_ile_gosterir(client, make_even
 
 
 def test_olmayan_etkinlik_404_json(client):
-    """F2: Olmayan etkinlik ve API yolu 404 JSON döner."""
     assert client.get("/api/events/9999").get_json()["error"] == "not_found"
     for event_id in (2**53 - 1, 2**63):  # çok büyük sayıda da 500 değil 404
         assert client.get(f"/api/events/{event_id}").status_code == 404

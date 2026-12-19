@@ -10,7 +10,6 @@ from etkinlik.errors import ValidationError
 
 
 def test_kayit_201_ve_kalan_yer(make_event, register):
-    """F3: Kayıttan sonra kalan yer bir azalır."""
     event = make_event(capacity=3)
     response = register(event["id"], full_name="Ayşe Yılmaz", email="ayse@ornek.com")
     assert response.status_code == 201
@@ -29,7 +28,6 @@ def test_ayni_eposta_ikinci_kez_kaydolamaz(make_event, register):
 
 
 def test_gecersiz_katilimci_bilgisi_400(client, make_event):
-    """F3: Kısa ad ve hatalı e-posta alan bazlı hata verir."""
     event = make_event()
     response = client.post(
         f"/api/events/{event['id']}/registrations", json={"full_name": "A", "email": "gecersiz"}
@@ -39,7 +37,6 @@ def test_gecersiz_katilimci_bilgisi_400(client, make_event):
 
 
 def test_kontenjan_dolunca_409_capacity_full(client, make_event, register):
-    """F4: Kontenjan aşılamaz."""
     event = make_event(capacity=2)
     assert register(event["id"], email="bir@ornek.com").status_code == 201
     assert register(event["id"], email="iki@ornek.com").status_code == 201
@@ -52,7 +49,6 @@ def test_kontenjan_dolunca_409_capacity_full(client, make_event, register):
 
 
 def test_ayni_anda_gelen_kayitlar_kontenjani_asamaz(app, make_event):
-    """F4: Aynı anda gelen 12 istekten sadece 3'ü kabul edilir."""
     event = make_event(capacity=3)
     barrier = threading.Barrier(12)
     statuses = []
@@ -77,7 +73,6 @@ def test_ayni_anda_gelen_kayitlar_kontenjani_asamaz(app, make_event):
 
 
 def test_gecmis_etkinlige_kayit_yapilamaz(conn):
-    """F3: Tarihi geçmiş etkinliğe kayıt reddedilir."""
     data = {"title": "Geçmiş Etkinlik", "location": "Salon", "event_date": "2020-01-01T10:00", "capacity": 10}
     event = services.create_event(conn, data, now=datetime(2019, 12, 1))
     with pytest.raises(ValidationError, match="Tarihi geçmiş"):
@@ -85,7 +80,6 @@ def test_gecmis_etkinlige_kayit_yapilamaz(conn):
 
 
 def test_iptal_yer_acar(client, make_event, register):
-    """F5: İptal edilince boşalan yere yeni kişi kaydolabilir."""
     event = make_event(capacity=1)
     register(event["id"], email="ali@ornek.com")
     assert register(event["id"], email="veli@ornek.com").status_code == 409

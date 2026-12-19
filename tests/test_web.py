@@ -28,7 +28,6 @@ def _past_event(conn):
 
 
 def test_ana_sayfa_yaklasanlari_gecmislerden_once_listeler(client, conn, make_event):
-    """Yaklaşanlar üstte, geçmişler "Sona erdi" etiketiyle altta."""
     _past_event(conn)
     make_event(title="Gelecek Etkinlik")
     html = client.get("/").get_data(as_text=True)
@@ -40,12 +39,10 @@ def test_ana_sayfa_yaklasanlari_gecmislerden_once_listeler(client, conn, make_ev
 
 
 def test_bos_arama_sonucu_mesaji(client):
-    """Sonuç yoksa mesaj gösterilir."""
     assert "Aramanıza uyan etkinlik yok" in client.get("/?q=olmayan").get_data(as_text=True)
 
 
 def test_form_ile_etkinlik_olusturma(client):
-    """F1: Form sonrası detay sayfası açılır, tarih Türkçe yazılır."""
     response = client.post("/events/new", data=FORM, follow_redirects=True)
     html = response.get_data(as_text=True)
     assert response.status_code == 200
@@ -54,7 +51,6 @@ def test_form_ile_etkinlik_olusturma(client):
 
 
 def test_hatali_form_alan_altinda_hata_gosterir(client):
-    """Hata mesajı ilgili alanın altında gösterilir (400)."""
     response = client.post("/events/new", data={"title": "", "capacity": "0"})
     html = response.get_data(as_text=True)
     assert response.status_code == 400
@@ -63,7 +59,6 @@ def test_hatali_form_alan_altinda_hata_gosterir(client):
 
 
 def test_form_ile_kayit_ve_iptal(client, make_event):
-    """F3/F5: Formdan kayıt ve iptal."""
     event = make_event(capacity=1)
     url = f"/events/{event['id']}"
     html = client.post(
@@ -119,7 +114,6 @@ def test_csrf_tokeni_olmayan_form_reddedilir(app, client):
 
 
 def test_404_sayfasi_turkce(client):
-    """Olmayan sayfa ve etkinlikte Türkçe 404 sayfası."""
     response = client.get("/olmayan-sayfa")
     assert response.status_code == 404
     assert "Aradığınız sayfa bulunamadı." in response.get_data(as_text=True)
@@ -127,7 +121,6 @@ def test_404_sayfasi_turkce(client):
 
 
 def test_guvenlik_basliklari_ve_request_id(client):
-    """Yanıtlarda güvenlik başlıkları ve request id var."""
     response = client.get("/")
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["X-Frame-Options"] == "DENY"
@@ -148,7 +141,6 @@ def test_sayfalarda_inline_stil_ve_script_yok(client, conn, make_event, register
 
 
 def test_turkce_tarih_filtresi():
-    """Tarih filtresi Türkçe ay ve gün adı verir."""
     d = tr_date("2026-12-12T19:00")
     assert (d["date"], d["weekday"], d["time"]) == ("12 Aralık 2026", "Cumartesi", "19:00")
 
@@ -163,7 +155,6 @@ def test_turkce_tarih_filtresi():
     ],
 )
 def test_etkinlik_durum_etiketi(registered, capacity, is_past, expected):
-    """Kart etiketi doluluğa ve tarihe göre seçilir."""
     event = {
         "registered_count": registered,
         "capacity": capacity,

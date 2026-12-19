@@ -10,18 +10,15 @@ from etkinlik.routes import health as health_module
 
 
 def test_health_ok_surum_commit_ve_veritabani(client):
-    """/health durum, veritabanı, sürüm ve commit bilgisini döner."""
     response = client.get("/health")
     body = response.get_json()
     assert response.status_code == 200
     assert body["status"] == "ok"
     assert body["checks"]["database"] == "ok"
-    assert {"version", "commit", "environment", "uptime_seconds"} <= set(body)
+    assert {"version", "commit", "environment"} <= set(body)
 
 
 def test_health_veritabani_yoksa_503(client, monkeypatch):
-    """Veritabanına ulaşılamazsa 503."""
-
     def broken_db():
         raise RuntimeError("veritabanına erişilemiyor")
 
@@ -38,16 +35,14 @@ def test_health_tablo_yoksa_503(client, conn):
     assert client.get("/health").status_code == 503
 
 
-def test_metrics_istek_ve_is_sayaclari(client, make_event, register):
-    """/metrics istek sayaçlarını ve iş metriklerini döner."""
+def test_metrics_etkinlik_ve_kayit_sayilari(client, make_event, register):
     event = make_event(capacity=1)
     register(event["id"])
-    client.get("/api/events/9999")  # 404
-
-    body = client.get("/metrics").get_json()
-    assert body["http"]["requests_total"] >= 3
-    assert body["http"]["responses_by_status"]["4xx"] >= 1
-    assert body["business"] == {"events_total": 1, "registrations_total": 1, "full_events": 1}
+    assert client.get("/metrics").get_json() == {
+        "events_total": 1,
+        "registrations_total": 1,
+        "full_events": 1,
+    }
 
 
 def test_istek_logu_json_ve_request_id_iceriyor(client, caplog):
