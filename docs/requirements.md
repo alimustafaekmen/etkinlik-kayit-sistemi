@@ -2,14 +2,14 @@
 
 ## Amaç
 
-Tiyatro provası, kitap sohbeti, yürüyüş gibi öğrenci ve kulüp etkinlikleri için kayıt toplamak ve kontenjanın aşılmasını
-önlemek. Ders DevOps ağırlıklı olduğu için uygulamada 5 temel fonksiyon var. Kullanıcı girişi olmadığından etkinliği
-oluşturan ve kayıt olan kişiler aynı sayfaları kullanıyor.
+Uygulamanın amacı, tiyatro provası, kitap sohbeti, yürüyüş gibi öğrenci ve kulüp etkinlikleri için kayıt almak ve kontenjanın
+aşılmasını önlemektir. Ders DevOps ağırlıklı olduğu için uygulama beş temel fonksiyonla sınırlandırılmıştır. Kullanıcı girişi
+bulunmadığından etkinliği oluşturan ve kayıt olan kişiler aynı sayfaları kullanır.
 
 ## Fonksiyonel gereksinimler
 
-- F1 Etkinlik oluşturma: Ad (3-120 karakter), konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunlu,
-  açıklama isteğe bağlı. Hatalı alanlar ayrı ayrı gösterilir (400), başarılı olursa 201 döner.
+- F1 Etkinlik oluşturma: Ad (3-120 karakter), konum, gelecekte bir tarih ve 1-10.000 arası kontenjan zorunludur,
+  açıklama isteğe bağlıdır. Hatalı alanlar ayrı ayrı gösterilir (400), başarılı olursa 201 döner.
 - F2 Listeleme ve detay: Etkinlikler tarihe göre sıralanır, kayıtlı sayısı ve kalan yer görünür. Ad veya konuma göre
   arama yapılabilir, büyük/küçük harf ve Türkçe karakter farkı sonucu değiştirmez. Olmayan etkinlik 404 döner.
   Katılımcı listesinde soyad kısaltılır (Ayşe Y.), e-posta gösterilmez.
@@ -26,11 +26,11 @@ oluşturan ve kayıt olan kişiler aynı sayfaları kullanıyor.
 - NFR-2 CI: Her pull request'te lint ve testler otomatik çalışır. CI kırmızıysa merge yapılmaz.
   Merge edilen sürüm testlerden geçince otomatik yayınlanır.
 - NFR-3 Docker: Uygulama Docker imajıyla çalışır, ayarlar ortam değişkenlerinden okunur.
-- NFR-4 Bulut: Uygulama Cloudflare'de HTTPS ile yayında. Kayıtlar SQLite'ta, yeni sürüm yüklenince silinmez.
-- NFR-5 İzleme: `/health`, `/metrics` ve JSON loglar.
-- NFR-6 Güvenlik: Gizli bilgiler kodda yok, konteyner root olmayan kullanıcıyla çalışır, formlarda CSRF koruması var,
-  SQL sorguları parametreli.
-- NFR-7 Arayüz: Türkçe, mobilde de okunabilir.
+- NFR-4 Bulut: Uygulama Cloudflare'de HTTPS ile yayınlanır. Kayıtlar SQLite'ta tutulur, yeni sürüm yüklenince silinmez.
+- NFR-5 İzleme: Uygulama `/health` ve `/metrics` adreslerini sunar, logları JSON biçiminde yazar.
+- NFR-6 Güvenlik: Gizli bilgiler kodda tutulmaz, konteyner root olmayan kullanıcıyla çalışır, formlarda CSRF koruması
+  bulunur, SQL sorguları parametrelidir.
+- NFR-7 Arayüz: Arayüz Türkçedir ve telefonda da okunabilir.
 
 ## Kapsam dışı
 

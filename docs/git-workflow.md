@@ -2,7 +2,7 @@
 
 ## Branch'ler
 
-Her iş için ayrı bir branch açıyorum ve pull request ile `main`'e alıyorum.
+Her iş için ayrı bir branch açılır ve değişiklikler pull request ile `main` dalına alınır.
 
 - `feature/...`: yeni fonksiyon veya DevOps adımı (ör. `feature/kontenjan-kontrolu`)
 - `fix/...`: hata düzeltme
@@ -11,8 +11,8 @@ Her iş için ayrı bir branch açıyorum ve pull request ile `main`'e alıyorum
 
 ## Commit mesajları
 
-Kısa ve Türkçe yazıyorum, başına türünü ekliyorum: `feat`, `fix`, `refactor`, `test`, `build`, `ci`,
-`docs`, `chore`. `deps` ile başlayanları Dependabot açıyor.
+Commit mesajları kısa ve Türkçe yazılır, başına değişikliğin türü eklenir: `feat`, `fix`, `refactor`, `test`, `build`, `ci`,
+`docs`, `chore`. `deps` ile başlayanlar Dependabot'a aittir.
 
 ```
 feat: dolu etkinliğe kaydı 409 ile reddet
@@ -32,12 +32,12 @@ git push -u origin feature/katilimci-kaydi
 gh pr create --base main
 ```
 
-1. PR açıklamasına ilgili kartı yazıyorum (`Closes #12`).
-2. CI yeşil olunca merge ediyorum.
-3. PR merge olunca kart panoda Done'a geçiyor.
-4. Merge edilen `feature/` branch'lerini ders kanıtı olarak bırakıyorum, diğerlerini siliyorum.
+1. PR açıklamasına ilgili kart yazılır (`Closes #12`).
+2. CI başarılı olunca PR merge edilir.
+3. PR merge edilince kart panoda Done sütununa geçer.
+4. Merge edilen `feature/` branch'leri ders kanıtı olarak saklanır, diğerleri silinir.
 
-Hafta 12'den sonra main korumalı: PR olmadan ve CI geçmeden merge yapılamıyor.
+`main` dalı Hafta 12'den beri korumalıdır. PR açılmadan ve CI başarılı olmadan merge yapılamaz.
 
-Hangi işin hangi branch'te yapıldığı [kanban/tasks.csv](../kanban/tasks.csv) dosyasında, merge edilen PR'lar
+Kartların branch bilgisi [kanban/tasks.csv](../kanban/tasks.csv) dosyasında, merge edilen PR'lar
 [GitHub'da](https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pulls?q=is%3Apr+is%3Amerged).
