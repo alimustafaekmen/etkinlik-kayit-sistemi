@@ -32,6 +32,7 @@ body {
   overflow-wrap: anywhere; /* boşluksuz uzun yazı (bağlantı gibi) sayfayı taşırmasın */
 }
 a { color: var(--accent); }
+.date, .btn { overflow-wrap: normal; } /* ay adı ve düğme yazısı bölünmesin */
 h1, h2 { line-height: 1.2; margin: 0 0 .5rem; }
 h1 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem); letter-spacing: -.015em; }
 h2 { font-size: 1.25rem; }
