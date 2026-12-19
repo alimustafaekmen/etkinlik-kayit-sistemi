@@ -3,3 +3,4 @@
 !src
 !requirements.txt
 **/__pycache__
+**/.DS_Store
