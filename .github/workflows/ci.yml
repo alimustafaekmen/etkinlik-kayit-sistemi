@@ -67,6 +67,7 @@ jobs:
     name: Cloudflare'e deploy
     needs: [test, docker]
     if: github.ref == 'refs/heads/main'
+    concurrency: production   # iki deploy aynı anda çalışmasın
     runs-on: ubuntu-latest
     environment:
       name: production
