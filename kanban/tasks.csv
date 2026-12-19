@@ -64,10 +64,13 @@ SECRET_KEY depoda değil, Render Environment'ta",Canlı URL ve Render panel gör
 CLOUD-02,Veritabanı kararı: SQLite ile sadeleştirme,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P2,2,Done,refactor/sadece-sqlite,"Render ücretsiz planında disk geçici olduğu için MVP'de SQLite yeterli görüldü, PostgreSQL/Neon desteği kaldırıldı.","psycopg ve PostgreSQL kodu kaldırıldı
 Testler ve CI SQLite ile yeşil
 README'de veri kalıcılığı sınırlaması yazıyor",PR #64: https://github.com/alimustafaekmen/etkinlik-kayit-sistemi/pull/64
+CLOUD-03,Cloudflare'de yayın (pages.dev) ve kalıcı veri,DevOps & Cloud,DevOps & Cloud;Cloud,13,14–20 Aralık 2026,P2,3,Todo,feature/cloudflare-yayin,make live (scripts/live.sh) uygulamayı bilgisayarımda Docker ile başlatır ve pages.dev adresine gelen istekleri Cloudflare Tunnel üzerinden ona iletir (cloudflare/_worker.js). SQLite Docker volume'ünde durduğu için kayıtlar silinmez. Adımlar docs/cloudflare.md dosyasında.,"make live sonrası https://etkinlik-kayit-sistemi.pages.dev açılıyor ve smoke test geçiyor
+make down ve make live sonrası eklenen kayıt duruyor
+Uygulama kapalıyken ""Site şu an kapalı"" sayfası çıkıyor",pages.dev URL ve yeniden açılışta duran kayıt görüntüsü (submission/Project_Evidence/07_Cloud/)
 CD-01,Otomatik deploy (CD),DevOps & Cloud,DevOps & Cloud;CI/CD;Cloud,13,14–20 Aralık 2026,P1,2,Todo,feature/cd-pipeline,main'de CI yeşil bitince .github/workflows/cd.yml çalışır ve scripts/deploy_render.sh deploy hook'unu tetikleyip /health'te yeni commit görünene kadar bekler. Ardından bash scripts/smoke_test.sh $APP_URL çalışır. docs/deployment.md'ye CD bölümü eklenir.,"RENDER_DEPLOY_HOOK_URL secret, APP_URL variable olarak tanımlı
 CD run'ı yeşil, /health içindeki commit git rev-parse HEAD ile aynı
 Canlı smoke test adımı geçiyor",CD run linki ve production deployments sayfası (submission/Project_Evidence/08_CD/)
-MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,"/health veritabanını kontrol eder, commit ve veritabanı türünü döner; /metrics istek sayısını ve ortalama yanıt süresini gösterir (src/etkinlik/routes/health.py). tests/test_health.py ile test edilir.","/health sağlıklıyken 200, veritabanı hatasında 503 dönüyor
+MON-01,Health check ve metrikler,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,"/health veritabanını kontrol eder, sürüm ve commit bilgisini döner; /metrics istek sayısını ve ortalama yanıt süresini gösterir (src/etkinlik/routes/health.py). tests/test_health.py ile test edilir.","/health sağlıklıyken 200, veritabanı hatasında 503 dönüyor
 curl -s https://etkinlik-kayit-sistemi.onrender.com/metrics çalışıyor
 Render Metrics ekranı incelendi","Canlı /health ve /metrics çıktısı, Render Metrics görüntüsü (submission/Project_Evidence/09_Monitoring/)"
 MON-02,Loglama ve log takibi,DevOps & Cloud,DevOps & Cloud;Monitoring,13,14–20 Aralık 2026,P1,2,Todo,feature/monitoring,"src/etkinlik/logging_config.py ile her istek method, path, status, süre ve request_id ile JSON log olarak yazılır. Kayıt, kontenjan dolu ve iptal olayları da loglanır ve Render Logs ekranından izlenir.","Her istek satırında method, path, status, süre ve request_id var
@@ -77,9 +80,10 @@ SEC-01,Temel güvenlik kontrolleri,DevOps & Cloud,DevOps & Cloud;Security,13,14�
 curl -sI https://etkinlik-kayit-sistemi.onrender.com/ çıktısında CSP, X-Frame-Options ve X-Content-Type-Options var
 ""Bağımlılık güvenlik taraması"" (pip-audit) job'u yeşil",curl -sI çıktısı ve pip-audit job'lu Actions run linki
 DOC-01,README ve dokümanlar,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"README final hâline getirilir: make setup (Python 3.12), make run, make test, API curl örnekleri, canlı URL ve pano linki. down -v veri kaybı notu ve Render'da verinin kalıcı olmadığı yazılır.","Temiz klonda README adımlarıyla make setup ve make test geçiyor
-README'de canlı URL ve Kanban linki var
+README'de canlı URL'ler (Render, pages.dev) ve Kanban linki var
 README'de down -v ve Render disk sınırlaması notu var",docs/final PR linki
 TEST-02,Son testler,Software Development,Software Development;Testing,14,21–27 Aralık 2026,P1,2,Todo,-,Canlı ortamda F1-F5 tarayıcıdan elle denenir ve make smoke çalıştırılır. Sonuçlar rapordaki fonksiyonel test tablosuna yazılır.,"APP_URL=https://etkinlik-kayit-sistemi.onrender.com make smoke geçiyor
+pages.dev'de eklenen kayıt yeniden başlatmadan sonra duruyor
 Fonksiyonel test tablosu (senaryo, beklenen, sonuç) dolu
 Açık Bug kartı yok",make smoke çıktısı ve Final_Project_Report'taki test tablosu
 GIT-04,v1.0.0 sürümü,DevOps & Cloud,DevOps & Cloud;Git,14,21–27 Aralık 2026,P2,1,Todo,main,Son sürüm git tag -a v1.0.0 ile işaretlenir ve gh release create v1.0.0 --generate-notes ile GitHub Release açılır.,"v1.0.0 etiketi push edildi
@@ -89,6 +93,6 @@ Ekran görüntüleri eklendi
 submission/Final_Project_Report.pdf 4-6 sayfa",submission/Final_Project_Report.pdf
 DOC-03,Teslim paketi,DevOps & Cloud,DevOps & Cloud;Documentation,14,21–27 Aralık 2026,P1,2,Todo,docs/final,"submission/Project_Links.txt doldurulur, final pano görüntüsü alınır ve make package ile submission/dist/ altında teslim dosyaları hazırlanır. Paket OnlineBeykoz'a yüklenir.","Project_Links.txt içindeki linkler çalışıyor
 submission/dist/final/ içinde Project_Evidence.zip ve kaynak kod zip'i, submission/dist/haftalik/Hafta_14/ içinde Kanban_10-14.Hafta.zip var",submission/dist/final/ listesi ve OnlineBeykoz teslim ekranı görüntüsü
-PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,Todo,-,"7 dakikalık sunum ve canlı demo hazırlanır: oluştur, listele, kayıt, dolu etkinlikte 409, iptal, sonra Git, CI/CD, Docker, Render, izleme ve Kanban gösterilir.","Demo 7 dakikayı geçmiyor ve prova edildi
-Sunumdan 5 dk önce curl -s https://etkinlik-kayit-sistemi.onrender.com/health ile Render uyandırıldı
+PRES-01,Final sunumu,Agile & Sunum,Agile & Sunum;Presentation,14,21–27 Aralık 2026,P1,3,Todo,-,"7 dakikalık sunum ve canlı demo hazırlanır: oluştur, listele, kayıt, dolu etkinlikte 409, iptal, sonra Git, CI/CD, Docker, Render, Cloudflare, izleme ve Kanban gösterilir.","Demo 7 dakikayı geçmiyor ve prova edildi
+Sunumdan önce make live ile pages.dev açıldı, curl -s https://etkinlik-kayit-sistemi.onrender.com/health ile Render uyandırıldı
 Site, pano, Actions, Render Logs ve GHCR sekmeleri açık",Sunum dosyası
