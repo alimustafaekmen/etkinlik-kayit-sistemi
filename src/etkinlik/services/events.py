@@ -42,7 +42,7 @@ def validate_event(data: dict, now: datetime) -> dict:
             data.get("capacity"), "capacity", errors, label="Kontenjan", maximum=MAX_CAPACITY
         ),
     }
-    event_date = parse_datetime(data.get("event_date"), "event_date", errors, label="Tarih")
+    event_date = parse_datetime(data.get("event_date"), "event_date", errors, label="Tarih ve saat")
     if event_date and event_date <= now:
         errors["event_date"] = "Etkinlik tarihi gelecekte olmalıdır."
     if errors:

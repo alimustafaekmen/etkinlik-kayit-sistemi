@@ -1,80 +1,55 @@
 {% extends "base.html" %}
-{% from "_macros.html" import date_box, badge, capacity_bar %}
+{% from "_macros.html" import person_fields, seats %}
 {% block title %}{{ event.title }}{% endblock %}
 {% block content %}
 {% set d = event.event_date | tr_date %}
-<p class="back"><a href="{{ url_for('web.index') }}">← Tüm etkinlikler</a></p>
+<p><a href="{{ url_for('web.index') }}">← Tüm etkinlikler</a></p>
 
-{# Masaüstünde kayıt formu sağ sütunda #}
 <div class="detail">
-  <article class="panel detail-info">
-    <div class="detail-head">
-      {{ date_box(event) }}
-      <div>
-        {{ badge(event) }}
-        <h1>{{ event.title }}</h1>
-      </div>
-    </div>
-
+  <article class="detail-info">
+    <h1>{{ event.title }}</h1>
     <dl class="facts">
-      <div><dt>Tarih</dt><dd><time datetime="{{ event.event_date }}">{{ d.date }}</time></dd></div>
-      <div><dt>Gün ve saat</dt><dd>{{ d.weekday }} {{ d.time }}</dd></div>
-      <div><dt>Konum</dt><dd>{{ event.location }}</dd></div>
-      <div><dt>Kontenjan</dt><dd>{{ event.capacity }} kişi</dd></div>
+      <div><dt>Ne zaman</dt><dd><time datetime="{{ event.event_date }}">{{ d.date }} {{ d.weekday }}, {{ d.time }}</time></dd></div>
+      <div><dt>Nerede</dt><dd>{{ event.location }}</dd></div>
     </dl>
-
     {% if event.description %}<p class="description">{{ event.description }}</p>{% endif %}
-    {{ capacity_bar(event) }}
   </article>
 
-  <section class="panel detail-people">
-    <h2>Katılımcılar <span class="count">{{ registrations | length }}</span></h2>
-    {% if registrations %}
-    <ol class="people">
-      {% for r in registrations %}
-      <li><span class="avatar" aria-hidden="true">{{ r.full_name[:1] }}</span>{{ r.full_name }} <span class="muted">{{ r.email }}</span></li>
-      {% endfor %}
-    </ol>
-    <p class="hint">Kişisel verileri korumak için soyadlar ve e-posta adresleri kısmen gizlenir.</p>
+  <aside class="panel" aria-label="Kayıt işlemleri">
+    {{ seats(event) }}
+    {% if event.is_past %}
+      <p class="hint">Etkinlik sona erdi, kayıt ve iptal kapalı.</p>
+    {% elif event.is_full %}
+      <p class="hint">Biri kaydını iptal ederse burada yeniden kayıt formu açılır.</p>
     {% else %}
-    <p class="muted">Henüz kayıt yok. İlk kaydolan siz olun!</p>
+    <form method="post" action="{{ url_for('web.register', event_id=event.id) }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {{ person_fields('register', form if action == 'register' else {}, errors if action == 'register' else {}) }}
+      <button class="btn btn-primary btn-block" type="submit">Kayıt ol</button>
+    </form>
     {% endif %}
-  </section>
-
-  <aside aria-label="Kayıt işlemleri">
-    <section class="panel">
-      <h2>Kayıt ol</h2>
-      {% if event.is_past %}
-        <p class="muted">Bu etkinlik sona erdi, yeni kayıt alınmıyor.</p>
-      {% elif event.is_full %}
-        <p class="alert alert-error">Kontenjan dolu. Bir kayıt iptal edilirse yer açılır.</p>
-      {% else %}
-      <form method="post" action="{{ url_for('web.register', event_id=event.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="full_name">Ad soyad</label>
-        <input id="full_name" name="full_name" autocomplete="name" minlength="3" maxlength="100" required>
-        <label for="email">E-posta</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-        <button class="btn btn-primary btn-block" type="submit">Kayıt ol</button>
-        <p class="hint">Aynı e-posta ile bir etkinliğe yalnızca bir kez kaydolunabilir.</p>
-      </form>
-      {% endif %}
-    </section>
 
     {% if registrations and not event.is_past %}
-    <section class="panel">
-      <h2>Kaydı iptal et</h2>
-      <form method="post" action="{{ url_for('web.cancel', event_id=event.id) }}">
+    <details{% if action == 'cancel' %} open{% endif %}>
+      <summary>Kaydımı iptal etmek istiyorum</summary>
+      <form method="post" action="{{ url_for('web.cancel', event_id=event.id) }}" novalidate>
+        <p class="hint">Kayıt olurken yazdığınız bilgileri girin.</p>
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="cancel_full_name">Ad soyad</label>
-        <input id="cancel_full_name" name="full_name" autocomplete="name" maxlength="100" required>
-        <label for="cancel_email">Kayıt olurken yazdığınız e-posta</label>
-        <input id="cancel_email" name="email" type="email" autocomplete="email" maxlength="254" required>
-        <p class="hint">Ad soyad ve e-posta kayıttakiyle aynı olmalı.</p>
+        {{ person_fields('cancel', form if action == 'cancel' else {}, errors if action == 'cancel' else {}) }}
         <button class="btn btn-danger btn-block" type="submit">Kaydımı iptal et</button>
       </form>
-    </section>
+    </details>
     {% endif %}
   </aside>
+
+  <section class="detail-people">
+    <h2>Katılımcılar ({{ registrations | length }})</h2>
+    {% if registrations %}
+    <ol class="people">{% for r in registrations %}<li>{{ r.full_name }}</li>{% endfor %}</ol>
+    <p class="hint">Soyadların yalnızca ilk harfi gösterilir.</p>
+    {% else %}
+    <p class="muted">Henüz kayıt yok.</p>
+    {% endif %}
+  </section>
 </div>
 {% endblock %}
