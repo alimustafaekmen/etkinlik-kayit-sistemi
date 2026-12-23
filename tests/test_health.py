@@ -13,6 +13,7 @@ def test_health_ok_surum_commit_ve_veritabani(client):
     assert body["status"] == "ok"
     assert body["checks"]["database"] == "ok"
     assert {"version", "commit", "environment"} <= set(body)
+    assert response.text.startswith('{\n  "status": "ok"')  # tarayıcıda okunabilsin
 
 
 def test_health_tablo_yoksa_503(client, conn):
