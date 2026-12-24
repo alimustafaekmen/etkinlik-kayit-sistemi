@@ -56,6 +56,8 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     app.config.from_object(Config)
     app.config.update(config_overrides or {})
     app.json.ensure_ascii = False  # Türkçe karakterler bozulmasın
+    app.json.compact = False  # /health ve /metrics tarayıcıda satır satır görünsün
+    app.json.sort_keys = False
 
     if app.config["APP_ENV"] == "production":
         # Varsayılan anahtar depoda açık, canlıda onunla açılmasın
