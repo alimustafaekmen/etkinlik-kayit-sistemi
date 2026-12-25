@@ -85,7 +85,7 @@ Ayrıntılar ve fonksiyonel olmayan gereksinimler [docs/requirements.md](docs/re
 
 ```bash
 curl -X POST http://localhost:8000/api/events -H 'Content-Type: application/json' \
-  -d '{"title":"Kitap Sohbeti","location":"Kütüphane","event_date":"2027-01-15T14:00","capacity":2}'
+  -d '{"title":"Kitap Sohbeti","location":"Kütüphane","event_date":"2030-01-15T14:00","capacity":2}'
 
 # 8 yerine ilk isteğin yanıtındaki id yazılır
 curl -X POST http://localhost:8000/api/events/8/registrations -H 'Content-Type: application/json' \
